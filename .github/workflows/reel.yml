@@ -41,7 +41,8 @@ concurrency:
 
 jobs:
   reel:
-    runs-on: macos-15
+    # máquina Mac (Futura do sistema); trocar sem commit: variável TOQUE_RUNNER
+    runs-on: ${{ vars.TOQUE_RUNNER || 'macos-15-intel' }}
     timeout-minutes: 45
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
