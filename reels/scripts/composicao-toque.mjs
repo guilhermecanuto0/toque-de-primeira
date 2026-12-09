@@ -329,6 +329,13 @@ export function buildToque({ formato, gancho, contexto, blocos, pergunta, fontes
   ${sfxHtml}
 </div>
 <script>
+  // cartão de dado sempre abaixo do gancho: título de 3 linhas descia sobre o cartão
+  function posDado() {
+    const t = document.getElementById("topo"); if (!t) return;
+    const fim = t.offsetTop + t.offsetHeight;
+    document.querySelectorAll(".dado").forEach((d) => { d.style.top = Math.min(900, Math.max(760, fim + 44)) + "px"; });
+  }
+  posDado(); if (document.fonts) document.fonts.ready.then(posDado);
   const tl = gsap.timeline({ paused: true });
   // frame 0 já é a capa completa: etiqueta + gancho no topo sobre a foto
   ${fotoTweens}
