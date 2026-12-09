@@ -47,7 +47,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_RESERVA: ${{ secrets.GEMINI_API_KEY_RESERVA }}
-      GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-2.5-flash,gemini-2.5-flash-lite' }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-3.5-flash,gemini-3.5-flash-lite,gemini-2.5-flash' }}
       # sem esta chave o reel é gerado e guardado como artefato, mas não vai ao ar
       WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
       WOOPSOCIAL_PROJECT_ID: ${{ vars.WOOPSOCIAL_PROJECT_ID }}

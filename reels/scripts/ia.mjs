@@ -4,7 +4,7 @@ import "./env.mjs";
 import { GoogleGenAI } from "@google/genai";
 
 const semCota = (e) => /429|RESOURCE_EXHAUSTED|quota|401|403|API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(String(e?.message ?? e));
-export const MODELOS = (process.env.GEMINI_MODELS || "gemini-2.5-flash,gemini-2.5-flash-lite").split(",").map((m) => m.trim()).filter(Boolean);
+export const MODELOS = (process.env.GEMINI_MODELS || "gemini-3.5-flash,gemini-3.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim()).filter(Boolean);
 
 /** Gera JSON com o Gemini: tenta cada chave e cada modelo; devolve o objeto já lido */
 export async function gerarJSON({ sistema, pedido, temperatura = 0.6 }) {
@@ -24,7 +24,7 @@ export async function gerarJSON({ sistema, pedido, temperatura = 0.6 }) {
         return JSON.parse(txt);
       } catch (e) {
         erro = e;
-        if (!semCota(e) && !(e instanceof SyntaxError) && !/503|500|UNAVAILABLE|overloaded/i.test(String(e?.message))) throw e;
+        if (!semCota(e) && !(e instanceof SyntaxError) && !/503|500|404|NOT_FOUND|no longer available|UNAVAILABLE|overloaded/i.test(String(e?.message))) throw e;
       }
     }
   throw erro;
