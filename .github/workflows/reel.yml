@@ -51,6 +51,8 @@ jobs:
       WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
       WOOPSOCIAL_PROJECT_ID: ${{ vars.WOOPSOCIAL_PROJECT_ID }}
       WOOPSOCIAL_IG_TOQUE: toquedeprimeira
+      # trava geral: variável do repositório TOQUE_PUBLICAR=0 só gera os reels (artefato), sem publicar
+      TOQUE_PUBLICAR: ${{ vars.TOQUE_PUBLICAR }}
       HYPERFRAMES_NO_TELEMETRY: "1"
       HYPERFRAMES_NO_UPDATE_CHECK: "1"
       HOMEBREW_NO_AUTO_UPDATE: "1"

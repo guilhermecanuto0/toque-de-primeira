@@ -167,6 +167,7 @@ async function gerarEPublicar(pauta, escolha, estado) {
   // 5. publicação e histórico
   if (DRY) return console.log(`\n(teste: não publicado) ${leve}`);
   let post = null;
+  if (process.env.TOQUE_PUBLICAR === "0") return console.log(`\n(TOQUE_PUBLICAR=0: reel gerado, não publicado) ${leve}`);
   if (process.env.WOOPSOCIAL_API_KEY) post = await publicar({ video: leve, legenda: texto });
   else console.log("\n(sem WOOPSOCIAL_API_KEY: reel gerado, não publicado)");
   const todos = existsSync(ESTADO) ? JSON.parse(await readFile(ESTADO, "utf8")) : [];
