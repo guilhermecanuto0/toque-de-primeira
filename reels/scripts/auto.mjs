@@ -98,6 +98,11 @@ async function main() {
     const item = { veiculo: p.fontes, titulo: p.titulo, link: p.link ?? "" };
     return gerarEPublicar(p, { chave: p.chave ?? slug(p.gancho), clubes: [p.time].filter(Boolean), item }, estado);
   }
+  if (!process.env.GEMINI_API_KEY) {
+    // sem a chave (secret ainda não cadastrado) a vaga passa sem erro, para o agendamento não encher a caixa de falhas
+    console.log("::warning::GEMINI_API_KEY não cadastrada: sem reel nesta vaga. Cadastre o secret no repositório.");
+    return;
+  }
   const recentes = estado.filter((p) => new Date(p.quando).getTime() >= Date.now() - 36 * 3600e3);
 
   // 1. últimas notícias (3 h; se vier pouco, 6 h)

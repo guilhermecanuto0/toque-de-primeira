@@ -1,0 +1,21 @@
+{
+  "chave": "mbappe-recorde-messi-champions",
+  "formato": "EM NÚMEROS",
+  "contexto": "Champions League",
+  "time": "real-madrid",
+  "gancho": "Mbappé passa Messi na Champions",
+  "titulo": "Mbappé supera recorde de Messi na Champions League contra o Arsenal",
+  "resumo": "Com dois gols no primeiro tempo em Londres, Mbappé virou o primeiro jogador a marcar 78 gols na Champions antes de completar 28 anos.",
+  "pergunta": "Ele chega aos 90 de Benzema?",
+  "hashtags": ["futebol", "mbappe", "realmadrid", "championsleague", "messi", "arsenal"],
+  "busca_principal": "Kylian Mbappé",
+  "fontes": "Trivela",
+  "link": "https://trivela.com.br/europa/champions-league/mbappe-recorde-messi-gols-arsenal/",
+  "velocidade": "+12%",
+  "blocos": [
+    { "fala": "Mbappé precisou de só dezenove minutos para quebrar um recorde de Messi na Champions League.", "busca": "Kylian Mbappé", "dado": null },
+    { "fala": "Ele marcou duas vezes no primeiro tempo contra o Arsenal, em Londres, e chegou a setenta e oito gols na competição.", "busca": "Kylian Mbappé", "dado": { "tipo": "numero", "valor": "78", "rotulo": "gols na Champions antes dos 28 anos" } },
+    { "fala": "Segundo a Uefa, Messi tinha setenta e sete gols nessa idade. Mbappé faz vinte e oito anos no dia vinte de dezembro.", "busca": "Lionel Messi", "dado": { "tipo": "comparacao", "a": { "valor": "77", "rotulo": "Messi" }, "b": { "valor": "78", "rotulo": "Mbappé" } } },
+    { "fala": "Agora ele mira Benzema, que fechou a carreira na Champions com noventa gols. A diferença caiu para doze.", "busca": "Karim Benzema", "dado": null }
+  ]
+}

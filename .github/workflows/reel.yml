@@ -27,6 +27,10 @@ on:
         description: "Só gerar o vídeo (não publica nem grava o histórico)"
         type: boolean
         default: false
+      roteiro:
+        description: "Roteiro pronto em reels/pautas (ex.: teste-mbappe.json): pula a coleta e a IA"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -78,7 +82,7 @@ jobs:
 
       - name: Gerar e publicar o reel
         working-directory: reels
-        run: node scripts/auto.mjs ${{ inputs.teste && '--dry' || '' }}
+        run: node scripts/auto.mjs ${{ inputs.teste && '--dry' || '' }} ${{ inputs.roteiro && format('--roteiro pautas/{0}', inputs.roteiro) || '' }}
 
       - name: Guardar o histórico
         if: success() && !inputs.teste
