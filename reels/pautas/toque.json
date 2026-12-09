@@ -1,0 +1,239 @@
+[
+  {
+    "id": "plantao-palmeiras-toluca",
+    "abordagem": "1. PLANTÃO — notícia quente do dia, 18–25 s, placar na tela, CTA de envio para a torcida",
+    "formato": "PLANTÃO",
+    "contexto": "Intercontinental",
+    "time": "palmeiras",
+    "gancho": "Sosa decide e o Palmeiras vence",
+    "titulo": "Palmeiras vence o Toluca por 2 a 1 e segue vivo no Intercontinental",
+    "fontes": "Lance! e ogol",
+    "pergunta": "O Verdão chega na final?",
+    "velocidade": "+14%",
+    "hashtags": [
+      "palmeiras",
+      "verdao",
+      "intercontinental",
+      "sosa",
+      "flacolopez",
+      "futebol",
+      "toquedeprimeira"
+    ],
+    "blocos": [
+      {
+        "fala": "Deu Palmeiras em Doha! O Verdão venceu o Toluca, do México, por dois a um, pela Copa Intercontinental.",
+        "imagem": "sosa-jacuipense",
+        "dado": {
+          "tipo": "placar",
+          "casa": "PALMEIRAS",
+          "golsCasa": "2",
+          "fora": "TOLUCA",
+          "golsFora": "1",
+          "rotulo": "Dérbi das Américas · Doha",
+          "casaId": "palmeiras",
+          "foraId": "toluca"
+        }
+      },
+      {
+        "fala": "Flaco López abriu o placar, o Toluca empatou, e Sosa, de novo ele, fez o gol da vitória.",
+        "imagem": "flaco-santos"
+      },
+      {
+        "fala": "Agora o Palmeiras encara o Mamelodi Sundowns, da África do Sul, neste sábado. Quem vencer pega o PSG na final.",
+        "imagem": "sosa-sport",
+        "dado": {
+          "tipo": "numero",
+          "valor": "SÁB, 12/12",
+          "rotulo": "Palmeiras × Mamelodi Sundowns"
+        }
+      },
+      {
+        "fala": "Manda pro palmeirense que ainda tá comemorando.",
+        "imagem": "flaco-criciuma"
+      }
+    ]
+  },
+  {
+    "id": "numeros-bayern-slavia",
+    "abordagem": "2. EM NÚMEROS — notícia explicada por 2–3 dados gigantes, 25–35 s, gera salvamento e envio",
+    "formato": "EM NÚMEROS",
+    "contexto": "Champions League",
+    "time": "slavia",
+    "gancho": "Bayern leva 5 em casa",
+    "titulo": "Slavia Praga vence o Bayern por 5 a 3 em Munique e faz história na Champions",
+    "fontes": "CNN Brasil e ogol",
+    "pergunta": "Maior zebra da temporada?",
+    "velocidade": "+12%",
+    "hashtags": [
+      "bayern",
+      "slaviapraga",
+      "championsleague",
+      "champions",
+      "zebra",
+      "futebol",
+      "toquedeprimeira"
+    ],
+    "blocos": [
+      {
+        "fala": "O Bayern de Munique levou cinco gols dentro de casa. O Slavia Praga venceu por cinco a três, de virada, na Allianz Arena.",
+        "imagem": "allianz-luz",
+        "dado": {
+          "tipo": "placar",
+          "casa": "BAYERN",
+          "golsCasa": "3",
+          "fora": "SLAVIA",
+          "golsFora": "5",
+          "rotulo": "Champions League · 6ª rodada",
+          "casaId": "bayern",
+          "foraId": "slavia"
+        }
+      },
+      {
+        "fala": "Nunca, na história da Champions, um time tinha marcado cinco gols no Bayern, em Munique.",
+        "imagem": "allianz-final",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1º",
+          "rotulo": "time a fazer 5 no Bayern em Munique"
+        }
+      },
+      {
+        "fala": "E o Slavia não vencia na competição desde 2007. Foram dezenove anos de espera.",
+        "imagem": "slavia-torcida",
+        "dado": {
+          "tipo": "numero",
+          "valor": "19 ANOS",
+          "rotulo": "sem vencer na Champions"
+        }
+      },
+      {
+        "fala": "O Bayern segue em décimo sexto, na zona dos playoffs. Manda pro amigo que acha o Bayern imbatível.",
+        "imagem": "allianz-luz"
+      }
+    ]
+  },
+  {
+    "id": "historia-amarelinha",
+    "abordagem": "3. HISTÓRIA — curiosidade contada como mini-documentário, 35–50 s, loop aberto no gancho e virada no meio",
+    "formato": "HISTÓRIA",
+    "contexto": "Seleção Brasileira",
+    "time": "selecao",
+    "gancho": "Por que o Brasil joga de amarelo?",
+    "titulo": "Por que a Seleção Brasileira joga de amarelo",
+    "fontes": "Lance!, Trivela e Correio da Manhã",
+    "pergunta": "Qual a amarelinha mais bonita da história?",
+    "velocidade": "+8%",
+    "hashtags": [
+      "selecaobrasileira",
+      "amarelinha",
+      "maracanazo",
+      "historiadofutebol",
+      "curiosidades",
+      "futebol",
+      "toquedeprimeira"
+    ],
+    "blocos": [
+      {
+        "fala": "Nem sempre a Seleção jogou de amarelo. Até 1950, a camisa do Brasil era branca.",
+        "imagem": "copa-1950-cartaz"
+      },
+      {
+        "fala": "Mas, na final daquela Copa, o Brasil perdeu para o Uruguai, dentro do Maracanã. E a camisa branca virou símbolo da tragédia.",
+        "imagem": "ghiggia-1950",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1950",
+          "rotulo": "Brasil 1 × 2 Uruguai, no Maracanã"
+        }
+      },
+      {
+        "fala": "Em 1953, um concurso escolheu um novo uniforme, com as cores da bandeira. O vencedor foi Aldyr Schlee, um gaúcho de apenas dezoito anos.",
+        "imagem": "camisa-1958",
+        "dado": {
+          "tipo": "troca",
+          "de": "CAMISA BRANCA",
+          "para": "AMARELINHA"
+        }
+      },
+      {
+        "fala": "O detalhe: Aldyr morava na fronteira com o Uruguai, e ele mesmo contava que torcia pelos uruguaios.",
+        "imagem": "copa-1950-cartaz"
+      },
+      {
+        "fala": "A amarelinha estreou em 1954 e virou a camisa mais famosa do futebol. Manda pra quem ainda não sabia dessa.",
+        "imagem": "brasil-2014"
+      }
+    ]
+  },
+  {
+    "id": "quiz-garrincha",
+    "abordagem": "4. QUIZ — 'Quem é o jogador?' com 3 pistas, foto desfocada, contagem e revelação, 25–30 s, puxa comentário",
+    "formato": "QUIZ",
+    "contexto": "Quem é o jogador?",
+    "gancho": "Acerta com 3 pistas?",
+    "titulo": "Quem é o jogador? 3 pistas",
+    "fontes": "",
+    "pergunta": "Acertou de primeira? Comenta!",
+    "velocidade": "+12%",
+    "hashtags": [
+      "garrincha",
+      "botafogo",
+      "selecaobrasileira",
+      "quiz",
+      "quemeojogador",
+      "futebol",
+      "toquedeprimeira"
+    ],
+    "blocos": [
+      {
+        "fala": "Três pistas. Tenta adivinhar antes do fim. Pista um: ele tinha as pernas tortas, uma mais curta que a outra.",
+        "imagem": "garrincha-1962",
+        "borrar": true,
+        "dado": {
+          "tipo": "numero",
+          "valor": "PISTA 1",
+          "rotulo": "pernas tortas"
+        }
+      },
+      {
+        "fala": "Pista dois: o apelido veio de um passarinho.",
+        "imagem": "garrincha-povo",
+        "borrar": true,
+        "dado": {
+          "tipo": "numero",
+          "valor": "PISTA 2",
+          "rotulo": "apelido de passarinho"
+        }
+      },
+      {
+        "fala": "Pista três: foi bicampeão do mundo, em 1958 e 1962, e é ídolo eterno do Botafogo.",
+        "imagem": "garrincha-criancas",
+        "borrar": true,
+        "dado": {
+          "tipo": "numero",
+          "valor": "PISTA 3",
+          "rotulo": "bi mundial: 58 e 62"
+        }
+      },
+      {
+        "fala": "Já sabe quem é? Três. Dois. Um.",
+        "imagem": "garrincha-grafico",
+        "borrar": true,
+        "dado": {
+          "tipo": "contagem",
+          "titulo": "JÁ SABE QUEM É?"
+        }
+      },
+      {
+        "fala": "É Garrincha, o anjo de pernas tortas, a Alegria do Povo. Se você acertou, comenta aí.",
+        "imagem": "garrincha-grafico",
+        "dado": {
+          "tipo": "revelacao",
+          "pre": "É ELE:",
+          "nome": "GARRINCHA",
+          "sub": "a Alegria do Povo"
+        }
+      }
+    ]
+  }
+]

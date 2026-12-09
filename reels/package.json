@@ -1,0 +1,16 @@
+{
+  "name": "toque-de-primeira-reels",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "auto": "node scripts/auto.mjs",
+    "teste": "node scripts/auto.mjs --dry",
+    "pauta": "node scripts/narrado-toque.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "3.0.0",
+    "gsap": "3.13.0",
+    "hyperframes": "0.9.33",
+    "sharp": "0.35.5"
+  }
+}

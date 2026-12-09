@@ -1,0 +1,17 @@
+[
+  { "id": "sosa-jacuipense", "arquivo": "fotos/sosa-jacuipense.jpg", "autor": "NullReason", "licenca": "CC BY-SA 4.0", "origem": "https://commons.wikimedia.org/wiki/File:Ramon-Sosa-Palmeiras-Jacuipense-abr26.jpg" },
+  { "id": "sosa-sport", "arquivo": "fotos/sosa-sport.jpg", "autor": "NullReason", "licenca": "CC BY-SA 4.0", "origem": "https://commons.wikimedia.org/wiki/File:Ramon-sosa-palmeiras-sport-ago-25.jpg" },
+  { "id": "flaco-santos", "arquivo": "fotos/flaco-santos.jpg", "autor": "NullReason", "licenca": "CC BY-SA 4.0", "origem": "https://commons.wikimedia.org/wiki/File:Flaco-Lopez-Palmeiras-Santos-mai26.jpg" },
+  { "id": "flaco-criciuma", "arquivo": "fotos/flaco-criciuma.jpg", "autor": "NullReason", "licenca": "CC BY-SA 4.0", "origem": "https://commons.wikimedia.org/wiki/File:Flaco-Lopez-Palmeiras-Criciuma-sep24.jpg" },
+  { "id": "allianz-luz", "arquivo": "fotos/allianz-luz.jpg", "autor": "Christoph Anton Mitterer", "licenca": "CC BY-SA 2.0", "ilustrativa": true, "origem": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_Illumination_UEFA_Champions_League_2011-2012_1.jpeg" },
+  { "id": "allianz-final", "arquivo": "fotos/allianz-final.jpg", "autor": "Christoph Anton Mitterer", "licenca": "CC BY-SA 2.0", "ilustrativa": true, "origem": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_2012_Champions_League_Final.jpg" },
+  { "id": "slavia-torcida", "arquivo": "fotos/slavia-torcida.jpg", "autor": "Petr Soldán", "licenca": "CC BY-SA 4.0", "ilustrativa": true, "origem": "https://commons.wikimedia.org/wiki/File:Vtrhnut%C3%AD_fanou%C5%A1k%C5%AF_Slavie.jpg" },
+  { "id": "copa-1950-cartaz", "arquivo": "fotos/copa-1950-cartaz.jpg", "autor": "autor desconhecido", "licenca": "Public domain", "origem": "https://commons.wikimedia.org/wiki/File:Copa_de_1950,_torcedores_observam_o_cartaz_da_copa.jpg" },
+  { "id": "ghiggia-1950", "arquivo": "fotos/ghiggia-1950.jpg", "autor": "autor desconhecido", "licenca": "Public domain", "origem": "https://commons.wikimedia.org/wiki/File:Gol_ghiggia_vs_brasil.jpg" },
+  { "id": "camisa-1958", "arquivo": "fotos/camisa-1958.jpg", "autor": "Governo do Estado de São Paulo", "licenca": "CC BY 2.0", "origem": "https://commons.wikimedia.org/wiki/File:Museu_do_Futebol_(Camisa_sele%C3%A7%C3%A3o_brasileira)_(1958).jpg" },
+  { "id": "brasil-2014", "arquivo": "fotos/brasil-2014.jpg", "autor": "Agência Brasil", "licenca": "CC BY 3.0 BR", "origem": "https://commons.wikimedia.org/wiki/File:Brazil_and_Croatia_match_at_the_FIFA_World_Cup_2014-06-12_(02)_crop.jpg" },
+  { "id": "garrincha-1962", "arquivo": "fotos/garrincha-1962.jpg", "autor": "autor desconhecido", "licenca": "Public domain", "origem": "https://commons.wikimedia.org/wiki/File:Garrincha_na_copa_de_1962_(cropped).jpg" },
+  { "id": "garrincha-povo", "arquivo": "fotos/garrincha-povo.jpg", "autor": "autor desconhecido", "licenca": "Public domain", "origem": "https://commons.wikimedia.org/wiki/File:Garrincha_e_o_povo.jpg" },
+  { "id": "garrincha-criancas", "arquivo": "fotos/garrincha-criancas.jpg", "autor": "autor desconhecido", "licenca": "Public domain", "origem": "https://commons.wikimedia.org/wiki/File:Garrincha_e_crian%C3%A7as.jpg" },
+  { "id": "garrincha-grafico", "arquivo": "fotos/garrincha-grafico.jpg", "autor": "El Gráfico", "licenca": "Public domain", "origem": "https://commons.wikimedia.org/wiki/File:Garrincha_(Brasil)_-_El_Gr%C3%A1fico_2233.jpg" }
+]

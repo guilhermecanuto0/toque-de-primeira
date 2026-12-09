@@ -1,0 +1,103 @@
+name: Reel automático (@toquedeprimeira)
+
+# 12 reels por dia com as últimas notícias dos portais (ge, UOL, ESPN, Gazeta Esportiva, Estadão, Placar, Trivela,
+# e o Google Notícias como sinal de assunto quente). Cada execução: escolhe a notícia mais forte das últimas 3 h,
+# escreve o roteiro só com fatos da matéria, checa o roteiro, pega fotos livres no Wikimedia Commons, narra,
+# renderiza e publica na hora pelo WoopSocial. O histórico fica em estado/postados.json (commit automático).
+# Roda em macOS: os reels usam a Futura Condensed ExtraBold do próprio sistema. Repositório público = minutos grátis.
+# Horários de Brasília (o GitHub costuma atrasar o início em alguns minutos):
+#   07:07 08:37 10:07 11:37 13:07 14:37 16:07 17:37 19:07 20:37 22:07 23:37
+on:
+  schedule:
+    - cron: "7 10 * * *"
+    - cron: "37 11 * * *"
+    - cron: "7 13 * * *"
+    - cron: "37 14 * * *"
+    - cron: "7 16 * * *"
+    - cron: "37 17 * * *"
+    - cron: "7 19 * * *"
+    - cron: "37 20 * * *"
+    - cron: "7 22 * * *"
+    - cron: "37 23 * * *"
+    - cron: "7 1 * * *"
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Só gerar o vídeo (não publica nem grava o histórico)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-toque
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_RESERVA: ${{ secrets.GEMINI_API_KEY_RESERVA }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-2.5-flash,gemini-2.5-flash-lite' }}
+      # sem esta chave o reel é gerado e guardado como artefato, mas não vai ao ar
+      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      WOOPSOCIAL_PROJECT_ID: ${{ vars.WOOPSOCIAL_PROJECT_ID }}
+      WOOPSOCIAL_IG_TOQUE: toquedeprimeira
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      HYPERFRAMES_NO_UPDATE_CHECK: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: reels/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: FFmpeg, voz (edge-tts) e fonte do sistema
+        run: |
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          pip install --quiet edge-tts==7.3.1
+          ls /System/Library/Fonts/Supplemental/Futura.ttc
+
+      - name: Dependências e Chrome do HyperFrames
+        working-directory: reels
+        run: |
+          npm ci --no-audit --no-fund
+          npx hyperframes browser ensure
+
+      - name: Gerar e publicar o reel
+        working-directory: reels
+        run: node scripts/auto.mjs ${{ inputs.teste && '--dry' || '' }}
+
+      - name: Guardar o histórico
+        if: success() && !inputs.teste
+        run: |
+          git config user.name "toque-de-primeira[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estado/postados.json
+          git diff --cached --quiet && exit 0
+          git commit -m "estado: reel postado $(date -u +%FT%TZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
+      - name: Guardar o vídeo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_id }}
+          path: |
+            reels/out/auto/*-leve.mp4
+            reels/out/auto/*-legenda.txt
+            reels/out/auto/*-pauta.json
+          retention-days: 7
+          if-no-files-found: ignore

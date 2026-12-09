@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96" width="288" height="384"><title>símbolo mono preto</title><defs><mask id="mk2" maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="120">
+<rect x="-10" y="-10" width="100" height="120" fill="#fff"/>
+<g fill="#000" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z"/><path d="M39.5 26.5 A10.5 10.5 0 1 0 60.5 26.5 A10.5 10.5 0 1 0 39.5 26.5 Z M51.13 22.98 L53.70 26.48 L51.16 30.01 L47.02 28.69 L47.00 24.34 Z"/><path d="M55 16 H62 V37 H55 Z"/><path d="M39 37 H63 V44 H39 Z"/></g>
+<path d="M72 70 L46 96 V78 A8 8 0 0 1 54 70 Z" fill="#000" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/>
+</mask></defs>
+<g transform="translate(0 0)" fill="#000000"><path d="M8 0 H64 A8 8 0 0 1 72 8 V70 L46 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" mask="url(#mk2)"/><path d="M72 70 L46 96 V78 A8 8 0 0 1 54 70 Z"/></g></svg>

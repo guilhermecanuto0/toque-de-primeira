@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toque de Primeira: Direção B, cultura de bola</title>
+<style>
+@font-face{font-family:TPFutura;src:local("Futura Condensed ExtraBold"),local("Futura-CondensedExtraBold");}
+@font-face{font-family:TPFuturaB;src:local("Futura Bold"),local("Futura-Bold");}
+@font-face{font-family:TPPlacar;src:local("DIN Condensed Bold"),local("DINCondensed-Bold");}
+@font-face{font-family:TPLegenda;src:url("../../reels/fonts/Inter-ExtraBold.ttf");}
+:root{--amarelo:#FFD400;--tinta:#1A1610;--papel:#E9E3D3;--cal:#fff;--plantao:#FF3D2E}
+*{box-sizing:border-box}
+html{background:var(--papel);color:var(--tinta)}
+body{margin:0;font:500 17px/1.6 "Avenir Next","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:0 40px 120px}
+h1,h2,h3{font-family:TPFutura,"Avenir Next Condensed",sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:.01em}
+h2{font-size:56px;margin-bottom:28px;display:inline-block}
+h2::after{content:"";display:block;height:6px;width:64px;background:var(--tinta);margin-top:14px}
+h3{font-size:28px;margin:0 0 10px}
+p{max-width:64ch;margin:0 0 14px}
+section{padding:88px 0 0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+
+/* abertura */
+.abre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:72px}
+.abre .simb{background:var(--tinta);padding:72px;display:flex;justify-content:center;border-radius:4px}
+.abre .simb svg{width:min(300px,100%);height:auto;transform:rotate(-6deg)}
+.abre h1{font-size:92px;line-height:.92}
+.abre h1 small{display:block;font:600 20px/1.4 "Avenir Next",sans-serif;margin-top:18px;letter-spacing:0}
+.conceito{font-size:22px;line-height:1.5;margin-top:28px;max-width:34em}
+
+/* assinaturas */
+.lock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lock figure{margin:0}.lock img{border-radius:4px;box-shadow:inset 0 0 0 1px #1a161026;outline:1px solid #1a161026}
+.lock .larga{grid-column:1/-1}
+figcaption{font-size:15px;line-height:1.45;margin-top:10px;max-width:60ch}
+.pecas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px;align-items:end}
+.pecas .p{background:#fff;border-radius:4px;padding:24px;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.pecas .p.esc{background:var(--tinta)}
+.pecas svg{max-height:100%;max-width:100%;width:auto;height:150px}
+
+/* construção */
+.constr-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:start}
+.constr,.alin{width:100%;height:auto;background:#fff;border-radius:4px}
+.constr .grade line{stroke:#0000001a;stroke-width:.15}
+.constr .g,.alin .g{stroke:var(--plantao);stroke-width:.3;fill:none}
+.constr .m{stroke:var(--tinta);stroke-width:.3}
+.constr .c{stroke:var(--plantao);stroke-width:.35;fill:none}
+.constr .toque{fill:none;stroke:var(--plantao);stroke-width:.5}
+.constr .t{font:600 3px "Avenir Next",sans-serif;fill:var(--tinta)}
+.regras{margin:0;padding:0;list-style:none}
+.regras li{padding:12px 0;border-bottom:1px solid #1a161033}
+.regras b{font-weight:700}
+.alin{margin-top:24px;padding:10px}
+
+/* cores */
+.paleta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.sw .chip{aspect-ratio:1/1.1;border-radius:4px;display:flex;align-items:flex-end;padding:14px;font:600 15px "Avenir Next",sans-serif}
+.sw h4{font:800 24px TPFutura,sans-serif;margin:12px 0 4px}
+.sw p{font-size:15px;line-height:1.45}
+.neutro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:36px}
+
+/* tipografia */
+.tipos{display:grid;gap:0}
+.tipo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:32px;padding:24px 0;border-top:1px solid #1a161033;align-items:baseline}
+.tipo .amostra{font-size:64px;line-height:1}
+.tipo p{font-size:15px;margin:0}
+
+/* aplicações */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.apps figure{margin:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c12{grid-column:span 12}
+.apps img{border-radius:4px}
+.avatarimg{border-radius:50%!important}
+
+/* faça / não faça */
+.fn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.fn ol{margin:0;padding-left:1.2em}
+.fn li{margin-bottom:14px;max-width:46ch}
+.fn h3{display:flex;align-items:center;gap:12px}
+.fn .marca{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 18px TPFutura;color:#fff}
+
+/* sistema */
+.sis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.clubes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.clubes span{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:#fff;border-radius:3px;padding:8px 12px 6px 8px;font:800 20px TPFutura}
+.clubes i{width:6px;height:22px;display:inline-block}
+.fixo{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.fixo div{display:flex;gap:14px;align-items:center}
+.fixo svg{flex:none}
+
+@media (max-width:860px){
+  .abre,.constr-wrap,.neutro,.fn,.sis,.tipo{grid-template-columns:1fr}
+  .paleta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pecas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apps>figure{grid-column:span 12}
+  .abre h1{font-size:64px} h2{font-size:42px}
+  main{padding:0 20px 80px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><main>
+
+<section class="abre" aria-labelledby="t1">
+  <div class="simb"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96"><title>Toque de Primeira: símbolo</title><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" fill="#FFD400"/>
+<path d="M72 76 L52 96 L49 95 V82 A8 8 0 0 1 58 73 Z" fill="#1A1610" opacity=".18"/>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#E9E3D3"/>
+<g fill="#1A1610" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z" transform="translate(0 0)"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z" transform="translate(0 0)"/><path d="M53.5 18 H59.5 V37 H53.5 Z" transform="translate(0 0)"/><path d="M38 37 H61 V42.5 H38 Z" transform="translate(0 0)"/></g></svg>
+</div>
+  <div>
+    <h1 id="t1">Toque de Primeira<small>Direção B: cultura de bola. Proposta de marca para @toquedeprimeira, dezembro de 2026.</small></h1>
+    <p class="conceito">A marca é uma figurinha, o objeto que todo torcedor, de qualquer time, já colou num álbum. Dentro dela está o 1ª, como “primeira” aparece na tabela e no jornal, e o “a” é uma bola encostando na linha de cal: o instante do toque. Amarelo, tinta e papel-jornal, sem cor de clube.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t2">
+  <h2 id="t2">Assinaturas</h2>
+  <div class="lock">
+    <figure><img src="png/logo-horizontal-claro.png" alt="Logo horizontal sobre papel-jornal: figurinha 1ª e o nome TOQUE de PRIMEIRA em tinta"><figcaption>Horizontal, versão principal. O “1” da figurinha e as letras dividem a mesma linha de topo e a mesma linha de base.</figcaption></figure>
+    <figure><img src="png/logo-horizontal-escuro.png" alt="Logo horizontal sobre tinta: TOQUE em branco e PRIMEIRA em amarelo"><figcaption>Negativo, para foto e fundo escuro. PRIMEIRA vai para o amarelo, como já acontece no selo dos reels.</figcaption></figure>
+    <figure class="larga"><img src="png/logo-vertical.png" alt="Logo vertical em versão clara e negativa"><figcaption>Vertical, para capa de destaque, vinheta e peças quadradas.</figcaption></figure>
+  </div>
+  <h3 style="margin-top:40px">O símbolo sozinho e em uma cor</h3>
+  <div class="pecas">
+    <div class="p"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96"><title>Toque de Primeira: símbolo</title><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" fill="#FFD400"/>
+<path d="M72 76 L52 96 L49 95 V82 A8 8 0 0 1 58 73 Z" fill="#1A1610" opacity=".18"/>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#E9E3D3"/>
+<g fill="#1A1610" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z" transform="translate(0 0)"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z" transform="translate(0 0)"/><path d="M53.5 18 H59.5 V37 H53.5 Z" transform="translate(0 0)"/><path d="M38 37 H61 V42.5 H38 Z" transform="translate(0 0)"/></g></svg>
+</div>
+    <div class="p"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96"><title>símbolo mono preto</title><defs><mask id="mk1" maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="120">
+<rect x="-10" y="-10" width="100" height="120" fill="#fff"/>
+<g fill="#000" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z"/><path d="M53.5 18 H59.5 V37 H53.5 Z"/><path d="M38 37 H61 V42.5 H38 Z"/></g>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#000" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/>
+</mask></defs>
+<g transform="translate(0 0)" fill="#000000"><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" mask="url(#mk1)"/><path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z"/></g></svg>
+</div>
+    <div class="p esc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96"><title>símbolo mono branco</title><defs><mask id="mk2" maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="120">
+<rect x="-10" y="-10" width="100" height="120" fill="#fff"/>
+<g fill="#000" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z"/><path d="M53.5 18 H59.5 V37 H53.5 Z"/><path d="M38 37 H61 V42.5 H38 Z"/></g>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#000" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/>
+</mask></defs>
+<g transform="translate(0 0)" fill="#FFFFFF"><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" mask="url(#mk2)"/><path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z"/></g></svg>
+</div>
+    <div class="p" style="background:var(--amarelo)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96"><title>símbolo mono preto</title><defs><mask id="mk1" maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="120">
+<rect x="-10" y="-10" width="100" height="120" fill="#fff"/>
+<g fill="#000" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z"/><path d="M53.5 18 H59.5 V37 H53.5 Z"/><path d="M38 37 H61 V42.5 H38 Z"/></g>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#000" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/>
+</mask></defs>
+<g transform="translate(0 0)" fill="#000000"><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" mask="url(#mk1)"/><path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z"/></g></svg>
+</div>
+  </div>
+  <p style="margin-top:16px;font-size:15px">Em uma cor, o 1ª fica vazado e a ponta dobrada se separa do cartão por um respiro. Funciona em carimbo, bordado, gravação e sobre o próprio amarelo.</p>
+  <h3 style="margin-top:32px">A ligadura “de”</h3>
+  <p>O “de” do nome é desenhado como o ª: pequeno, no alto e sublinhado pela mesma linha de cal. O “d” e o “e” se encostam. É o único detalhe em caixa-baixa da marca, e é ele que faz o nome ser lido como uma frase de narrador, sem virar sigla.</p>
+</section>
+
+<section aria-labelledby="t3">
+  <h2 id="t3">Construção do símbolo</h2>
+  <div class="constr-wrap">
+    <div><svg viewBox="-10 -8 150 116" class="constr" role="img" aria-label="Construção do símbolo sobre grade de 4 unidades">
+<g class="grade"><line x1="0" y1="0" x2="0" y2="96"/><line x1="4" y1="0" x2="4" y2="96"/><line x1="8" y1="0" x2="8" y2="96"/><line x1="12" y1="0" x2="12" y2="96"/><line x1="16" y1="0" x2="16" y2="96"/><line x1="20" y1="0" x2="20" y2="96"/><line x1="24" y1="0" x2="24" y2="96"/><line x1="28" y1="0" x2="28" y2="96"/><line x1="32" y1="0" x2="32" y2="96"/><line x1="36" y1="0" x2="36" y2="96"/><line x1="40" y1="0" x2="40" y2="96"/><line x1="44" y1="0" x2="44" y2="96"/><line x1="48" y1="0" x2="48" y2="96"/><line x1="52" y1="0" x2="52" y2="96"/><line x1="56" y1="0" x2="56" y2="96"/><line x1="60" y1="0" x2="60" y2="96"/><line x1="64" y1="0" x2="64" y2="96"/><line x1="68" y1="0" x2="68" y2="96"/><line x1="72" y1="0" x2="72" y2="96"/><line x1="0" y1="0" x2="72" y2="0"/><line x1="0" y1="4" x2="72" y2="4"/><line x1="0" y1="8" x2="72" y2="8"/><line x1="0" y1="12" x2="72" y2="12"/><line x1="0" y1="16" x2="72" y2="16"/><line x1="0" y1="20" x2="72" y2="20"/><line x1="0" y1="24" x2="72" y2="24"/><line x1="0" y1="28" x2="72" y2="28"/><line x1="0" y1="32" x2="72" y2="32"/><line x1="0" y1="36" x2="72" y2="36"/><line x1="0" y1="40" x2="72" y2="40"/><line x1="0" y1="44" x2="72" y2="44"/><line x1="0" y1="48" x2="72" y2="48"/><line x1="0" y1="52" x2="72" y2="52"/><line x1="0" y1="56" x2="72" y2="56"/><line x1="0" y1="60" x2="72" y2="60"/><line x1="0" y1="64" x2="72" y2="64"/><line x1="0" y1="68" x2="72" y2="68"/><line x1="0" y1="72" x2="72" y2="72"/><line x1="0" y1="76" x2="72" y2="76"/><line x1="0" y1="80" x2="72" y2="80"/><line x1="0" y1="84" x2="72" y2="84"/><line x1="0" y1="88" x2="72" y2="88"/><line x1="0" y1="92" x2="72" y2="92"/><line x1="0" y1="96" x2="72" y2="96"/></g>
+<g opacity=".92"><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" fill="#FFD400"/>
+<path d="M72 76 L52 96 L49 95 V82 A8 8 0 0 1 58 73 Z" fill="#1A1610" opacity=".18"/>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#E9E3D3"/>
+<g fill="#1A1610" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z" transform="translate(0 0)"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z" transform="translate(0 0)"/><path d="M53.5 18 H59.5 V37 H53.5 Z" transform="translate(0 0)"/><path d="M38 37 H61 V42.5 H38 Z" transform="translate(0 0)"/></g></g>
+<line x1="-6" y1="18" x2="92" y2="18" class="g"/><text x="94" y="19.3" class="t">topo do 1 e do ª</text>
+<line x1="-6" y1="42.5" x2="92" y2="42.5" class="g"/><text x="94" y="43.8" class="t">pé da linha de cal</text>
+<line x1="-6" y1="78" x2="92" y2="78" class="g"/><text x="94" y="79.3" class="t">base do 1 = base das letras</text>
+<circle cx="48.5" cy="27.5" r="9.5" class="c"/><path d="M45.5 27.5 H51.5 M48.5 24.5 V30.5" class="c"/>
+<circle cx="48.5" cy="37" r="1.6" class="toque"/>
+<path d="M48.5 37 L64 54" class="g"/><text x="65" y="57" class="t">o toque: a bola encosta na linha</text>
+<path d="M72 76 L52 96" class="g"/><path d="M52 76 L72 96" class="g" stroke-dasharray="1.2 1.2"/>
+<text x="76" y="92" class="t">dobra a 45°, 5 módulos</text>
+<path d="M0 -4 H72" class="m"/><text x="36" y="-5.5" class="t" text-anchor="middle">18 módulos (72)</text>
+<path d="M-4 0 V96" class="m"/><text x="-5.5" y="48" class="t" text-anchor="middle" transform="rotate(-90 -5.5 48)">24 módulos (96)</text>
+</svg><svg viewBox="-6 -4 761.839288185429 104" class="alin" role="img" aria-label="O 1 do símbolo e as letras dividem topo e base">
+<path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" fill="#FFD400"/>
+<path d="M72 76 L52 96 L49 95 V82 A8 8 0 0 1 58 73 Z" fill="#1A1610" opacity=".18"/>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#E9E3D3"/>
+<g fill="#1A1610" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z" transform="translate(0 0)"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z" transform="translate(0 0)"/><path d="M53.5 18 H59.5 V37 H53.5 Z" transform="translate(0 0)"/><path d="M38 37 H61 V42.5 H38 Z" transform="translate(0 0)"/></g><path d="M122.12 78L106.06 78L106.06 32.79L97.2 32.79L97.2 18.54L131.32 18.54L131.32 32.79L122.12 32.79ZM181.37 48.46Q181.37 62.06 175.17 70.57Q169.01 79.04 159.12 79.04Q150.34 79.04 144.06 72.53Q136.16 64.29 136.16 47.81Q136.16 32.02 144.4 23.66Q150.53 17.46 158.92 17.46Q169.21 17.46 175.29 25.86Q181.37 34.25 181.37 48.46ZM164.7 48.58Q164.7 32.44 159 32.44Q156.15 32.44 154.46 36.68Q152.8 40.61 152.8 48.23Q152.8 55.74 154.36 59.88Q155.92 64.02 158.69 64.02Q161.54 64.02 163.08 59.94Q164.7 55.86 164.7 48.58ZM234.39 79.16L221.49 86.24L215.99 78.27Q213.21 79.04 211.21 79.04Q201.66 79.04 195.31 71.26Q188.53 62.98 188.53 48.39Q188.53 34.25 194.69 25.89Q200.85 17.46 211.17 17.46Q221.22 17.46 227.5 25.82Q233.78 34.17 233.78 47.58Q233.78 62.87 227.04 70.99ZM217.14 48.58Q217.14 44.77 216.72 41.76Q216.29 38.76 215.52 36.7Q214.75 34.64 213.62 33.54Q212.48 32.44 211.06 32.44Q208.36 32.44 206.74 36.75Q205.16 41.38 205.16 48.35Q205.16 52.04 205.57 54.97Q205.97 57.9 206.72 59.9Q207.48 61.9 208.59 62.96Q209.71 64.02 211.1 64.02Q212.52 64.02 213.64 62.98Q214.75 61.94 215.54 59.94Q216.33 57.94 216.74 55.09Q217.14 52.24 217.14 48.58ZM267.31 18.54L283.37 18.54L283.37 60.59Q283.37 65.87 281.71 69.14Q280.1 72.57 276.32 75.34Q271.24 79.04 263.96 79.04Q255.72 79.04 250.14 74.96Q243.05 69.76 243.05 58.32L243.05 18.54L259.11 18.54L259.11 56.9Q259.11 60.79 260.05 62.4Q261 64.02 263.23 64.02Q265.54 64.02 266.43 62.52Q267.31 60.94 267.31 56.93ZM293.49 78L293.49 18.54L323.33 18.54L323.33 32.52L309.55 32.52L309.55 41.18L321.91 41.18L321.91 54.62L309.55 54.62L309.55 63.71L323.33 63.71L323.33 78Z" fill="#1A1610"/><path d="M344.14 44.61Q344.14 45.75 344.55 46.72Q344.95 47.69 345.66 48.42Q346.36 49.14 347.33 49.55Q348.3 49.95 349.44 49.95Q350.52 49.95 351.49 49.55Q352.47 49.14 353.17 48.42Q353.87 47.69 354.3 46.74Q354.73 45.79 354.73 44.7Q354.73 43.62 354.3 42.65Q353.87 41.67 353.17 40.95Q352.47 40.22 351.49 39.82Q350.52 39.41 349.44 39.41Q348.35 39.41 347.38 39.82Q346.4 40.22 345.7 40.95Q345 41.67 344.57 42.6Q344.14 43.53 344.14 44.61ZM354.46 18.72L362.7 18.72L362.7 56.29L354.46 56.29L354.46 53.71Q351.83 57.02 347.35 57.02Q344.82 57.02 342.69 56.07Q340.56 55.11 338.98 53.44Q337.4 51.77 336.51 49.5Q335.63 47.24 335.63 44.61Q335.63 42.12 336.47 39.88Q337.3 37.64 338.84 35.97Q340.38 34.29 342.53 33.32Q344.68 32.35 347.26 32.35Q351.61 32.35 354.46 35.38ZM378.48 41.31Q378.07 39.59 376.8 38.55Q375.53 37.51 373.72 37.51Q371.82 37.51 370.62 38.5Q369.42 39.5 369.11 41.31ZM368.88 46.06Q368.88 51.36 373.86 51.36Q376.53 51.36 377.89 49.19L385.81 49.19Q383.41 57.15 373.81 57.15Q370.87 57.15 368.43 56.27Q365.98 55.39 364.24 53.76Q362.5 52.13 361.55 49.86Q360.6 47.6 360.6 44.79Q360.6 41.9 361.5 39.57Q362.41 37.24 364.08 35.61Q365.76 33.98 368.13 33.09Q370.51 32.21 373.5 32.21Q376.44 32.21 378.79 33.09Q381.15 33.98 382.78 35.65Q384.4 37.33 385.26 39.75Q386.12 42.17 386.12 45.2L386.12 46.06Z" fill="#1A1610"/><rect x="335.63" y="59.89" width="50.49" height="5.10" fill="#1A1610"/><path d="M415.94 78L399.88 78L399.88 18.54L415.44 18.54Q427.07 18.54 432.7 23.28Q439.32 28.86 439.32 38.8Q439.32 49.62 432.27 54.93Q427.46 58.51 418.45 58.51L415.94 58.51ZM415.94 45.15L416.67 45.19Q419.6 45.19 421.33 43.4Q423.07 41.61 423.07 38.49Q423.07 35.41 421.37 33.48Q419.68 31.52 417.06 31.52L415.94 31.52ZM489.03 78L471.66 78L463.72 56.82Q463.61 56.28 463.32 55.39Q463.03 54.51 462.61 53.28L462.72 57.2L462.72 78L446.74 78L446.74 18.54L463.19 18.54Q474.05 18.54 479.44 22.81Q486.29 28.28 486.29 38.37Q486.29 49.16 477.09 53.28ZM462.8 46.07L463.88 46.07Q466.65 46.07 468.5 43.96Q470.35 41.84 470.35 38.56Q470.35 31.9 463.38 31.9L462.8 31.9ZM512.2 78L496.14 78L496.14 18.54L512.2 18.54ZM583.51 78L566.72 78L565.53 50.89L565.03 40.07Q564.76 43.19 564.41 46.02Q564.06 48.85 563.56 51.5L558.52 78L545.42 78L541.11 51.47Q540.73 49.16 540.07 43.53Q539.99 42.69 539.73 40.07L539.34 51.04L537.92 78L520.82 78L527.75 18.54L547.74 18.54L551.09 38.56Q551.51 41.03 551.84 43.92Q552.16 46.81 552.43 50.2Q552.93 44.53 553.82 40.07L557.9 18.54L577.74 18.54ZM592.44 78L592.44 18.54L622.28 18.54L622.28 32.52L608.5 32.52L608.5 41.18L620.86 41.18L620.86 54.62L608.5 54.62L608.5 63.71L622.28 63.71L622.28 78ZM647 78L630.94 78L630.94 18.54L647 18.54ZM699.4 78L682.03 78L674.1 56.82Q673.98 56.28 673.69 55.39Q673.41 54.51 672.98 53.28L673.1 57.2L673.1 78L657.12 78L657.12 18.54L673.56 18.54Q684.42 18.54 689.81 22.81Q696.67 28.28 696.67 38.37Q696.67 49.16 687.46 53.28ZM673.17 46.07L674.25 46.07Q677.03 46.07 678.87 43.96Q680.72 41.84 680.72 38.56Q680.72 31.9 673.75 31.9L673.17 31.9ZM749.34 78L732.74 78L731.55 70.45L720.73 70.45L719.42 78L702.82 78L717.11 18.54L736.75 18.54ZM729.66 57.7L728.62 50.77Q728.58 50.73 728.47 49.73Q728.39 48.89 727.66 43.03Q727.58 42.38 727.46 41.24Q727.35 40.11 727.16 38.37L726.66 32.75Q726.58 33.56 726.44 34.56Q726.31 35.56 726.16 36.75Q725.89 39.14 725.77 40.07Q725.65 40.99 725.62 41.18L724.5 48.39L722.88 57.7Z" fill="#1A1610"/>
+<line x1="-6" y1="18" x2="755.839288185429" y2="18" class="g"/><line x1="-6" y1="78" x2="755.839288185429" y2="78" class="g"/>
+<rect x="320.2" y="16" width="0" height="0"/>
+</svg></div>
+    <ul class="regras">
+      <li><b>Grade de 4.</b> O cartão tem 18 × 24 módulos (proporção 3:4 da figurinha), raio de 2 módulos e a ponta dobrada a 45°, com 5 módulos.</li>
+      <li><b>A ponta é o canto refletido.</b> A aba dobrada é o mesmo canto arredondado, espelhado pela linha da dobra. Por isso ela tem o raio do cartão.</li>
+      <li><b>O 1.</b> Haste de 14 unidades e bandeira curta, sem pé, como os números de placar. Ocupa 60 das 96 unidades de altura, centrado na vertical.</li>
+      <li><b>O ª.</b> Um “a” de um andar só. O bojo é uma bola de raio 9,5 com um gomo pentagonal girado 18° no miolo e encosta na linha de cal num ponto só.</li>
+      <li><b>Linhas comuns.</b> O topo do ª é o topo do 1. Na assinatura horizontal, o 1 tem a altura exata das maiúsculas do nome.</li>
+      <li><b>Tamanho mínimo.</b> Figurinha com 24 px de altura na tela e 8 mm no impresso. Abaixo disso, use só o nome.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="t4">
+  <h2 id="t4">Cores</h2>
+  <div class="paleta">
+    <div class="sw"><div class="chip" style="background:#FFD400;color:#1A1610;"><span>#FFD400</span></div><h4>Amarelo figurinha</h4><p>Cor fixa da marca: a figurinha, PRIMEIRA no negativo, etiquetas HISTÓRIA e QUIZ.</p></div>
+    <div class="sw"><div class="chip" style="background:#1A1610;color:#fff;"><span>#1A1610</span></div><h4>Tinta de jornal</h4><p>Letras, o 1ª, a faixa do gancho. Um preto quente, de impressão.</p></div>
+    <div class="sw"><div class="chip" style="background:#E9E3D3;color:#1A1610;"><span>#E9E3D3</span></div><h4>Papel-jornal</h4><p>Fundo do avatar, dos destaques e das peças claras. O verso da figurinha.</p></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF;color:#1A1610;box-shadow:inset 0 0 0 1px #0002"><span>#FFFFFF</span></div><h4>Cal</h4><p>Texto sobre foto e sobre a faixa. As linhas do gramado.</p></div>
+    <div class="sw"><div class="chip" style="background:#FF3D2E;color:#fff;"><span>#FF3D2E</span></div><h4>Vermelho plantão</h4><p>Só na etiqueta PLANTÃO. Nunca na marca.</p></div>
+  </div>
+  <div class="neutro">
+    <div><h3>Por que é neutro</h3><p>O amarelo é a cor da Seleção, que é de todas as torcidas. Nenhum dos 12 grandes do Brasil usa amarelo como cor principal. Os casos mais próximos são o Mirassol (amarelo com verde) e o Amazonas (amarelo com preto).</p></div>
+    <div><h3>Como evitar parecer de alguém</h3><p>O amarelo nunca aparece ao lado do verde na marca, para não lembrar o Mirassol. Também nunca vira listra amarela e preta, para não lembrar Amazonas, Peñarol ou Dortmund. O papel-jornal é o que tira o amarelo e o preto do território do 433: lá é bloco chapado; aqui é figurinha colada no papel.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t5">
+  <h2 id="t5">Tipografia</h2>
+  <div class="tipos">
+    <div class="tipo"><div class="amostra" style="font-family:TPFutura">TOQUE PRIMEIRA 1962</div><p><b>Futura Condensed ExtraBold.</b> O nome (convertido em curvas no SVG), ganchos, etiquetas de série e títulos. É a letra das revistas esportivas dos anos 70, ainda moderna.</p></div>
+    <div class="tipo"><div class="amostra" style="font-family:TPFuturaB;font-size:48px">de</div><p><b>Futura Bold.</b> Só na ligadura “de” do nome. Não use em outro lugar.</p></div>
+    <div class="tipo"><div class="amostra" style="font-family:TPPlacar;font-size:68px">PALMEIRAS 2 × 1 TOLUCA</div><p><b>DIN Condensed Bold.</b> Placar, números grandes e contagem. Mantida do sistema atual dos reels.</p></div>
+    <div class="tipo"><div class="amostra" style="font-family:TPLegenda;font-size:40px">Nem sempre a camisa foi amarela</div><p><b>Inter ExtraBold.</b> A legenda falada, uma linha por vez. Mantida do sistema atual.</p></div>
+    <div class="tipo"><div class="amostra" style="font-size:28px;line-height:1.3">Foto: El Gráfico nº 2233 (domínio público), via Wikimedia Commons</div><p><b>Avenir Next Medium.</b> Créditos, fontes e textos de apoio.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t6">
+  <h2 id="t6">Aplicações</h2>
+  <div class="apps">
+    <figure class="c4"><img class="avatarimg" src="png/avatar.png" alt="Foto de perfil: figurinha amarela 1ª inclinada sobre papel-jornal, recortada em círculo"><figcaption>Foto de perfil, 1080 × 1080. A figurinha inclinada 6°, como se tivesse acabado de ser colada.</figcaption></figure>
+    <figure class="c8" style="grid-column:span 8"><img src="png/teste-pequeno.png" alt="Avatar em 110, 64 e 32 px no Instagram claro e escuro"><figcaption>Teste de tamanho: 110, 64 e 32 px, no modo claro e no escuro. Aos 32 px ainda se lê um cartão amarelo com um 1.</figcaption></figure>
+    <figure class="c12"><img src="png/destaques.png" alt="Seis capas de destaque: Plantão, Mercado, História, Quiz, Seleção e Sobre"><figcaption>Destaques: cada capa é uma figurinha da coleção, com o desenho em tinta. A inclinação muda de uma para outra, como num álbum colado à mão.</figcaption></figure>
+    <figure class="c4"><img src="png/capa-reel.png" alt="Capa de reel da série HISTÓRIA com foto de Garrincha"><figcaption>Capa de reel, série HISTÓRIA. A etiqueta é uma figurinha colada sobre a faixa do gancho.</figcaption></figure>
+    <figure class="c4"><img src="png/capa-reel-plantao.png" alt="Capa de reel da série PLANTÃO com destaque verde do Palmeiras"><figcaption>O mesmo layout num PLANTÃO do Palmeiras: barra, progresso e contexto em verde; a marca continua amarela.</figcaption></figure>
+    <figure class="c4"><img src="png/rascunhos.png" alt="Folha de rascunhos com quatro conceitos de símbolo"><figcaption>Rascunhos. Escolhido o C: lê “primeira” em português, tem o toque dentro do desenho e ainda se reconhece aos 32 px.</figcaption></figure>
+    <figure class="c12"><img src="png/selo-reel.png" alt="Selo do rodapé do reel em tamanho real sobre a foto"><figcaption>Selo do rodapé em tamanho real: figurinha com 46 px de altura e o nome na altura do 1, sobre um meio-tom de impressão que escurece o pé da foto.</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="t7">
+  <h2 id="t7">Faça e não faça</h2>
+  <div class="fn">
+    <div><h3><span class="marca" style="background:var(--tinta)" aria-hidden="true">✓</span>Faça</h3><ol>
+      <li>Use a figurinha amarela sobre foto, tinta ou papel-jornal. Sobre o próprio amarelo, use a versão em uma cor.</li>
+      <li>Mantenha a marca sempre amarela, tinta e branca. Quem muda de cor é o destaque do time, nunca a figurinha.</li>
+      <li>Use o meio-tom só no pé da foto, para dar leitura ao selo e ao crédito.</li>
+    </ol></div>
+    <div><h3><span class="marca" style="background:var(--plantao)" aria-hidden="true">✕</span>Não faça</h3><ol>
+      <li>Não pinte a figurinha com a cor de um clube, nem ponha escudo, estrela ou troféu ao lado dela.</li>
+      <li>Não redesenhe o ª como “º” nem troque a bola por um desenho de bola com gomos. O detalhe só funciona porque é discreto.</li>
+      <li>Não junte amarelo com verde na marca, nem faça listras amarelas e pretas.</li>
+    </ol></div>
+  </div>
+</section>
+
+<section aria-labelledby="t8">
+  <h2 id="t8">Como entra no sistema dos reels</h2>
+  <div class="sis">
+    <div>
+      <h3>Fixo: a marca</h3>
+      <p>Sempre no amarelo figurinha, em qualquer matéria.</p>
+      <div class="fixo">
+        <div><svg viewBox="0 0 72 96" width="27" height="36"><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" fill="#FFD400"/>
+<path d="M72 76 L52 96 L49 95 V82 A8 8 0 0 1 58 73 Z" fill="#1A1610" opacity=".18"/>
+<path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#E9E3D3"/>
+<g fill="#1A1610" fill-rule="evenodd"><path d="M24 18 H35 V78 H21 V35.5 L11 40 V28.5 Z" transform="translate(0 0)"/><path d="M39 27.5 A9.5 9.5 0 1 0 58 27.5 A9.5 9.5 0 1 0 39 27.5 Z M49.72 23.69 L52.50 27.48 L49.75 31.30 L45.27 29.86 L45.25 25.16 Z" transform="translate(0 0)"/><path d="M53.5 18 H59.5 V37 H53.5 Z" transform="translate(0 0)"/><path d="M38 37 H61 V42.5 H38 Z" transform="translate(0 0)"/></g></svg><span>Selo do rodapé e selo final “Siga @toquedeprimeira”.</span></div>
+        <div><svg viewBox="0 0 72 96" width="27" height="36"><path d="M8 0 H64 A8 8 0 0 1 72 8 V76 L52 96 H8 A8 8 0 0 1 0 88 V8 A8 8 0 0 1 8 0 Z" fill="#FFD400"/><path d="M72 76 L52 96 V84 A8 8 0 0 1 60 76 Z" fill="#E9E3D3"/></svg><span>Etiquetas HISTÓRIA, EM NÚMEROS e QUIZ, desenhadas como figurinha com a ponta dobrada. PLANTÃO usa o vermelho.</span></div>
+        <div><svg viewBox="0 0 40 40" width="36" height="36"><rect x="0" y="12" width="40" height="16" fill="#1A1610"/></svg><span>Faixa do gancho em tinta, letra Futura Condensed em branco.</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Variável: a cor do time</h3>
+      <p>Vem de <code>reels/scripts/clubes.mjs</code> e entra na barra à esquerda do gancho, na barra de progresso, no contexto, na palavra falada e no placar. Sem time na matéria, o destaque volta para o amarelo.</p>
+      <div class="clubes"><span><i style="background:#2DBE5C"></i>Palmeiras</span><span><i style="background:#F2283A"></i>Flamengo</span><span><i style="background:#3D8BFF"></i>Cruzeiro</span><span><i style="background:#4FB3F0"></i>Grêmio</span><span><i style="background:#FFFFFF"></i>Corinthians</span><span><i style="background:#D33C5E"></i>Fluminense</span></div>
+      <p style="margin-top:16px;font-size:15px">Para trocar o raio atual: no <code>composicao-toque.mjs</code>, a função <code>monograma(46)</code> passa a devolver <code>svg/simbolo.svg</code> com 46 px de altura, e o texto do selo usa <code>svg/logotipo.svg</code> negativo.</p>
+    </div>
+  </div>
+</section>
+
+</main></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toque de Primeira: marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F3F1EA; --fg:#141414; --muted:#5d5d5a; --line:#d9d5c8; --card:#fff; --sol:#FFD400; }
+  :root[data-theme="dark"] { --bg:#101010; --fg:#f2f2f2; --muted:#a3a3a0; --line:#2c2c2c; --card:#1a1a1a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#101010; --fg:#f2f2f2; --muted:#a3a3a0; --line:#2c2c2c; --card:#1a1a1a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 16px/1.55 Inter, system-ui, sans-serif; }
+  img { display:block; max-width:100%; height:auto; border-radius:10px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:clamp(24px,4vw,56px) max(4vw,16px); }
+  header { display:grid; gap:14px; max-width:760px; margin-bottom:40px; }
+  h1 { font:800 clamp(44px,7vw,84px)/.92 "Barlow Condensed", sans-serif; margin:0; letter-spacing:-.5px; }
+  h1 span { background:var(--sol); color:#141414; padding:0 .12em; }
+  header p { margin:0; color:var(--muted); font-size:18px; }
+  .duas { display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,3vw,36px); }
+  .dir { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:clamp(18px,2.4vw,30px); display:grid; gap:22px; align-content:start; }
+  .dir h2 { font:800 46px/1 "Barlow Condensed", sans-serif; margin:0; }
+  .dir h2 small { display:block; font:600 20px/1.2 Inter, sans-serif; color:var(--muted); margin-top:6px; }
+  .ideia { margin:0; font-size:17px; }
+  .topo { display:grid; grid-template-columns:1fr 1.15fr; gap:14px; align-items:center; }
+  figure { margin:0; display:grid; gap:6px; }
+  figcaption { font-size:13px; color:var(--muted); }
+  .capas { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .lista { margin:0; padding-left:20px; display:grid; gap:6px; }
+  .lista.menos li::marker { content:"– "; }
+  .lista.mais li::marker { content:"+ "; }
+  h3 { font:800 24px/1 "Barlow Condensed", sans-serif; margin:0 0 8px; }
+  .leitura { margin-top:40px; display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(18px,3vw,36px); align-items:start; }
+  .leitura .box { border-left:8px solid var(--sol); padding:4px 0 4px 20px; }
+  .leitura p { margin:0 0 12px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); }
+  @media (max-width: 860px) { .duas, .leitura { grid-template-columns:1fr; } }
+  @media (max-width: 480px) { .topo { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Toque de <span>Primeira</span>: duas direções de marca</h1>
+    <p>Dois caminhos para o logo e a identidade do perfil. Escolha um para seguirmos. Dá para escolher um e pegar um detalhe do outro.</p>
+  </header>
+
+  <section class="duas">
+    <article class="dir">
+      <h2>A · O instante do toque<small>Transmissão esportiva, limpa e cinética</small></h2>
+      <p class="ideia">O símbolo escreve <b>1ª</b>, de “primeira”. No “a”, a bola tem um lado reto, que é o momento exato em que encosta na chuteira, e o traço do ordinal faz o papel do gramado. Geometria precisa, nome em letra condensada de placar.</p>
+      <div class="topo">
+        <figure><img src="img/a-avatar.jpg" alt="Foto de perfil da direção A: 1ª preto sobre círculo amarelo"><figcaption>Foto de perfil</figcaption></figure>
+        <figure><img src="img/a-teste-pequeno.jpg" alt="Teste de leitura da direção A em 110, 64 e 32 pixels"><figcaption>Leitura em 110, 64 e 32 px</figcaption></figure>
+      </div>
+      <figure><img src="img/a-logo-horizontal-escuro.jpg" alt="Logo horizontal da direção A sobre fundo escuro"><figcaption>Logo horizontal</figcaption></figure>
+      <div class="capas">
+        <figure><img src="img/a-capa.jpg" alt="Capa de reel com a direção A aplicada"><figcaption>Capa de reel (selo no rodapé)</figcaption></figure>
+        <figure><img src="img/a-logo-horizontal-claro.jpg" alt="Logo horizontal da direção A sobre fundo claro"><figcaption>Versão em fundo claro</figcaption></figure>
+      </div>
+      <figure><img src="img/a-destaques.jpg" alt="Seis capas de destaque da direção A"><figcaption>Capas dos destaques</figcaption></figure>
+      <div><h3>A favor</h3><ul class="lista mais"><li>O símbolo diz o nome sozinho e mostra bola e contato sem clichê.</li><li>A mais legível em tamanho pequeno. Combina com o visual atual dos reels sem mudar nada.</li></ul></div>
+      <div><h3>Contra</h3><ul class="lista menos"><li>Selo numérico amarelo e preto: é da mesma família visual do 433.</li><li>Mais sóbria, com menos “calor” de torcida.</li></ul></div>
+    </article>
+
+    <article class="dir">
+      <h2>B · Figurinha 1ª<small>Cultura de bola, calorosa e atemporal</small></h2>
+      <p class="ideia">A marca é uma <b>figurinha de álbum</b>, algo que toda torcida conhece, com a ponta descolando. Dentro dela está o 1ª, com a bola encostando na linha de cal. O nome tem um “de” pequeno em ligadura, e o fundo usa papel-jornal.</p>
+      <div class="topo">
+        <figure><img src="img/b-avatar.jpg" alt="Foto de perfil da direção B: figurinha amarela com 1ª"><figcaption>Foto de perfil</figcaption></figure>
+        <figure><img src="img/b-teste-pequeno.jpg" alt="Teste de leitura da direção B em 110, 64 e 32 pixels"><figcaption>Leitura em 110, 64 e 32 px</figcaption></figure>
+      </div>
+      <figure><img src="img/b-logo-horizontal-escuro.jpg" alt="Logo horizontal da direção B sobre fundo escuro"><figcaption>Logo horizontal</figcaption></figure>
+      <div class="capas">
+        <figure><img src="img/b-capa.jpg" alt="Capa de reel Plantão com a direção B aplicada"><figcaption>Capa de reel, Plantão</figcaption></figure>
+        <figure><img src="img/b-capa-historia.jpg" alt="Capa de reel História com a direção B aplicada"><figcaption>Capa de reel, História</figcaption></figure>
+      </div>
+      <figure><img src="img/b-destaques.jpg" alt="Seis capas de destaque da direção B como coleção de figurinhas"><figcaption>Capas dos destaques: viram uma coleção</figcaption></figure>
+      <div><h3>A favor</h3><ul class="lista mais"><li>Mais original e com mais personalidade. Não se parece com 433, ge nem CazéTV.</li><li>Rende uma linguagem inteira: destaques como coleção, etiquetas “coladas”, “figurinha do dia”.</li></ul></div>
+      <div><h3>Contra</h3><ul class="lista menos"><li>Retângulo amarelo inclinado pode ser lido como <b>cartão amarelo</b>. Dá para usar a favor ou ajustar.</li><li>Aos 32 px o ª vira mancha. Pede mudar a letra das capas dos reels.</li></ul></div>
+    </article>
+  </section>
+
+  <section class="leitura">
+    <div class="box">
+      <h3>Minha leitura</h3>
+      <p>Os dois designers chegaram sozinhos ao mesmo achado: o <b>1ª</b>. Isso é um bom sinal, porque o número escreve “primeira” e o nome vira símbolo sem precisar de bola com rastro, escudo ou troféu. A escolha real é a <b>roupa</b> desse símbolo.</p>
+      <p><b>A</b> é o caminho seguro e rápido: encaixa nos reels de hoje e lê muito bem pequeno. <b>B</b> é o caminho memorável: tem mais cara de marca própria e uma linguagem que rende série, mas exige ajustar o visual dos reels.</p>
+      <p>Para um perfil que quer ser lembrado entre centenas de páginas de futebol, eu iria de <b>B</b>, com dois ajustes: ponta da figurinha menos parecida com cartão e o ª mais grosso para ler em 32 px.</p>
+    </div>
+    <table>
+      <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        <tr><td>Originalidade</td><td>Média</td><td>Alta</td></tr>
+        <tr><td>Leitura pequena</td><td>Ótima</td><td>Boa (fraca em 32 px)</td></tr>
+        <tr><td>Neutralidade de clube</td><td>Total</td><td>Total</td></tr>
+        <tr><td>Encaixe nos reels atuais</td><td>Imediato</td><td>Pede ajuste</td></tr>
+        <tr><td>Rende linguagem própria</td><td>Pouco</td><td>Muito</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

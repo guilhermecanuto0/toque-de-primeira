@@ -1,0 +1,16 @@
+# dependências e saídas
+node_modules/
+reels/build/
+reels/out/
+.env
+.env.*
+.DS_Store
+
+# fonte da Apple (só existe no macOS, não pode ser redistribuída); os reels usam a Futura do próprio macOS
+reels/fonts/DINCondensed-Bold.ttf
+
+# rascunhos e páginas geradas da marca
+marca/direcao-b/png-v1/
+marca/direcao-b/svg-v1/
+marca/direcao-b/fonte/nucleo-v1.cjs
+marca/direcao-b/fonte/pg-*.html
