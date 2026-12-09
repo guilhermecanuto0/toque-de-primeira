@@ -1,0 +1,19 @@
+name: Conferir conexão do WoopSocial
+
+# Só confere se a chave do WoopSocial enxerga o @toquedeprimeira conectado. Não gera vídeo nem publica nada.
+on: workflow_dispatch
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      WOOPSOCIAL_PROJECT_ID: ${{ vars.WOOPSOCIAL_PROJECT_ID }}
+      WOOPSOCIAL_IG_TOQUE: toquedeprimeira
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node reels/scripts/postar.mjs --conferir
