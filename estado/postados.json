@@ -38,5 +38,18 @@
     "formato": "MERCADO",
     "gancho": "Galo procura Rodrigo Caetano",
     "post": "204452937634676736"
+  },
+  {
+    "quando": "2026-12-10T11:39:31.248Z",
+    "chave": "santos-saf-aporte-300-milhoes",
+    "titulo": "Luduvice defende SAF, garante aporte de R$ 300 milhões e quer Santos no Pacaembu",
+    "link": "https://www.gazetaesportiva.com/times/santos/ivan-luduvice-santos-aporte-300-milhoes-saf-pacaembu/",
+    "veiculo": "Gazeta Esportiva",
+    "clubes": [
+      "santos"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "Promessa de R$ 300 mi no Santos",
+    "post": "204562797453901824"
   }
 ]
