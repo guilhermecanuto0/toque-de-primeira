@@ -34,12 +34,14 @@ let ultima = 0;
 async function wd(params) {
   const url = "https://www.wikidata.org/w/api.php?" + new URLSearchParams({ format: "json", formatversion: "2", ...params });
   for (let t = 1; ; t++) {
-    const gap = 400 - (Date.now() - ultima); // a Wikidata corta quem pede rápido demais
+    const gap = 750 - (Date.now() - ultima); // a Wikidata corta quem pede rápido demais
     if (gap > 0) await espera(gap);
     ultima = Date.now();
+    let pausa = t * 4000;
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
       const txt = await r.text();
+      if (r.status === 429) pausa = Math.max(pausa, Number(r.headers.get("retry-after") || 0) * 1000);
       if (r.ok && txt.startsWith("{")) {
         const j = JSON.parse(txt);
         if (!j.error) return j;
@@ -48,8 +50,8 @@ async function wd(params) {
     } catch (e) {
       if (t >= 4) throw e;
     }
-    if (t >= 4) throw new Error("Wikidata sem resposta");
-    await espera(t * 3000);
+    if (t >= 5) throw new Error("Wikidata sem resposta");
+    await espera(Math.min(pausa, 20000));
   }
 }
 
@@ -89,11 +91,11 @@ async function clubeQ(slug) {
 /** Candidatos para um nome: quem passou pelo clube, pessoas com esse nome e o que mais a busca trouxer (estádios) */
 async function candidatos(nome, clube) {
   const ids = new Set();
-  if (clube) for (const id of await buscarIds(`${nome} haswbstatement:P54=${clube}`, 4).catch(() => [])) ids.add(id);
+  if (clube) for (const id of await buscarIds(`${nome} haswbstatement:P54=${clube}`, 6).catch(() => [])) ids.add(id);
   for (const id of await buscarIds(`${nome} haswbstatement:P106=Q937857|P106=Q628099`, 4).catch(() => [])) ids.add(id); // jogador | técnico
-  for (const id of await buscarIds(`${nome} haswbstatement:P31=Q5`, 3).catch(() => [])) ids.add(id);
-  for (const id of await buscarIds(nome, 3).catch(() => [])) ids.add(id);
-  return entidades([...ids].slice(0, 10));
+  const porNome = await wd({ action: "wbsearchentities", search: nome, language: "pt", uselang: "pt", type: "item", limit: "6" }).catch(() => ({}));
+  for (const r of porNome.search ?? []) ids.add(r.id);
+  return entidades([...ids].slice(0, 14));
 }
 
 // ---------- Commons: fotos ligadas à entidade ----------
@@ -213,10 +215,11 @@ export async function fotosDaPauta(pauta, dir, { contexto = "" } = {}) {
   const falas = pauta.blocos.map((b, i) => `${i + 1}. ${b.fala}`).join("\n");
   const escolhas = await identificar(pauta, `${contexto}\n${falas}`.slice(0, 4000), mapa).catch((e) => (log("identificação falhou:", e.message), {}));
   const entDe = new Map();
+  const escolhaDe = new Map(Object.entries(escolhas).map(([k, v]) => [norm(k), v]));
   for (const [n, cs] of mapa) {
-    const e = cs.find((c) => c.id === escolhas[n]);
+    const e = cs.find((c) => c.id === escolhaDe.get(norm(n)));
     entDe.set(n, e ?? null);
-    log(`${n} → ${e ? `${e.id} ${e.nome} (${e.desc})` : "ninguém com certeza"}`);
+    log(`${n} (${cs.length} candidatos) → ${e ? `${e.id} ${e.nome} (${e.desc})` : "ninguém com certeza"}`);
   }
 
   // 2. acervo: pessoas/lugares confirmados + estádio do clube (ilustrativa)
