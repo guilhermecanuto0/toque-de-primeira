@@ -1,0 +1,95 @@
+{
+  "formato": "PLANTÃO",
+  "contexto": "Champions League",
+  "time": "real-madrid",
+  "gancho": "Mbappé brilha e Real faz 4 a 2",
+  "titulo": "Real Madrid vence o Arsenal por 4 a 2 fora de casa e mantém 100% na Champions",
+  "resumo": "Com dois gols de Mbappé, o Real Madrid bateu o Arsenal por 4 a 2 em Londres e alcançou a sexta vitória em seis jogos na Champions League.",
+  "pergunta": "Quem segura o Real Madrid na Champions?",
+  "hashtags": [
+    "futebol",
+    "realmadrid",
+    "arsenal",
+    "championsleague",
+    "mbappe",
+    "futeboleuropeu"
+  ],
+  "busca_principal": "Kylian Mbappé",
+  "fontes": "Placar",
+  "velocidade": "+14%",
+  "blocos": [
+    {
+      "fala": "O Real Madrid venceu o Arsenal por 4 a 2 no Estádio Emirates, pela sexta rodada da fase da liga da Champions League, e manteve os 100% de aproveitamento.",
+      "busca": "Kylian Mbappé",
+      "dado": {
+        "tipo": "placar",
+        "casa": "ARSENAL",
+        "fora": "REAL MADRID",
+        "golsCasa": "2",
+        "golsFora": "4",
+        "casaId": "arsenal",
+        "foraId": "real-madrid",
+        "rotulo": "Champions League"
+      },
+      "imagem": "auto-0"
+    },
+    {
+      "fala": "Em um primeiro tempo frenético com seis gols, Mbappé marcou duas vezes, enquanto Diomandé e Bellingham completaram para o time comandado por José Mourinho.",
+      "busca": "José Mourinho",
+      "dado": null,
+      "imagem": "auto-1"
+    },
+    {
+      "fala": "Odegaard e Gyökeres descontaram para os ingleses, que sofreram a primeira derrota nesta edição da competição europeia.",
+      "busca": "Martin Odegaard",
+      "dado": {
+        "tipo": "numero",
+        "valor": "18",
+        "rotulo": "pontos em 6 jogos"
+      },
+      "imagem": "auto-2"
+    },
+    {
+      "fala": "Com o resultado, o Real Madrid chegou a 18 pontos. No domingo, a equipe espanhola recebe o Osasuna, enquanto o Arsenal enfrenta o Bournemouth.",
+      "busca": "Jude Bellingham",
+      "dado": null,
+      "imagem": "auto-3"
+    }
+  ],
+  "id": "2026-12-09-real-madrid-vence-arsenal-mbappe",
+  "fotos": [
+    {
+      "id": "auto-0",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-real-madrid-vence-arsenal-mbappe/auto-0.jpg",
+      "autor": "Bryan Berlin",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AKylian_Mbappe_France_v_Spain_7.24.26-052.jpg"
+    },
+    {
+      "id": "auto-1",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-real-madrid-vence-arsenal-mbappe/auto-1.jpg",
+      "autor": "Zafer",
+      "licenca": "CC BY 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AJos%C3%A9_Mourinho_20250206_(2).jpg"
+    },
+    {
+      "id": "auto-2",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-real-madrid-vence-arsenal-mbappe/auto-2.jpg",
+      "autor": "Bryan Berlin",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AMartin_Odegaard_Morocco_v_Norway_7_June_2026-56.jpg"
+    },
+    {
+      "id": "auto-3",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-real-madrid-vence-arsenal-mbappe/auto-3.jpg",
+      "autor": "Bryan Berlin",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AJude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg"
+    }
+  ],
+  "link": "https://placar.com/champions-league/real-madrid-vence-o-arsenal-e-mantem-campanha-perfeita-na-champions-league/"
+}

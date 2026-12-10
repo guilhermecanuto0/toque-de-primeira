@@ -8,12 +8,12 @@ import { limpar } from "./fontes.mjs";
 const API = "https://commons.wikimedia.org/w/api.php";
 // a Wikimedia pede um User-Agent que identifique o robô
 const UA = "ToqueDePrimeiraReels/1.0 (reels de futebol; Wikimedia Commons API)";
-const LIVRE = /^(cc[ -]?by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-|domínio público)/i;
-const PROIBIDO = /\b(nc|nd)\b|non-?commercial|no ?deriv/i;
-const NAO_FOTO = /logo|escudo|crest|badge|emblem|coat of arms|bras[ãa]o|kit|uniforme|shirt template|map|mapa|diagram|chart|signature|assinatura|flag of|bandeira d/i;
+export const LIVRE = /^(cc[ -]?by(-sa)?([ -][\d.]+)?|cc0|public domain|pd\b|pd-|domínio público)/i;
+export const PROIBIDO = /\b(nc|nd)\b|non-?commercial|no ?deriv/i;
+export const NAO_FOTO = /logo|escudo|crest|badge|emblem|coat of arms|bras[ãa]o|kit|uniforme|shirt template|map|mapa|diagram|chart|signature|assinatura|flag of|bandeira d/i;
 
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
-async function api(params) {
+export async function api(params) {
   const url = `${API}?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
   for (let t = 1; ; t++) {
     const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
@@ -27,6 +27,42 @@ async function api(params) {
 }
 
 const ano = (s) => Number(String(s ?? "").match(/(19|20)\d{2}/)?.[0] ?? 0);
+
+/** Páginas de arquivo do Commons (com imageinfo) → fotos com licença livre, sem logo/mapa, de pelo menos 700 px */
+export function paginasParaFotos(j, tokens = []) {
+  return (j.query?.pages ?? [])
+    .map((p) => {
+      const ii = p.imageinfo?.[0];
+      if (!ii) return null;
+      const md = ii.extmetadata ?? {};
+      const lic = limpar(md.LicenseShortName?.value);
+      const titulo = p.title.replace(/^File:/, "");
+      const nome = titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return {
+        titulo,
+        url: ii.thumburl || ii.url,
+        largura: ii.width,
+        altura: ii.height,
+        mime: ii.mime,
+        licenca: lic,
+        autor: limpar(md.Artist?.value).replace(/\s*\(talk\)$/i, "").slice(0, 60) || "autor desconhecido",
+        ano: ano(md.DateTimeOriginal?.value) || ano(md.DateTime?.value),
+        descricao: limpar(md.ImageDescription?.value).slice(0, 200),
+        acerto: tokens.length ? tokens.filter((t) => nome.includes(t)).length / tokens.length : 1,
+        pagina: `https://commons.wikimedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, "_"))}`,
+      };
+    })
+    .filter(
+      (f) =>
+        f &&
+        /jpe?g|png|webp/.test(f.mime) &&
+        f.largura >= 700 &&
+        f.altura >= 700 &&
+        LIVRE.test(f.licenca) &&
+        !PROIBIDO.test(f.licenca) &&
+        !NAO_FOTO.test(f.titulo),
+    );
+}
 
 /**
  * Procura fotos para um termo (nome do jogador, técnico, estádio). Devolve candidatas ordenadas:
@@ -49,37 +85,7 @@ export async function procurar(termo, { max = 6 } = {}) {
     .replace(/[̀-ͯ]/g, "")
     .split(/\s+/)
     .filter((w) => w.length > 2);
-  const fotos = (j.query?.pages ?? [])
-    .map((p) => {
-      const ii = p.imageinfo?.[0];
-      if (!ii) return null;
-      const md = ii.extmetadata ?? {};
-      const lic = limpar(md.LicenseShortName?.value);
-      const titulo = p.title.replace(/^File:/, "");
-      const nome = titulo.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-      return {
-        titulo,
-        url: ii.thumburl || ii.url,
-        largura: ii.width,
-        altura: ii.height,
-        mime: ii.mime,
-        licenca: lic,
-        autor: limpar(md.Artist?.value).replace(/\s*\(talk\)$/i, "").slice(0, 60) || "autor desconhecido",
-        ano: ano(md.DateTimeOriginal?.value) || ano(md.DateTime?.value),
-        acerto: tokens.filter((t) => nome.includes(t)).length / Math.max(1, tokens.length),
-        pagina: `https://commons.wikimedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, "_"))}`,
-      };
-    })
-    .filter(
-      (f) =>
-        f &&
-        /jpe?g|png|webp/.test(f.mime) &&
-        f.largura >= 700 &&
-        f.altura >= 700 &&
-        LIVRE.test(f.licenca) &&
-        !PROIBIDO.test(f.licenca) &&
-        !NAO_FOTO.test(f.titulo),
-    );
+  const fotos = paginasParaFotos(j, tokens);
   // nome do assunto no arquivo vale mais; depois foto recente (jogador no clube atual) e resolução
   fotos.sort((a, b) => b.acerto - a.acerto || b.ano - a.ano || b.altura - a.altura);
   return fotos.filter((f) => f.acerto >= 0.5).slice(0, max);

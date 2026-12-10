@@ -1,0 +1,91 @@
+{
+  "formato": "MERCADO",
+  "contexto": "Fluminense",
+  "time": "fluminense",
+  "gancho": "Flu trava proposta por Ganso",
+  "titulo": "Fluminense trava oferta por Ganso, que conversa com o Santos para 2027",
+  "resumo": "O Fluminense não pretende aumentar a oferta para renovar com Paulo Henrique Ganso. O meia negocia uma possível volta ao Santos.",
+  "pergunta": "Ganso deve voltar para o Santos?",
+  "hashtags": [
+    "futebol",
+    "fluminense",
+    "santos",
+    "ganso",
+    "neymar",
+    "mercadodabola",
+    "futebolbrasileiro"
+  ],
+  "busca_principal": "Paulo Henrique Ganso",
+  "fontes": "ge",
+  "velocidade": "+12%",
+  "blocos": [
+    {
+      "fala": "O Fluminense não pretende aumentar a proposta para renovar com Ganso. Segundo o ge, o meia recusou a primeira oferta e ainda não fez uma contraproposta.",
+      "busca": "Paulo Henrique Ganso",
+      "dado": null,
+      "imagem": "auto-0"
+    },
+    {
+      "fala": "O clube planeja cortar trinta por cento da folha salarial e exige uma readequação dos vencimentos do camisa dez.",
+      "busca": "Estádio do Maracanã",
+      "dado": {
+        "tipo": "numero",
+        "valor": "30%",
+        "rotulo": "corte na folha do Flu"
+      },
+      "imagem": "auto-1"
+    },
+    {
+      "fala": "Com futuro incerto no Rio, Ganso tem conversas previstas com o Santos e conta com apoio de Neymar e Gabigol para voltar.",
+      "busca": "Neymar",
+      "dado": {
+        "tipo": "troca",
+        "de": "Fluminense",
+        "para": "Santos"
+      },
+      "imagem": "auto-2"
+    },
+    {
+      "fala": "O negócio depende das eleições santistas no sábado. No Fluminense, a renovação do meia é considerada improvável.",
+      "busca": "Estádio Urbano Caldeira",
+      "dado": null,
+      "imagem": "auto-3"
+    }
+  ],
+  "id": "2026-12-09-ganso-negocia-volta-santos-fluminense",
+  "fotos": [
+    {
+      "id": "auto-0",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-ganso-negocia-volta-santos-fluminense/auto-0.jpg",
+      "autor": "Alexandre Giesbrecht",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3APaulo_Henrique_Ganso_prepara-se_para_cobrar_uma_falta.jpg"
+    },
+    {
+      "id": "auto-1",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-ganso-negocia-volta-santos-fluminense/auto-1.jpg",
+      "autor": "Boaventuravinicius",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AEst%C3%A1dio_do_Maracan%C3%A3_no_in%C3%ADcio_de_2020.jpg"
+    },
+    {
+      "id": "auto-2",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-ganso-negocia-volta-santos-fluminense/auto-2.jpg",
+      "autor": "BrazilianDude70",
+      "licenca": "CC0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3ANeymar_-_Santos_vs_Juventude_-_04-08-2025.jpg"
+    },
+    {
+      "id": "auto-3",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-ganso-negocia-volta-santos-fluminense/auto-3.jpg",
+      "autor": "Boaventuravinicius",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AEst%C3%A1dio_Urbano_Caldeira-_Santos_3x0_Vila_Nova_em_2024.jpg"
+    }
+  ],
+  "link": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/09/fluminense-nao-planeja-aumentar-oferta-para-ganso-que-negocia-volta-ao-santos.ghtml"
+}

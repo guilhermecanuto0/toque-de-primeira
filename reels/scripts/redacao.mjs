@@ -73,10 +73,10 @@ CAMPOS:
 - resumo: 1 ou 2 frases para a legenda do post;
 - pergunta: pergunta curta para os comentários, até 42 caracteres (ex.: "Acertou na escolha?", "Quem ganha a final?");
 - hashtags: 5 a 7, sem #, sem acento (ex.: futebol, palmeiras, brasileirao);
-- busca_principal: nome completo da pessoa central da notícia (jogador, técnico, dirigente) ou do estádio, como aparece na Wikipédia;
+- busca_principal: nome completo e inequívoco da pessoa central da notícia (jogador, técnico, dirigente) como no título da Wikipédia, nunca só o primeiro nome ou apelido comum ("André Trindade", não "André"; "Paulo Henrique Ganso", não "Ganso"). Se a matéria só traz o apelido, use o nome completo que você tiver certeza que é dessa pessoa; sem certeza, use o apelido mesmo;
 - blocos: 4 ou 5. Cada bloco: {"fala": "...", "busca": "...", "dado": {...} ou null}
   - fala: 1 ou 2 frases, até 200 caracteres. O 1º bloco já entrega a notícia (quem, o quê). O último diz o que vem agora (próximo jogo, prazo, decisão). Total de 65 a 95 palavras somando as falas;
-  - busca: termo para achar UMA FOTO desse trecho no Wikimedia Commons: nome completo de uma pessoa da matéria ou o nome de um estádio. Nunca time genérico, nunca "torcida";
+  - busca: quem a FOTO desse trecho deve mostrar: nome completo e inequívoco de uma pessoa do futebol citada na matéria (mesma regra do busca_principal) ou o nome oficial de um estádio. Se o trecho fala de alguém de fora do futebol (juiz, advogado, político) ou de algo abstrato (dinheiro, contrato, tabela), repita o busca_principal. Nunca time genérico, nunca "torcida";
   - dado (no máximo 2 no reel, só com números da matéria). Tipos:
     {"tipo":"placar","casa":"PALMEIRAS","fora":"TOLUCA","golsCasa":"2","golsFora":"1","casaId":"palmeiras","foraId":"toluca","rotulo":"Copa Intercontinental"}
     {"tipo":"numero","valor":"19","rotulo":"gols na temporada"}

@@ -1,0 +1,90 @@
+{
+  "formato": "MERCADO",
+  "contexto": "Corinthians",
+  "time": "corinthians",
+  "gancho": "André obtém liminar na Justiça",
+  "titulo": "André obtém liminar na Justiça para rescindir com o Corinthians",
+  "resumo": "A Justiça do Trabalho concedeu liminar liberando o meio-campista André do Corinthians devido a salários atrasados. O atleta negociava com o Napoli.",
+  "pergunta": "O que achou da saída de André?",
+  "hashtags": [
+    "futebol",
+    "corinthians",
+    "timao",
+    "andre",
+    "napoli",
+    "mercadodabola"
+  ],
+  "busca_principal": "André",
+  "fontes": "Estadão",
+  "velocidade": "+12%",
+  "blocos": [
+    {
+      "fala": "A Justiça do Trabalho concedeu uma liminar que libera o meio-campista André do Corinthians. O atleta alegou atrasos salariais e pediu a rescisão unilateral.",
+      "busca": "André",
+      "dado": null,
+      "imagem": "auto-0"
+    },
+    {
+      "fala": "A juíza Juliana Baldini deu 48 horas para a CBF dar baixa no BID. André cobra salários de setembro a novembro e depósitos de FGTS.",
+      "busca": "Juliana Baldini",
+      "dado": {
+        "tipo": "numero",
+        "valor": "R$ 10 mil",
+        "rotulo": "multa diária estipulada"
+      },
+      "imagem": "auto-1"
+    },
+    {
+      "fala": "O jogador negociava com o Napoli, que ofereceu 15 milhões de euros. O contrato com o Corinthians valia até o fim de 2029.",
+      "busca": "André",
+      "dado": {
+        "tipo": "numero",
+        "valor": "15 milhões",
+        "rotulo": "de euros oferecidos pelo Napoli"
+      },
+      "imagem": "auto-2"
+    },
+    {
+      "fala": "O Corinthians informou ao Estadão que não foi notificado oficialmente. Agora, André pode se transferir de graça para qualquer equipe.",
+      "busca": "Yuri Alberto",
+      "dado": null,
+      "imagem": "auto-3"
+    }
+  ],
+  "id": "2026-12-09-corinthians-andre-rescisao-justica",
+  "fotos": [
+    {
+      "id": "auto-0",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-corinthians-andre-rescisao-justica/auto-0.jpg",
+      "autor": "Cartographic composition: Breogan2008 . Municipal boundary d",
+      "licenca": "CC BY 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3ADistribution_of_the_name_Andr%C3%A9_by_municipality_in_Galicia%2C_2025.png"
+    },
+    {
+      "id": "auto-1",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-corinthians-andre-rescisao-justica/auto-1.jpg",
+      "autor": "John Doe",
+      "licenca": "CC0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AAndr%C3%A9_Poulin_on_a_scooter.png"
+    },
+    {
+      "id": "auto-2",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-corinthians-andre-rescisao-justica/auto-2.jpg",
+      "autor": "Pierre André Leclercq",
+      "licenca": "CC BY-SA 4.0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3ALille_Et%C3%A92016_Eglise_StAndr%C3%A9%2C_banni%C3%A8re_de_St_Andr%C3%A9.jpg"
+    },
+    {
+      "id": "auto-3",
+      "arquivo": "/Users/runner/work/toque-de-primeira/toque-de-primeira/reels/build/fotos-auto/2026-12-09-corinthians-andre-rescisao-justica/auto-3.jpg",
+      "autor": "autor desconhecido",
+      "licenca": "CC0",
+      "ilustrativa": false,
+      "origem": "https://commons.wikimedia.org/wiki/File%3AYuri-Alberto-Corinthians-2024.jpg"
+    }
+  ],
+  "link": "https://www.estadao.com.br/esportes/futebol/andre-obtem-liminar-na-justica-para-rescindir-com-o-corinthians-e-pode-se-transferir-de-graca/"
+}

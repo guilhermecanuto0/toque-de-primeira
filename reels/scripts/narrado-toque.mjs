@@ -50,7 +50,7 @@ function trilha(build, total) {
 }
 
 const licenca = (l) => l.replace(/^Public domain$/i, "domínio público");
-const creditoDe = (f) => `${f.ilustrativa ? "Imagem ilustrativa · " : ""}Foto: ${f.autor} (${licenca(f.licenca)}) via Wikimedia Commons`;
+const creditoDe = (f) => f.credito ?? `${f.ilustrativa ? "Imagem ilustrativa · " : ""}Foto: ${f.autor} (${licenca(f.licenca)}) via Wikimedia Commons`;
 
 /** Confere o vídeo: 1080×1920, 12–90 s, com áudio */
 function conferir(out) {

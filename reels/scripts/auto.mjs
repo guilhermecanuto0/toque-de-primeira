@@ -13,7 +13,7 @@ import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
 import { ultimas, lerMateria, parecidos } from "./fontes.mjs";
 import { escolher, escrever, revisar } from "./redacao.mjs";
-import { procurar, baixarFoto } from "./commons.mjs";
+import { fotosDaPauta } from "./fotos.mjs";
 import { narradoToque, legenda } from "./narrado-toque.mjs";
 import { publicar } from "./postar.mjs";
 
@@ -25,17 +25,6 @@ const SEM_VIDEO = args.includes("--sem-video");
 const NOTA_MINIMA = Number(process.env.TOQUE_NOTA_MINIMA ?? 5);
 const MAX_POR_CLUBE = Number(process.env.TOQUE_MAX_POR_CLUBE ?? 2);
 
-// estádio de cada clube: foto ilustrativa quando não há foto livre da pessoa da notícia
-const ESTADIOS = {
-  flamengo: "Estádio do Maracanã", fluminense: "Estádio do Maracanã", palmeiras: "Allianz Parque", corinthians: "Neo Química Arena",
-  "sao-paulo": "Estádio do Morumbi", santos: "Vila Belmiro", vasco: "Estádio São Januário", botafogo: "Estádio Nilton Santos",
-  gremio: "Arena do Grêmio", internacional: "Estádio Beira-Rio", cruzeiro: "Mineirão", "atletico-mg": "Arena MRV",
-  "athletico-pr": "Arena da Baixada", bahia: "Arena Fonte Nova", fortaleza: "Arena Castelão", ceara: "Arena Castelão",
-  sport: "Ilha do Retiro", vitoria: "Estádio Barradão", selecao: "Estádio do Maracanã", "real-madrid": "Santiago Bernabéu",
-  barcelona: "Camp Nou", psg: "Parc des Princes", bayern: "Allianz Arena", liverpool: "Anfield", arsenal: "Emirates Stadium",
-  chelsea: "Stamford Bridge", "manchester-city": "Etihad Stadium", "manchester-united": "Old Trafford", juventus: "Allianz Stadium Turin",
-  milan: "San Siro", inter: "San Siro",
-};
 const NAO_MATERIA = /melhores momentos|veja (as )?fotos|assista|ao vivo|onde assistir|escala[çc][ãa]o prov[áa]vel|palpite|; v[íi]deo$|v[íi]deo:|gols? de .* x .*:/i;
 
 const slug = (s) =>
@@ -47,40 +36,6 @@ async function lerEstado() {
   const todos = JSON.parse(await readFile(ESTADO, "utf8"));
   const semana = Date.now() - 7 * 86400e3;
   return todos.filter((p) => new Date(p.quando).getTime() >= semana);
-}
-
-/** Uma foto livre para cada bloco: pessoa/estádio do bloco → pessoa central → estádio do clube (ilustrativa) */
-async function fotosDoRoteiro(pauta, dir) {
-  await mkdir(dir, { recursive: true });
-  const cache = new Map();
-  const busca = async (termo) => {
-    if (!termo) return [];
-    if (!cache.has(termo)) cache.set(termo, await procurar(termo).catch(() => []));
-    return cache.get(termo);
-  };
-  const usadas = new Map(); // titulo → id
-  const extra = [];
-  const pegar = async (candidatas, ilustrativa) => {
-    const nova = candidatas.find((f) => !usadas.has(f.titulo));
-    const f = nova ?? candidatas[0];
-    if (!f) return null;
-    if (usadas.has(f.titulo)) return usadas.get(f.titulo);
-    const id = `auto-${extra.length}`;
-    const arquivo = path.join(dir, `${id}.jpg`);
-    await baixarFoto(f, arquivo);
-    extra.push({ id, arquivo, autor: f.autor, licenca: f.licenca, ilustrativa, origem: f.pagina });
-    usadas.set(f.titulo, id);
-    return id;
-  };
-  const estadio = ESTADIOS[pauta.time] ?? "Estádio do Maracanã";
-  for (const b of pauta.blocos) {
-    b.imagem =
-      (await pegar(await busca(b.busca), false)) ??
-      (await pegar(await busca(pauta.busca_principal), false)) ??
-      (await pegar(await busca(estadio), true));
-    if (!b.imagem) throw new Error(`sem foto livre para "${b.busca}"`);
-  }
-  return extra;
 }
 
 function comprimir(video) {
@@ -137,7 +92,7 @@ async function main() {
       const p = await escrever(e.item, materia);
       await revisar(p, materia);
       pauta = p;
-      escolha = e;
+      escolha = { ...e, contexto: [materia.titulo, materia.linhaFina, materia.texto?.slice(0, 1500)].filter(Boolean).join("\n") };
       break;
     } catch (err) {
       console.log(`  (pulada: ${e.item.titulo.slice(0, 60)} — ${String(err.message).slice(0, 100)})`);
@@ -155,7 +110,9 @@ async function gerarEPublicar(pauta, escolha, estado) {
   if (SEM_VIDEO) return;
 
   // 4. fotos, reel, compressão
-  const fotosExtra = await fotosDoRoteiro(pauta, path.join(REELS, "build", "fotos-auto", pauta.id));
+  const fotosExtra = await fotosDaPauta(pauta, path.join(REELS, "build", "fotos-auto", pauta.id), {
+    contexto: escolha.contexto ?? [pauta.titulo, pauta.resumo].filter(Boolean).join("\n"),
+  });
   const saida = path.join(REELS, "out", "auto", `${pauta.id}.mp4`);
   await mkdir(path.dirname(saida), { recursive: true });
   await narradoToque(pauta, { fotosExtra, saida });

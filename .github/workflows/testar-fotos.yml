@@ -1,0 +1,39 @@
+name: Testar fotos (sem vídeo)
+on:
+  workflow_dispatch:
+    inputs:
+      pautas:
+        description: "pautas (separadas por espaço) dentro de reels/pautas"
+        default: "teste-andre.json teste-caetano.json teste-mbappe-arsenal.json teste-ganso.json"
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_RESERVA: ${{ secrets.GEMINI_API_KEY_RESERVA }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-3.5-flash,gemini-3.5-flash-lite,gemini-2.5-flash' }}
+    defaults:
+      run:
+        working-directory: reels
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: reels/package-lock.json
+      - run: npm ci
+      - name: Máquina de fotos
+        run: |
+          for p in ${{ inputs.pautas }}; do
+            echo "::group::$p"
+            node scripts/fotos.mjs "pautas/$p" "build/teste-fotos/${p%.json}"
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-${{ github.run_id }}
+          path: reels/build/teste-fotos
+          retention-days: 3
