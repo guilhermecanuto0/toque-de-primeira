@@ -12,5 +12,18 @@
     "formato": "PLANTÃO",
     "gancho": "Mbappé brilha e Real faz 4 a 2",
     "post": "204398756005675008"
+  },
+  {
+    "quando": "2026-12-10T03:04:43.353Z",
+    "chave": "corinthians-andre-rescisao-justica",
+    "titulo": "André obtém liminar na Justiça para rescindir com o Corinthians e pode se transferir de graça",
+    "link": "https://www.estadao.com.br/esportes/futebol/andre-obtem-liminar-na-justica-para-rescindir-com-o-corinthians-e-pode-se-transferir-de-graca/",
+    "veiculo": "Estadão",
+    "clubes": [
+      "corinthians"
+    ],
+    "formato": "MERCADO",
+    "gancho": "André obtém liminar na Justiça",
+    "post": "204433245532585984"
   }
 ]
