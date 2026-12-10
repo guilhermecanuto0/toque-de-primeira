@@ -64,5 +64,19 @@
     "formato": "PLANTÃO",
     "gancho": "Corinthians obtém R$ 65 mi",
     "post": "204587174035718144"
+  },
+  {
+    "quando": "2026-12-10T14:58:54.507Z",
+    "chave": "real-madrid-vini-jr-banco-reserva",
+    "titulo": "Mourinho explica motivo para Vini Jr não ter saído do banco em Arsenal x Real Madrid",
+    "link": "https://trivela.com.br/europa/champions-league/mourinho-vini-jr-banco-arsenal-x-real-madrid/",
+    "veiculo": "Trivela",
+    "clubes": [
+      "real-madrid",
+      "selecao"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "Mourinho barrou Vini Jr",
+    "post": "204612974374027264"
   }
 ]
