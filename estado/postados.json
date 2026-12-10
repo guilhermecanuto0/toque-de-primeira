@@ -78,5 +78,18 @@
     "formato": "PLANTÃO",
     "gancho": "Mourinho barrou Vini Jr",
     "post": "204612974374027264"
+  },
+  {
+    "quando": "2026-12-10T20:43:25.376Z",
+    "chave": "flamengo-leonardo-jardim-saida-boto",
+    "titulo": "Boto explica saída de Jardim do Flamengo: \"Manifestou azedume de sentir que não era querido\"",
+    "link": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/10/boto-explica-saida-de-jardim-do-flamengo-manifestou-azedume-de-sentir-que-nao-era-querido.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "flamengo"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Leonardo Jardim deixa o Flamengo",
+    "post": "204699675037532160"
   }
 ]
