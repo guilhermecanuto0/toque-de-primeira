@@ -51,5 +51,18 @@
     "formato": "PLANTÃO",
     "gancho": "Promessa de R$ 300 mi no Santos",
     "post": "204562797453901824"
+  },
+  {
+    "quando": "2026-12-10T13:16:22.894Z",
+    "chave": "corinthians-aporte-65m-transfer-ban",
+    "titulo": "Corinthians obtém R$ 65 milhões para derrubar transfer bans e pagar salários atrasados",
+    "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/10/corinthians-obtem-r-65-milhoes-para-derrubar-transfer-bans-e-pagar-salarios.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "corinthians"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "Corinthians obtém R$ 65 mi",
+    "post": "204587174035718144"
   }
 ]
