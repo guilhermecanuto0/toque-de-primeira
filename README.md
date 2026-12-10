@@ -10,7 +10,11 @@ O workflow [`reel.yml`](.github/workflows/reel.yml) roda 12 vezes por dia. Cada 
 2. **Escolha** ([`redacao.mjs`](reels/scripts/redacao.mjs)): o Gemini age como editor-chefe e escolhe a notícia mais forte. Ele evita repetir assunto e limita a 2 posts por clube por dia.
 3. **Roteiro**: o Gemini escreve 4 ou 5 falas só com fatos da matéria. Números dos quadros que não aparecem no texto são descartados.
 4. **Checagem**: uma segunda leitura compara cada fala com a matéria e reprova o reel se algo não estiver lá.
-5. **Fotos** ([`commons.mjs`](reels/scripts/commons.mjs)): fotos com licença livre do Wikimedia Commons, com autor e licença no crédito. Escudos e logos ficam de fora.
+5. **Fotos** ([`fotos.mjs`](reels/scripts/fotos.mjs)), com três travas contra foto errada:
+   - **identidade:** cada nome do roteiro vira uma entidade do Wikidata, e o Gemini escolhe o candidato certo lendo a matéria. Na dúvida, ninguém (homônimo nunca entra);
+   - **acervo:** só fotos ligadas a essa entidade (imagem oficial, arquivos marcados "retrata" no Commons, categoria), com licença livre e crédito no vídeo. Escudos e logos ficam de fora;
+   - **olho:** o Gemini vê cada candidata e reprova mapa, documento, paisagem, foto ruim ou rosto escondido.
+   Sem foto aprovada da pessoa, entra o estádio do clube (marcado "imagem ilustrativa") e, por último, a arte da marca. Para testar só as fotos: workflow "Testar fotos (sem vídeo)" ou `node scripts/fotos.mjs pautas/X.json`.
 6. **Vídeo** ([`narrado-toque.mjs`](reels/scripts/narrado-toque.mjs) e [`composicao-toque.mjs`](reels/scripts/composicao-toque.mjs)): narração com edge-tts e renderização com HyperFrames.
 7. **Publicação** ([`postar.mjs`](reels/scripts/postar.mjs)): o reel vai ao ar pelo WoopSocial e entra no histórico em [`estado/postados.json`](estado/postados.json).
 
