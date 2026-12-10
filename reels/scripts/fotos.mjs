@@ -151,7 +151,8 @@ async function olhar(cands) {
   const ok = [];
   for (const f of cands) {
     try {
-      partes.push({ text: `IMAGEM ${ok.length}: deveria mostrar ${f.entidade.nome} (${f.entidade.desc || "-"}). Arquivo: ${f.titulo}` });
+      const tipo = f.entidade.humano ? "PESSOA" : "LUGAR";
+      partes.push({ text: `IMAGEM ${ok.length} [alvo ${tipo}]: deveria mostrar ${f.entidade.nome} (${f.entidade.desc || "-"}). Arquivo: ${f.titulo}` });
       partes.push({ inlineData: { mimeType: "image/jpeg", data: await miniatura(f) } });
       ok.push(f);
     } catch {
@@ -162,9 +163,11 @@ async function olhar(cands) {
   const r = await gerarJSON({
     sistema:
       "Você é editor de fotografia de um perfil de notícias de futebol no Instagram (vídeo vertical, a foto ocupa a tela toda). " +
-      "Avalie cada IMAGEM. Reprove: mapa, gráfico, documento, captura de tela, desenho, logotipo, paisagem ou prédio sem relação com futebol, " +
-      "foto tremida/escura/minúscula, marca d'água, grupo em que ninguém se destaca, pessoa de costas ou com o rosto escondido quando o alvo é uma pessoa, " +
-      "e qualquer imagem que claramente não combine com a descrição do alvo (ex.: alvo é jogador adulto e a foto mostra criança ou mulher idosa; alvo é estádio e a foto mostra uma igreja). " +
+      "Avalie cada IMAGEM. Reprove sempre: mapa, gráfico, documento, captura de tela, desenho, logotipo, camisa/objeto de museu, foto tremida/escura/minúscula, marca d'água, " +
+      "e imagem que claramente não combine com o alvo (ex.: alvo é jogador adulto e a foto mostra criança; alvo é estádio e a foto mostra uma igreja). " +
+      "Alvo PESSOA: reprove também grupo em que ninguém se destaca e pessoa de costas ou com o rosto escondido. " +
+      "Alvo LUGAR (estádio): APROVE vista do estádio por fora ou por dentro, jogo acontecendo, arquibancada cheia ou torcida, mesmo com cabeças de torcedores em primeiro plano; " +
+      "reprove só se o estádio não aparecer. " +
       "Não tente reconhecer rostos: julgue só se a imagem é compatível com o alvo e boa para o vídeo. " +
       'Responda JSON: {"avaliacoes": [{"i": 0, "aprovada": true, "nota": 0-10, "motivo": "curto"}]}',
     pedido: [{ role: "user", parts: partes }],
@@ -235,7 +238,7 @@ export async function fotosDaPauta(pauta, dir, { contexto = "" } = {}) {
     const mandoId = (await entidades([clube]).catch(() => []))[0]?.mando?.[0];
     if (mandoId) estadio = (await entidades([mandoId]).catch(() => []))[0] ?? null;
   }
-  const fotosEstadio = estadio ? await fotosDaEntidade(estadio, 4).catch(() => []) : [];
+  const fotosEstadio = estadio ? await fotosDaEntidade(estadio, 6).catch(() => []) : [];
 
   // 3. olho
   const todas = [...[...porEnt.values()].flat(), ...fotosEstadio];
