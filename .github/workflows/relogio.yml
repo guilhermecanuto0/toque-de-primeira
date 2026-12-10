@@ -1,0 +1,32 @@
+name: Relógio (dispara o reel na hora)
+
+# O agendador do GitHub atrasa 1-2 h em horário de pico, então quem chama este relógio no minuto certo é o
+# cron-job.org (POST no workflow_dispatch a cada 30 min, nos minutos 07 e 37). O schedule abaixo é só reserva.
+# Este job é rápido (Linux, ~15 s): vê se é hora de alguma vaga da grade (.github/relogio.mjs) e, se a vaga
+# ainda não teve reel, dispara o reel.yml.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: É hora de reel?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node .github/relogio.mjs

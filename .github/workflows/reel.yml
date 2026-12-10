@@ -5,22 +5,9 @@ name: Reel automático (@toquedeprimeira)
 # escreve o roteiro só com fatos da matéria, checa o roteiro, pega fotos livres no Wikimedia Commons, narra,
 # renderiza e publica na hora pelo WoopSocial. O histórico fica em estado/postados.json (commit automático).
 # Roda em macOS: os reels usam a Futura Condensed ExtraBold do próprio sistema. Repositório público = minutos grátis.
-# Horários de Brasília (o GitHub costuma atrasar o início em alguns minutos):
-#   07:07 08:37 10:07 11:37 13:07 14:37 16:07 17:37 19:07 20:37 22:07 23:37
+# Quem dispara é o Relógio (relogio.yml), na hora exata da grade em .github/relogio.mjs.
+run-name: ${{ inputs.teste && 'Teste' || 'Reel' }}${{ inputs.roteiro && format(' · {0}', inputs.roteiro) || '' }}
 on:
-  schedule:
-    - cron: "7 10 * * *"
-    - cron: "37 11 * * *"
-    - cron: "7 13 * * *"
-    - cron: "37 14 * * *"
-    - cron: "7 16 * * *"
-    - cron: "37 17 * * *"
-    - cron: "7 19 * * *"
-    - cron: "37 20 * * *"
-    - cron: "7 22 * * *"
-    - cron: "37 23 * * *"
-    - cron: "7 1 * * *"
-    - cron: "37 2 * * *"
   workflow_dispatch:
     inputs:
       teste:
