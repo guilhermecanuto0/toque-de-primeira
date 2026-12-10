@@ -25,5 +25,18 @@
     "formato": "MERCADO",
     "gancho": "André obtém liminar na Justiça",
     "post": "204433245532585984"
+  },
+  {
+    "quando": "2026-12-10T04:22:58.344Z",
+    "chave": "atletico-mg-contato-rodrigo-caetano",
+    "titulo": "Atlético-MG faz contato inicial com Rodrigo Caetano para vaga de VP de futebol",
+    "link": "https://ge.globo.com/futebol/times/atletico-mg/noticia/2026/12/09/atletico-mg-faz-contato-inicial-com-rodrigo-caetano-para-vaga-de-vp-de-futebol.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "atletico-mg"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Galo procura Rodrigo Caetano",
+    "post": "204452937634676736"
   }
 ]
