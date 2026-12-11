@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # para chamar a reserva Linux quando o Mac falha
 
 concurrency:
   group: reel-toque
@@ -88,6 +89,7 @@ jobs:
           npx hyperframes browser ensure
 
       - name: Gerar e publicar o reel
+        id: gerar
         working-directory: reels
         run: node scripts/auto.mjs ${{ inputs.teste && '--dry' || '' }} ${{ inputs.roteiro && format('--roteiro pautas/{0}', inputs.roteiro) || '' }}
 
@@ -100,6 +102,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "estado: reel postado $(date -u +%FT%TZ) [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
+      - name: Mac falhou antes de publicar → reserva Linux agora
+        if: failure() && runner.os == 'macOS' && !inputs.teste && steps.gerar.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run reel.yml --repo "$GITHUB_REPOSITORY" --ref main -f maquina=ubuntu-latest ${{ inputs.roteiro && format('-f roteiro={0}', inputs.roteiro) || '' }}
 
       - name: Guardar o vídeo
         if: always()
