@@ -280,5 +280,25 @@
     "gancho": "Netflix compra Copas de 30 e 34",
     "fotos": [],
     "post": "205064365731217408"
+  },
+  {
+    "quando": "2026-12-11T22:13:56.541Z",
+    "chave": "palmeiras-vende-micael-inter-miami",
+    "titulo": "Palmeiras acerta a venda de Micael para o Inter Miami, dos Estados Unidos",
+    "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/11/palmeiras-acerta-a-venda-de-micael-para-o-inter-miami-dos-estados-unidos.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "palmeiras",
+      "inter-miami"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Palmeiras vende Micael",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AMicael-palmeiras-juventude-out2025-2.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AMicael-palmeiras-internacional-sep2025.jpg",
+      "https://commons.wikimedia.org/wiki/File%3ABenedetti-Palmeiras-Santos-mai26.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AGustavo-Gomez-Palmeiras-Santos-mai26-3.jpg"
+    ],
+    "post": "205084841329295360"
   }
 ]
