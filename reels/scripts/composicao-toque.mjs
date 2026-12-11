@@ -223,7 +223,7 @@ export function buildToque({ formato, gancho, contexto, blocos, pergunta, fontes
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face { font-family: "TPlacar"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); font-weight: 700; }
+  @font-face { font-family: "TPlacar"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"), local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"); font-weight: 700; }
   @font-face { font-family: "TSans"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
   @font-face { font-family: "TSans"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
   html, body { margin: 0; background: ${INK}; }

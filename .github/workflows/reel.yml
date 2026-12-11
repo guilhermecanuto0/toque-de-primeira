@@ -5,7 +5,9 @@ name: Reel automático (@toquedeprimeira)
 # escreve o roteiro só com fatos da matéria, checa o roteiro, pega fotos livres no Wikimedia Commons, narra,
 # renderiza e publica na hora pelo WoopSocial. O histórico fica em estado/postados.json (commit automático).
 # Roda em macOS: os reels usam a Futura Condensed ExtraBold do próprio sistema. Repositório público = minutos grátis.
-# Quem dispara é o Relógio (relogio.yml), na hora exata da grade em .github/relogio.mjs.
+# Quem dispara é o Relógio (relogio.yml), na hora exata da grade em .github/relogio.mjs. Se a fila de Mac do GitHub
+# não andar (já aconteceu de a máquina nunca chegar), o Relógio tenta de novo na reserva Linux (maquina=ubuntu-latest),
+# com uma fonte condensada livre no lugar da Futura.
 run-name: ${{ inputs.teste && 'Teste' || 'Reel' }}${{ inputs.roteiro && format(' · {0}', inputs.roteiro) || '' }}
 on:
   workflow_dispatch:
@@ -16,6 +18,10 @@ on:
         default: false
       roteiro:
         description: "Roteiro pronto em reels/pautas (ex.: teste-mbappe.json): pula a coleta e a IA"
+        required: false
+        default: ""
+      maquina:
+        description: "Máquina (vazio = Mac padrão; ubuntu-latest = reserva)"
         required: false
         default: ""
 
@@ -29,7 +35,7 @@ concurrency:
 jobs:
   reel:
     # máquina Mac (Futura do sistema); trocar sem commit: variável TOQUE_RUNNER
-    runs-on: ${{ vars.TOQUE_RUNNER || 'macos-15-intel' }}
+    runs-on: ${{ inputs.maquina || vars.TOQUE_RUNNER || 'macos-15-intel' }}
     timeout-minutes: 45
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -58,11 +64,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: FFmpeg, voz (edge-tts) e fonte do sistema
+      - name: FFmpeg, voz (edge-tts) e fonte do sistema (Mac)
+        if: runner.os == 'macOS'
         run: |
-          command -v ffmpeg >/dev/null || brew install ffmpeg
+          # sem FFmpeg pronto o brew compila tudo do zero (estourou os 45 min): melhor falhar já e o Relógio
+          # repetir a vaga na reserva Linux
+          command -v ffmpeg >/dev/null || { echo "::error::esta máquina Mac não tem FFmpeg"; exit 1; }
           pip install --quiet edge-tts==7.3.1
           ls /System/Library/Fonts/Supplemental/Futura.ttc
+
+      - name: FFmpeg, voz (edge-tts) e fonte condensada (Linux, reserva)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-roboto-unhinted > /dev/null
+          pip install --quiet edge-tts==7.3.1
+          fc-list | grep -i "condensed" | head -5
 
       - name: Dependências e Chrome do HyperFrames
         working-directory: reels

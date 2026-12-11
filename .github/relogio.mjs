@@ -23,17 +23,43 @@ if (!vaga) {
   process.exit(0);
 }
 
-// já existe reel (não teste) disparado para esta vaga?
-const runs = JSON.parse(gh("run", "list", "--workflow", "reel.yml", "--limit", "20", "--json", "createdAt,displayTitle,status,conclusion"));
+// o que já foi disparado para esta vaga (fora testes)
+const runs = JSON.parse(gh("run", "list", "--workflow", "reel.yml", "--limit", "40", "--json", "databaseId,createdAt,displayTitle,status,conclusion"));
 const desde = vaga.t.getTime() - ANTES * 60e3;
-const ja = runs.find((r) => new Date(r.createdAt).getTime() >= desde && !/^Teste/.test(r.displayTitle) && r.conclusion !== "cancelled");
-if (ja) {
-  console.log(`vaga ${vaga.rotulo}: já disparada (${ja.createdAt}, ${ja.status})`);
+const ate = vaga.t.getTime() + DEPOIS * 60e3;
+const daVaga = runs.filter((r) => new Date(r.createdAt).getTime() >= desde && new Date(r.createdAt).getTime() <= ate && !/^Teste/.test(r.displayTitle));
+const passo = (id) => JSON.parse(gh("run", "view", String(id), "--json", "jobs")).jobs?.[0]?.steps?.find((s) => /^Gerar e publicar/.test(s.name));
+let reserva = false;
+for (const r of daVaga) {
+  const min = (agora - new Date(r.createdAt).getTime()) / 60e3;
+  if (r.status === "completed") {
+    // falhou antes de publicar (sem máquina, sem FFmpeg, queda de rede): a vaga ainda está livre, vai na reserva
+    if (r.conclusion === "success" || passo(r.databaseId)?.conclusion === "success") {
+      console.log(`vaga ${vaga.rotulo}: já feita (${r.createdAt}, ${r.conclusion})`);
+      process.exit(0);
+    }
+    reserva = true;
+    continue;
+  }
+  // na fila há 12 min sem máquina: cancela e manda para a reserva Linux
+  if (r.status !== "in_progress" && min >= 12 && !passo(r.databaseId)?.status?.match(/in_progress|completed/)) {
+    if (!process.env.RELOGIO_SECO) gh("run", "cancel", String(r.databaseId));
+    console.log(`vaga ${vaga.rotulo}: ${r.databaseId} parado na fila há ${Math.round(min)} min, cancelado`);
+    reserva = true;
+    continue;
+  }
+  console.log(`vaga ${vaga.rotulo}: em andamento (${r.createdAt}, ${r.status})`);
   process.exit(0);
 }
+if (daVaga.length >= 3) {
+  console.log(`vaga ${vaga.rotulo}: ${daVaga.length} tentativas sem sucesso, desisto desta vaga`);
+  process.exit(0);
+}
+const args = ["workflow", "run", "reel.yml", "--ref", "main", ...(reserva ? ["-f", "maquina=ubuntu-latest"] : [])];
 if (process.env.RELOGIO_SECO) {
-  console.log(`vaga ${vaga.rotulo}: dispararia agora (modo seco)`);
+  console.log(`vaga ${vaga.rotulo}: dispararia agora${reserva ? " na reserva Linux" : ""} (modo seco)`);
   process.exit(0);
 }
-gh("workflow", "run", "reel.yml", "--ref", "main");
-console.log(`vaga ${vaga.rotulo}: reel disparado às ${agora.toISOString()}`);
+if (reserva) await new Promise((ok) => setTimeout(ok, 15000)); // a execução cancelada sai do grupo de concorrência
+gh(...args);
+console.log(`vaga ${vaga.rotulo}: reel disparado às ${agora.toISOString()}${reserva ? " na reserva Linux" : ""}`);
