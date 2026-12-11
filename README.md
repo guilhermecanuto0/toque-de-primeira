@@ -15,15 +15,18 @@ O workflow [`reel.yml`](.github/workflows/reel.yml) roda 12 vezes por dia. Cada 
 
 O agendador do GitHub chama o mesmo relógio como reserva; a trava impede reel em dobro na mesma vaga. Para mudar os horários, edite só a `GRADE` do `relogio.mjs`.
 
+**Reserva Linux:** se a máquina Mac do GitHub não chega em 12 min, ou o reel falha antes de publicar (ex.: Mac sem FFmpeg), o Relógio cancela e repete a vaga no `ubuntu-latest` (até 3 tentativas por vaga). No Linux o título usa a Roboto Condensed (livre) no lugar da Futura.
+
 1. **Coleta** ([`fontes.mjs`](reels/scripts/fontes.mjs)): as últimas notícias das 3 horas anteriores. As fontes são os RSS de ge, UOL Esporte, ESPN, Gazeta Esportiva, Estadão, Placar e Trivela, mais o Google Notícias como sinal de assunto quente.
 2. **Escolha** ([`redacao.mjs`](reels/scripts/redacao.mjs)): o Gemini age como editor-chefe e escolhe a notícia mais forte. Ele evita repetir assunto e limita a 2 posts por clube por dia.
 3. **Roteiro**: o Gemini escreve 4 ou 5 falas só com fatos da matéria. Números dos quadros que não aparecem no texto são descartados.
 4. **Checagem**: uma segunda leitura compara cada fala com a matéria e reprova o reel se algo não estiver lá.
-5. **Fotos** ([`fotos.mjs`](reels/scripts/fotos.mjs)), com três travas contra foto errada:
-   - **identidade:** cada nome do roteiro vira uma entidade do Wikidata, e o Gemini escolhe o candidato certo lendo a matéria. Na dúvida, ninguém (homônimo nunca entra);
-   - **acervo:** só fotos ligadas a essa entidade (imagem oficial, arquivos marcados "retrata" no Commons, categoria), com licença livre e crédito no vídeo. Escudos e logos ficam de fora;
-   - **olho:** o Gemini vê cada candidata e reprova mapa, documento, paisagem, foto ruim ou rosto escondido.
-   Sem foto aprovada da pessoa, entra o estádio do clube (marcado "imagem ilustrativa") e, por último, a arte da marca. Para testar só as fotos: workflow "Testar fotos (sem vídeo)" ou `node scripts/fotos.mjs pautas/X.json`.
+5. **Fotos** ([`fotos.mjs`](reels/scripts/fotos.mjs)), com quatro travas contra foto errada:
+   - **identidade:** cada nome do roteiro (pessoa, estádio, competição, CBF/Fifa) vira uma entidade do Wikidata, e o Gemini escolhe o candidato certo lendo a matéria. Na dúvida, ninguém (homônimo nunca entra);
+   - **acervo em camadas**, só com licença livre e crédito no vídeo: fotos da entidade (imagem oficial, "retrata" no Commons, categoria), depois **jogos recentes do clube da notícia** (categorias "Matches of …" dos últimos 2 anos), depois o estádio. Ficam de fora: foto com outro clube nos metadados (torcida do Botafogo em notícia do Flamengo), foto de agência reenviada como livre ("Divulgação", Reuters, Getty…), print/frame de vídeo, futebol feminino/de base/amputados quando a notícia é do time principal;
+   - **olho:** o Gemini vê cada candidata, reprova o que não serve (inclusive marca d'água de canal e foto em preto e branco de clube) e dá nota de 0 a 10 **para cada trecho da fala**: pessoa citada, assunto e tom (nada de festa em notícia de dívida). Também marca onde está o rosto;
+   - **distribuição:** cada trecho recebe a foto que mais combina; a capa vai para o protagonista; cada foto aparece em no máximo 2 trechos; foto usada nos últimos 3 dias perde pontos (o histórico guarda as fotos de cada reel).
+   O recorte vertical põe o rosto a 60% da altura (livre do título e do cartão de número); foto pequena vira cartão sobre ela mesma desfocada, sem esticar. A arte da marca só entra quando nada disso serve. Para testar só as fotos: workflow "Testar fotos (sem vídeo)" (gera `prova.jpg` com a tela de cada trecho) ou `node scripts/fotos.mjs pautas/X.json`.
 6. **Vídeo** ([`narrado-toque.mjs`](reels/scripts/narrado-toque.mjs) e [`composicao-toque.mjs`](reels/scripts/composicao-toque.mjs)): narração com edge-tts e renderização com HyperFrames.
 7. **Publicação** ([`postar.mjs`](reels/scripts/postar.mjs)): o reel vai ao ar pelo WoopSocial e entra no histórico em [`estado/postados.json`](estado/postados.json).
 
