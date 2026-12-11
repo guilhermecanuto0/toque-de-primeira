@@ -102,5 +102,18 @@
     "formato": "PLANTÃO",
     "gancho": "Novas regras na Copa do Brasil",
     "post": "204722755868819456"
+  },
+  {
+    "quando": "2026-12-11T01:15:57.178Z",
+    "chave": "fluminense-recusa-contraproposta-ganso",
+    "titulo": "Fluminense recusa contraproposta de Ganso e abre caminho para saída do meia",
+    "link": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/10/fluminense-recusa-contraproposta-de-ganso-e-abre-caminho-para-saida-do-meia.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "fluminense"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Ganso perto de sair do Flu",
+    "post": "204768258618818560"
   }
 ]
