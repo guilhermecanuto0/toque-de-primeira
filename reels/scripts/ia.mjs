@@ -10,8 +10,11 @@ export const MODELOS = (process.env.GEMINI_MODELS || "gemini-3.5-flash,gemini-3.
 export async function gerarJSON({ sistema, pedido, temperatura = 0.6 }) {
   const chaves = [...new Set([process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_RESERVA].map((k) => k?.trim()).filter(Boolean))];
   if (!chaves.length) throw new Error("Defina GEMINI_API_KEY");
-  let erro;
-  for (const modelo of MODELOS)
+  let erro, real;
+  // duas rodadas: um pico de 503/429 costuma passar em poucos segundos
+  for (let rodada = 0; rodada < 2; rodada++) {
+    if (rodada) await new Promise((ok) => setTimeout(ok, 20000));
+    for (const modelo of MODELOS)
     for (const chave of chaves) {
       try {
         const ia = new GoogleGenAI({ apiKey: chave, apiVersion: "v1beta" });
@@ -25,7 +28,9 @@ export async function gerarJSON({ sistema, pedido, temperatura = 0.6 }) {
       } catch (e) {
         erro = e;
         if (!semCota(e) && !(e instanceof SyntaxError) && !/503|500|404|NOT_FOUND|no longer available|UNAVAILABLE|overloaded/i.test(String(e?.message))) throw e;
+        if (!/no longer available|NOT_FOUND/i.test(String(e?.message))) real = e; // o 404 do modelo velho não esconde o erro de verdade
       }
     }
-  throw erro;
+  }
+  throw real ?? erro;
 }

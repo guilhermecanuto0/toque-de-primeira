@@ -243,7 +243,16 @@ async function olhar(cands, { pauta, clubeNome }) {
       }
     }
     if (!ok.length) continue;
-    const r = await gerarJSON({ sistema: OLHO, pedido: [{ role: "user", parts: partes }], temperatura: 0.1 }).catch((e) => (log("checagem visual falhou:", e.message), null));
+    const avaliar = (ps) => gerarJSON({ sistema: OLHO, pedido: [{ role: "user", parts: ps }], temperatura: 0.1 }).catch((e) => (log("checagem visual falhou:", e.message.slice(0, 160)), null));
+    let r = await avaliar(partes);
+    if (!r && ok.length > 3) {
+      // lote menor costuma passar quando o modelo está sobrecarregado
+      const meio = Math.ceil(ok.length / 2);
+      const [cab, ...imgs] = partes;
+      const a = await avaliar([cab, ...imgs.slice(0, meio * 2)]);
+      const b = await avaliar([cab, ...imgs.slice(meio * 2).map((p) => (p.text ? { text: p.text.replace(/^IMAGEM (\d+)/, (_, n) => `IMAGEM ${n - meio}`) } : p))]);
+      r = { avaliacoes: [...(a?.avaliacoes ?? []), ...(b?.avaliacoes ?? []).map((x) => ({ ...x, i: Number(x.i) + meio }))] };
+    }
     const av = new Map((r?.avaliacoes ?? []).map((a) => [Number(a.i), a]));
     ok.forEach((f, i) => saida.push({ ...f, olho: av.get(i) }));
   }
