@@ -128,7 +128,7 @@ function outroClube(f, slug) {
 }
 
 // ---------- Commons: fotos ligadas à entidade ----------
-const IIPROP = { prop: "imageinfo|categories", iiprop: "url|size|mime|extmetadata", iiurlwidth: "1600", clshow: "!hidden", cllimit: "max" };
+const IIPROP = { prop: "imageinfo|categories", iiprop: "url|size|mime|extmetadata", iiurlwidth: "1920", clshow: "!hidden", cllimit: "max" };
 const anoAtual = new Date().getFullYear();
 const notaBase = (f) => (f.ano ? Math.max(0, 12 - (anoAtual - f.ano)) : 2) + (f.oficial ? 4 : 0) + Math.min(f.altura, 3000) / 1500;
 function juntar(lotes, extra) {
@@ -196,7 +196,7 @@ async function identificar(pauta, contexto, mapa) {
 }
 
 const miniatura = async (f) => {
-  const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.titulo)}?width=512`;
+  const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.titulo)}?width=500`;
   for (let t = 1; ; t++) {
     await espera(400); // o servidor de imagens também limita rajadas
     const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
@@ -397,18 +397,29 @@ export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new S
   const extra = [];
   const ids = new Map();
   let arte = null;
-  for (const [i, b] of pauta.blocos.entries()) {
-    const f = escolhida[i];
-    if (f && !ids.has(f.titulo)) {
-      const id = `auto-${extra.length}`;
-      const arquivo = path.join(dir, `${id}.jpg`);
-      if (await baixarFoto(f, arquivo).then(() => true, (e) => (log(`download falhou (${e.message}): ${f.titulo.slice(0, 60)}`), false))) {
-        const rosto = f.camada === "pessoa" && f.olho.rosto && Number(f.olho.rosto.h) > 0 ? f.olho.rosto : null;
-        extra.push({ id, arquivo, autor: f.autor, licenca: f.licenca, ilustrativa: f.camada !== "pessoa" && f.camada !== "outro", origem: f.pagina, ...(rosto && { foco: rosto }) });
-        ids.set(f.titulo, id);
-      } else ids.set(f.titulo, null);
+  const baixar = async (f) => {
+    if (ids.has(f.titulo)) return ids.get(f.titulo);
+    const id = `auto-${extra.length}`;
+    const arquivo = path.join(dir, `${id}.jpg`);
+    const ok = await baixarFoto(f, arquivo).then(() => true, (e) => (log(`download falhou (${e.message}): ${f.titulo.slice(0, 60)}`), false));
+    if (ok) {
+      const rosto = f.camada === "pessoa" && f.olho.rosto && Number(f.olho.rosto.h) > 0 ? f.olho.rosto : null;
+      extra.push({ id, arquivo, autor: f.autor, licenca: f.licenca, ilustrativa: f.camada !== "pessoa" && f.camada !== "outro", origem: f.pagina, ...(rosto && { foco: rosto }) });
     }
-    if (f && ids.get(f.titulo)) {
+    ids.set(f.titulo, ok ? id : null);
+    return ids.get(f.titulo);
+  };
+  for (const [i, b] of pauta.blocos.entries()) {
+    let f = escolhida[i];
+    // foto que não baixou: a próxima aprovada que combine com o trecho (sem repetir mais de 2 vezes), até 3 tentativas
+    for (let t = 0; f && t < 3 && !(await baixar(f)); t++) {
+      f = aprovadas
+        .filter((x) => ids.get(x.titulo) !== null && x !== f && (usos.get(x.titulo) ?? 0) < 2 && Number(x.olho.blocos?.[i] ?? 0) >= 3)
+        .sort((a, c) => pontos(c, i) - pontos(a, i))[0];
+      if (f) usos.set(f.titulo, (usos.get(f.titulo) ?? 0) + 1);
+    }
+    escolhida[i] = f && ids.get(f.titulo) ? f : null;
+    if (escolhida[i]) {
       b.imagem = ids.get(f.titulo);
       continue;
     }

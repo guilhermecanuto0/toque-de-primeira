@@ -101,7 +101,7 @@ export async function procurar(termo, { max = 6 } = {}) {
     gsrlimit: "25",
     prop: "imageinfo",
     iiprop: "url|size|mime|extmetadata",
-    iiurlwidth: "1600",
+    iiurlwidth: "1920", // larguras padrão do Wikimedia (500, 960, 1280, 1920…): fora delas a miniatura dá 429
   });
   const tokens = termo
     .toLowerCase()
@@ -115,7 +115,7 @@ export async function procurar(termo, { max = 6 } = {}) {
   return fotos.filter((f) => f.acerto >= 0.5).slice(0, max);
 }
 
-/** Baixa a foto (versão de 1600 px) para `arquivo` */
+/** Baixa a foto (versão de 1920 px) para `arquivo` */
 export async function baixarFoto(f, arquivo) {
   for (let t = 1; ; t++) {
     const r = await fetch(f.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) }).catch((e) => ({ ok: false, status: 0, erro: e, headers: new Headers() }));
