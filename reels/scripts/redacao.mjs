@@ -106,7 +106,11 @@ export async function escrever(item, materia) {
 
 const corta = (s, n) => {
   s = String(s ?? "").replace(/\s+/g, " ").trim();
-  return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "");
+  if (s.length <= n) return s;
+  // corta na palavra e nunca deixa conectivo pendurado no fim ("…confirma técnico e")
+  let c = s.slice(0, n + 1).replace(/\s+\S*$/, "");
+  while (/\s(e|ou|de|do|da|dos|das|o|a|os|as|em|no|na|nos|nas|com|para|pra|por|que|sem|ao|à|um|uma|seu|sua|após|contra|sobre)$/i.test(c)) c = c.replace(/\s+\S+$/, "");
+  return c.replace(/[,;:–-]$/, "").trim();
 };
 const digitos = (s) => String(s ?? "").match(/\d+([.,]\d+)?/g) ?? [];
 

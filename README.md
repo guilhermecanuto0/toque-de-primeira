@@ -15,7 +15,7 @@ O workflow [`reel.yml`](.github/workflows/reel.yml) roda 12 vezes por dia. Cada 
 
 O agendador do GitHub chama o mesmo relógio como reserva; a trava impede reel em dobro na mesma vaga. Para mudar os horários, edite só a `GRADE` do `relogio.mjs`.
 
-**Reserva Linux:** se a máquina Mac do GitHub não chega em 12 min, ou o reel falha antes de publicar (ex.: Mac sem FFmpeg), o Relógio cancela e repete a vaga no `ubuntu-latest` (até 3 tentativas por vaga). No Linux o título usa a Roboto Condensed (livre) no lugar da Futura.
+**Reserva Linux:** se a máquina Mac do GitHub não chega em 12 min, ou o reel falha antes de publicar (ex.: Mac sem FFmpeg), o próprio reel (Mac que falha antes de publicar) ou o Relógio (reel parado na fila) repete a vaga no `ubuntu-latest` (até 3 tentativas por vaga). No Linux o título usa a Roboto Condensed (livre) no lugar da Futura.
 
 1. **Coleta** ([`fontes.mjs`](reels/scripts/fontes.mjs)): as últimas notícias das 3 horas anteriores. As fontes são os RSS de ge, UOL Esporte, ESPN, Gazeta Esportiva, Estadão, Placar e Trivela, mais o Google Notícias como sinal de assunto quente.
 2. **Escolha** ([`redacao.mjs`](reels/scripts/redacao.mjs)): o Gemini age como editor-chefe e escolhe a notícia mais forte. Ele evita repetir assunto e limita a 2 posts por clube por dia.

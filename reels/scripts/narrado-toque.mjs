@@ -36,11 +36,13 @@ export async function recortes(entrada, base, foco) {
     const fundo = await sharp(src).resize(1080, 1920, { fit: "cover" }).blur(40).modulate({ brightness: 0.45 }).toBuffer();
     const fx = Number(foco?.x ?? 0.5);
     const fy = Number(foco?.y ?? 0.45);
-    const s0 = Math.min(cobre, 1.8);
+    // rosto no máximo ~30% da altura da tela: close fechado não vira só um olho e meio nariz
+    const limiteRosto = foco?.h > 0 ? (0.3 * 1920) / (Number(foco.h) * h) : Infinity;
+    const s0 = Math.min(cobre, 1.8, limiteRosto);
     // zoom e altura do rosto na tela: abaixo do título (até 36%) e do cartão de número (até ~53%), acima da legenda (~70%)
     const variantes = [[1, 0.6], [1.15, 0.59], [1.3, 0.61]];
     for (const [k, [z, alvo]] of variantes.entries()) {
-      const esc = Math.min(s0 * z, 2.2);
+      const esc = Math.min(s0 * z, 2.2, limiteRosto * 1.2);
       const W = Math.round(w * esc);
       const H = Math.round(h * esc);
       const prende = (v, lo, hi) => Math.round(Math.min(hi, Math.max(lo, v)));
