@@ -220,8 +220,9 @@ const OLHO = [
   "Alvo TEMA (competição, troféu, entidade): aprove troféu, jogo da competição, sede; reprove o resto.",
   "Não tente reconhecer rostos pelo nome: julgue se a imagem é compatível com o alvo e boa para o vídeo.",
   'Campo "blocos": para cada trecho do roteiro, 0 a 10 de quanto a imagem combina com o que é dito ali. A pessoa citada no trecho vale muito. Tom importa: festa, taça, confete ou sorriso em trecho de dívida, punição, salário atrasado, demissão ou crise vale no máximo 3.',
-  'Campo "rosto" (só alvo PESSOA aprovado): centro do rosto principal (x, y de 0 a 1 a partir do canto de cima à esquerda) e altura do rosto (h, 0 a 1). Senão null.',
-  'Responda JSON: {"avaliacoes": [{"i": 0, "aprovada": true, "nota": 0-10, "epoca": "atual|historica", "clube_visivel": "nome ou null", "rosto": {"x":0.5,"y":0.3,"h":0.2} ou null, "blocos": [0-10, ...], "motivo": "curto"}]}',
+  'Campo "antiga": true só para foto claramente de outra era (preto e branco, cores desbotadas de filme, anos 1950 a 1990); foto digital de qualquer ano recente é false. ' +
+    'Campo "rosto" (só alvo PESSOA aprovado): centro do rosto principal (x, y de 0 a 1 a partir do canto de cima à esquerda) e altura do rosto (h, 0 a 1). Senão null.',
+  'Responda JSON: {"avaliacoes": [{"i": 0, "aprovada": true, "nota": 0-10, "antiga": false, "clube_visivel": "nome ou null", "rosto": {"x":0.5,"y":0.3,"h":0.2} ou null, "blocos": [0-10, ...], "motivo": "curto"}]}',
 ].join(" ");
 
 /** O Gemini olha as candidatas (em lotes): devolve só as aprovadas, com nota geral e nota por trecho */
@@ -337,8 +338,8 @@ export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new S
   const n = pauta.blocos.length;
   const aprovadas = vistas.filter((f) => {
     const o = f.olho;
-    const ok = o?.aprovada && Number(o.nota) >= 6 && !((f.camada === "clube" || f.camada === "lugar") && o.epoca === "historica");
-    log(`${ok ? "✔" : "✖"} [${f.camada}] ${f.entidade.nome}: ${f.titulo.slice(0, 60)} · nota ${o?.nota ?? "-"} · trechos ${JSON.stringify(o?.blocos ?? [])}${ok ? "" : ` · ${o?.motivo ?? "sem avaliação"}`}`);
+    const ok = o && o.aprovada !== false && Number(o.nota) >= 6 && !((f.camada === "clube" || f.camada === "lugar") && o.antiga === true);
+    log(`${ok ? "✔" : "✖"} [${f.camada}] ${f.entidade.nome}: ${f.titulo.slice(0, 60)} · nota ${o?.nota ?? "-"} · trechos ${JSON.stringify(o?.blocos ?? [])}${ok ? "" : ` · ${o ? `aprovada=${o.aprovada} antiga=${o.antiga} · ${o.motivo ?? ""}` : "sem avaliação"}`}`);
     return ok;
   });
 
@@ -352,7 +353,7 @@ export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new S
     if (principal && f.entidade.id === principal.id) p += i === 0 ? 4 : 1; // capa: o protagonista
     if (f.camada === "clube") p += 1;
     if (f.rival) p -= 2; // pessoa com camisa de outro clube/seleção: arquivo
-    if (f.olho.epoca === "historica") p -= 2;
+    if (f.olho.antiga === true) p -= 2;
     if (recentes.has(f.pagina)) p -= 4;
     p += (Number(f.olho.nota) - 7) * 0.3;
     return p - 6 * (usos.get(f.titulo) ?? 0);
