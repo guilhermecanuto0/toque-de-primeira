@@ -47,7 +47,16 @@ export async function recortes(entrada, base, foco) {
       const top = prende(alvo * 1920 - fy * H, Math.min(0, 1920 - H), Math.max(0, 1920 - H) + 420);
       const x0 = Math.max(0, -left), y0 = Math.max(0, -top);
       const vis = { left: x0, top: y0, width: Math.min(W, 1080 - left) - x0, height: Math.min(H, 1920 - top) - y0 };
-      const frente = await sharp(src).resize(W, H, { fit: "fill" }).extract(vis).toBuffer();
+      let frente = await sharp(src).resize(W, H, { fit: "fill" }).extract(vis).png().toBuffer();
+      // borda do cartão que fica dentro da tela some num degradê (sem linha dura sobre o fundo desfocado)
+      if (top > 0 || top + H < 1920) {
+        const f = Math.min(0.3, 160 / vis.height);
+        const stops = [
+          [0, top > 0 ? 0 : 1], [f, 1], [1 - f, 1], [1, top + H < 1920 ? 0 : 1],
+        ].map(([o, a]) => `<stop offset="${o}" stop-color="#fff" stop-opacity="${a}"/>`).join("");
+        const mascara = `<svg xmlns="http://www.w3.org/2000/svg" width="${vis.width}" height="${vis.height}"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs><rect width="100%" height="100%" fill="url(#v)"/></svg>`;
+        frente = await sharp(frente).ensureAlpha().composite([{ input: Buffer.from(mascara), blend: "dest-in" }]).png().toBuffer();
+      }
       await jpg(sharp(fundo).composite([{ input: frente, left: Math.max(0, left), top: Math.max(0, top) }])).toFile(saidas[k]);
     }
     return saidas;
