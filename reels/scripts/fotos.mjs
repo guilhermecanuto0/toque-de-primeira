@@ -198,9 +198,10 @@ async function identificar(pauta, contexto, mapa) {
 const miniatura = async (f) => {
   const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.titulo)}?width=512`;
   for (let t = 1; ; t++) {
+    await espera(400); // o servidor de imagens também limita rajadas
     const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
-    if (r.status === 429 && t < 3) {
-      await espera(Math.min(30000, Number(r.headers.get("retry-after") || 5) * 1000));
+    if (r.status === 429 && t < 4) {
+      await espera(Math.min(30000, Math.max(t * 4000, Number(r.headers.get("retry-after") || 0) * 1000)));
       continue;
     }
     if (!r.ok) throw new Error(`miniatura ${r.status}`);
@@ -388,15 +389,16 @@ export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new S
   let arte = null;
   for (const [i, b] of pauta.blocos.entries()) {
     const f = escolhida[i];
-    if (f) {
-      if (!ids.has(f.titulo)) {
-        const id = `auto-${extra.length}`;
-        const arquivo = path.join(dir, `${id}.jpg`);
-        await baixarFoto(f, arquivo);
+    if (f && !ids.has(f.titulo)) {
+      const id = `auto-${extra.length}`;
+      const arquivo = path.join(dir, `${id}.jpg`);
+      if (await baixarFoto(f, arquivo).then(() => true, (e) => (log(`download falhou (${e.message}): ${f.titulo.slice(0, 60)}`), false))) {
         const rosto = f.camada === "pessoa" && f.olho.rosto && Number(f.olho.rosto.h) > 0 ? f.olho.rosto : null;
         extra.push({ id, arquivo, autor: f.autor, licenca: f.licenca, ilustrativa: f.camada !== "pessoa" && f.camada !== "outro", origem: f.pagina, ...(rosto && { foco: rosto }) });
         ids.set(f.titulo, id);
-      }
+      } else ids.set(f.titulo, null);
+    }
+    if (f && ids.get(f.titulo)) {
       b.imagem = ids.get(f.titulo);
       continue;
     }

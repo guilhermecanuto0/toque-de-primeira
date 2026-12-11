@@ -118,9 +118,9 @@ export async function procurar(termo, { max = 6 } = {}) {
 /** Baixa a foto (versão de 1600 px) para `arquivo` */
 export async function baixarFoto(f, arquivo) {
   for (let t = 1; ; t++) {
-    const r = await fetch(f.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) });
-    if (r.status === 429 && t < 4) {
-      await espera(t * 4000);
+    const r = await fetch(f.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) }).catch((e) => ({ ok: false, status: 0, erro: e, headers: new Headers() }));
+    if ((r.status === 429 || r.status === 0 || r.status >= 500) && t < 6) {
+      await espera(Math.min(60000, Math.max(t * 5000, Number(r.headers.get("retry-after") || 0) * 1000)));
       continue;
     }
     if (!r.ok) throw new Error(`foto ${r.status}`);
