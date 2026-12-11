@@ -121,7 +121,9 @@ const reClube = (slug) => new RegExp(`\\b(${NOMES_CLUBE[slug] ?? norm(CLUBES[slu
 function outroClube(f, slug) {
   if (!slug) return null;
   const txt = norm(`${f.titulo} ${f.descricao} ${(f.categorias ?? []).join(" ")}`);
-  if (reClube(slug).test(txt)) return null;
+  // o clube da notícia vale com o nome simples ("Santos x Remo"); os outros só com o nome inequívoco
+  const simples = new RegExp(`\\b${norm(CLUBES[slug]?.nome ?? slug).replace(/-/g, ".")}\\b`, "i");
+  if (simples.test(txt) || reClube(slug).test(txt)) return null;
   return Object.keys(NOMES_CLUBE).find((k) => k !== slug && reClube(k).test(txt)) ?? null;
 }
 
@@ -152,7 +154,7 @@ async function fotosDaEntidade(e, max = 6) {
 }
 
 /** Fotos recentes do CLUBE da notícia: jogos dos últimos anos (categorias "Matches of …") e arquivos marcados "retrata" o clube */
-const FORA = /women|feminin|femenin|\bsub-?\d|\bu-?\d{2}\b|under-\d|youth|junior|futsal|beach|e-?sports|basquete|basketball|volei|volleyball|rowing/i;
+const FORA = /amputad|amputee|paralimp|paralymp|cegos|blind|women|feminin|femenin|\bsub-?\d|\bu-?\d{2}\b|under-\d|youth|junior|futsal|beach|e-?sports|basquete|basketball|volei|volleyball|rowing/i;
 async function subcats(t) {
   const j = await commons({ action: "query", list: "categorymembers", cmtitle: t, cmtype: "subcat", cmlimit: "50", cmsort: "timestamp", cmdir: "desc" }).catch(falhou(`subcategorias de ${t}`));
   return (j.query?.categorymembers ?? []).map((c) => c.title).filter((x) => !FORA.test(x));
@@ -210,7 +212,7 @@ const ALVO = { pessoa: "PESSOA", clube: "CLUBE", lugar: "LUGAR", outro: "TEMA" }
 const OLHO = [
   "Você é editor de fotografia de um perfil sério de notícias de futebol no Instagram (vídeo vertical, a foto ocupa a tela toda, um título cobre o terço de cima).",
   "Para cada IMAGEM, diga se serve e para quais trechos do roteiro ela combina.",
-  "Reprove sempre: mapa, gráfico, documento, captura de tela, desenho, logotipo, camisa/objeto de museu, foto tremida/escura/minúscula, marca d'água, imagem que não combine com o alvo.",
+  "Reprove sempre: mapa, gráfico, documento, captura de tela ou frame de vídeo, desenho, logotipo, camisa/objeto de museu, foto tremida/escura/minúscula, marca d'água, logotipo ou nome de canal/perfil/site sobreposto à imagem (ex.: \"Central do Timão\", @perfil), imagem que não combine com o alvo.",
   "Alvo PESSOA: reprove grupo em que ninguém se destaca e pessoa de costas ou com o rosto escondido. Pessoa com camisa de outro clube ou da seleção pode ser aprovada como arquivo, mas com nota no máximo 6.",
   "Alvo CLUBE: aprove jogo, elenco, comemoração ou torcida DO CLUBE DA NOTÍCIA (cores dele). Reprove se o destaque é outro clube, torcida ou bandeira de outro clube, ou foto antiga em preto e branco.",
   "Alvo LUGAR (estádio): aprove vista do estádio por fora ou por dentro, jogo, arquibancada; reprove se o estádio não aparece, e reprove bandeiras/torcida de outro clube que não o da notícia.",
@@ -334,7 +336,7 @@ export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new S
   const n = pauta.blocos.length;
   const aprovadas = vistas.filter((f) => {
     const o = f.olho;
-    const ok = o?.aprovada && Number(o.nota) >= 6 && !(f.camada !== "pessoa" && o.epoca === "historica");
+    const ok = o?.aprovada && Number(o.nota) >= 6 && !((f.camada === "clube" || f.camada === "lugar") && o.epoca === "historica");
     log(`${ok ? "✔" : "✖"} [${f.camada}] ${f.entidade.nome}: ${f.titulo.slice(0, 60)} · nota ${o?.nota ?? "-"} · trechos ${JSON.stringify(o?.blocos ?? [])}${ok ? "" : ` · ${o?.motivo ?? "sem avaliação"}`}`);
     return ok;
   });
@@ -364,6 +366,20 @@ export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new S
     if (melhor && melhor[0] >= 3) {
       escolhida[i] = melhor[1];
       usos.set(melhor[1].titulo, (usos.get(melhor[1].titulo) ?? 0) + 1);
+    }
+  }
+
+  // trecho sem foto que combine com a fala (dinheiro, eleição, contrato): uma boa foto do clube/estádio/tema,
+  // a menos usada e diferente do trecho vizinho, é melhor que a arte
+  for (const i of ordem) {
+    if (escolhida[i]) continue;
+    const vizinhas = [escolhida[i - 1], escolhida[i + 1]].filter(Boolean).map((f) => f.titulo);
+    const reserva = aprovadas
+      .filter((f) => f.camada !== "pessoa" && Number(f.olho.nota) >= 7 && (usos.get(f.titulo) ?? 0) < 2 && !vizinhas.includes(f.titulo) && !(pauta.time && f.rival))
+      .sort((a, b) => (usos.get(a.titulo) ?? 0) - (usos.get(b.titulo) ?? 0) || (recentes.has(a.pagina) ? 1 : 0) - (recentes.has(b.pagina) ? 1 : 0) || Number(b.olho.blocos?.[i] ?? 0) - Number(a.olho.blocos?.[i] ?? 0) || b.olho.nota - a.olho.nota)[0];
+    if (reserva) {
+      escolhida[i] = reserva;
+      usos.set(reserva.titulo, (usos.get(reserva.titulo) ?? 0) + 1);
     }
   }
 

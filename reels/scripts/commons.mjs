@@ -48,7 +48,7 @@ async function chamar(params) {
 const ano = (s) => Number(String(s ?? "").match(/\b(19|20)\d{2}\b/)?.[0] ?? 0);
 const anoDe = (...ss) => ss.map(ano).find(Boolean) ?? 0;
 // foto de agência reenviada como "livre" (license laundering) e arquivos com cara de print/SEO
-const AGENCIA = /divulga[çc][ãa]o|getty|reuters|\bafp\b|ap photo|associated press|\bagif\b|lancepress|gazeta press|photopress|mowa press|\bepa\b|imago|shutterstock|reprodu[çc][ãa]o|fair use|instagram|twitter\.com|\/ ?(cbf|fifa|conmebol)\b|assessoria/i;
+const AGENCIA = /divulga[çc][ãa]o|getty|reuters|\bafp\b|ap photo|associated press|\bagif\b|lancepress|gazeta press|photopress|mowa press|\bepa\b|imago|shutterstock|reprodu[çc][ãa]o|fair use|instagram|twitter\.com|\/ ?(cbf|fifa|conmebol)\b|assessoria|youtube|tiktok|frame from|captured from|central do tim/i;
 const PRINT = /how[- ]old|wikipedia|template|screenshot|screen ?shot|captura de tela|img-wa|whatsapp|[\u0600-\u06ff]/i;
 const PEQUENA = (f) => Math.min(f.largura, f.altura) < 480 || f.largura * f.altura < 400_000;
 
