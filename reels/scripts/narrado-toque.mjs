@@ -23,8 +23,8 @@ const TOM = process.env.TOQUE_VOZ_TOM || "+0Hz";
 
 /**
  * Três recortes verticais 1080×1920 da mesma foto: ponto de interesse, outra região e detalhe.
- * Com `foco` (rosto: centro x/y e altura, de 0 a 1), o rosto fica um pouco abaixo do meio da tela, nunca
- * atrás do título. Foto pequena não é esticada além de 1,8×: vira um cartão sobre ela mesma desfocada.
+ * Com `foco` (rosto: centro x/y e altura, de 0 a 1), o rosto fica a 60% da altura: nunca atrás do título
+ * nem do cartão de número. Foto pequena não é esticada além de 1,8×: vira um cartão sobre ela mesma desfocada.
  */
 export async function recortes(entrada, base, foco) {
   const src = await sharp(entrada).rotate().toBuffer();
@@ -37,7 +37,8 @@ export async function recortes(entrada, base, foco) {
     const fx = Number(foco?.x ?? 0.5);
     const fy = Number(foco?.y ?? 0.45);
     const s0 = Math.min(cobre, 1.8);
-    const variantes = [[1, 0.52], [1.15, 0.5], [1.32, 0.54]]; // zoom, altura do rosto na tela
+    // zoom e altura do rosto na tela: abaixo do título (até 36%) e do cartão de número (até ~53%), acima da legenda (~70%)
+    const variantes = [[1, 0.6], [1.15, 0.59], [1.3, 0.61]];
     for (const [k, [z, alvo]] of variantes.entries()) {
       const esc = Math.min(s0 * z, 2.2);
       const W = Math.round(w * esc);
