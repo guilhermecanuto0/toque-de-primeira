@@ -67,16 +67,16 @@ FORMATO (escolha um):
 
 CAMPOS:
 - formato, contexto (competição ou clube, até 22 caracteres, ex.: "Brasileirão", "Champions League", "Flamengo");
-- time: id do clube principal da notícia (lista abaixo) ou null se não houver um;
+- time: id do clube principal da notícia (lista abaixo) ou null se não houver um. "selecao" SÓ quando a notícia é sobre a Seleção Brasileira (jogo, convocação, técnico da Seleção); notícia de competição, regulamento ou CBF sem clube central: null;
 - gancho: 3 a 6 palavras, até 34 caracteres, o fato em si, forte e verdadeiro (ex.: "Mbappé passa Messi na Champions"). Sem ponto final, sem pergunta forçada;
 - titulo: manchete completa para a legenda, até 90 caracteres;
 - resumo: 1 ou 2 frases para a legenda do post;
 - pergunta: pergunta curta para os comentários, até 42 caracteres (ex.: "Acertou na escolha?", "Quem ganha a final?");
 - hashtags: 5 a 7, sem #, sem acento (ex.: futebol, palmeiras, brasileirao);
-- busca_principal: nome completo e inequívoco da pessoa central da notícia (jogador, técnico, dirigente) como no título da Wikipédia, nunca só o primeiro nome ou apelido comum ("André Trindade", não "André"; "Paulo Henrique Ganso", não "Ganso"). Se a matéria só traz o apelido, use o nome completo que você tiver certeza que é dessa pessoa; sem certeza, use o apelido mesmo;
+- busca_principal: nome completo e inequívoco da pessoa central da notícia (jogador, técnico, dirigente) como no título da Wikipédia, nunca só o primeiro nome ou apelido comum ("André Trindade", não "André"; "Paulo Henrique Ganso", não "Ganso"). Se a matéria só traz o apelido, use o nome completo que você tiver certeza que é dessa pessoa; sem certeza, use o apelido mesmo. Sem pessoa central (regulamento, sorteio, tabela), o nome oficial da competição ou entidade ("Copa do Brasil", "Confederação Brasileira de Futebol");
 - blocos: 4 ou 5. Cada bloco: {"fala": "...", "busca": "...", "dado": {...} ou null}
   - fala: 1 ou 2 frases, até 200 caracteres. O 1º bloco já entrega a notícia (quem, o quê). O último diz o que vem agora (próximo jogo, prazo, decisão). Total de 65 a 95 palavras somando as falas;
-  - busca: quem a FOTO desse trecho deve mostrar: nome completo e inequívoco de uma pessoa do futebol citada na matéria (mesma regra do busca_principal) ou o nome oficial de um estádio. Se o trecho fala de alguém de fora do futebol (juiz, advogado, político) ou de algo abstrato (dinheiro, contrato, tabela), repita o busca_principal. Nunca time genérico, nunca "torcida";
+  - busca: quem a FOTO desse trecho deve mostrar: nome completo e inequívoco de uma pessoa do futebol citada na matéria (mesma regra do busca_principal) ou o nome oficial de um estádio, competição ou entidade ("Copa do Brasil", "FIFA"). Se o trecho fala de alguém de fora do futebol (juiz, advogado, político) ou de algo abstrato (dinheiro, contrato, tabela), repita o busca_principal. Nunca time genérico, nunca "torcida";
   - dado (no máximo 2 no reel, só com números da matéria). Tipos:
     {"tipo":"placar","casa":"PALMEIRAS","fora":"TOLUCA","golsCasa":"2","golsFora":"1","casaId":"palmeiras","foraId":"toluca","rotulo":"Copa Intercontinental"}
     {"tipo":"numero","valor":"19","rotulo":"gols na temporada"}

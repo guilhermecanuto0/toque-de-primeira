@@ -1,0 +1,51 @@
+{
+  "formato": "MERCADO",
+  "contexto": "Flamengo",
+  "time": "flamengo",
+  "gancho": "Leonardo Jardim deixa o Flamengo",
+  "titulo": "Leonardo Jardim deixa o comando do Flamengo após conquista do Brasileirão",
+  "resumo": "Segundo o ge e o UOL, o técnico Leonardo Jardim rescindiu contrato com o Flamengo por cansaço, falta de apoio da torcida e cobrança por mais títulos.",
+  "pergunta": "Acertou em sair do clube?",
+  "hashtags": [
+    "futebol",
+    "flamengo",
+    "brasileirao",
+    "mercadodabola",
+    "noticias"
+  ],
+  "busca_principal": "Leonardo Jardim",
+  "fontes": "ge",
+  "velocidade": "+12%",
+  "blocos": [
+    {
+      "fala": "O Flamengo busca um novo técnico para 2027 após a rescisão de Leonardo Jardim. A saída frustrou os planos da diretoria mesmo após o título do Campeonato Brasileiro.",
+      "busca": "Leonardo Jardim",
+      "dado": null
+    },
+    {
+      "fala": "Segundo o diretor José Boto, em entrevista ao UOL, o treinador português sentia cansaço e azedume por não se sentir querido pela torcida rubro-negra.",
+      "busca": "José Boto",
+      "dado": {
+        "tipo": "numero",
+        "valor": "72,3%",
+        "rotulo": "de aproveitamento"
+      }
+    },
+    {
+      "fala": "Jardim justificou a saída pela perda dos títulos da Copa do Brasil e da Libertadores, afirmando que apenas duas taças eram insuficientes para o clube.",
+      "busca": "Leonardo Jardim",
+      "dado": {
+        "tipo": "numero",
+        "valor": "53",
+        "rotulo": "jogos no comando"
+      }
+    },
+    {
+      "fala": "Após a recusa de André Jardine, que preferiu o Orlando City, o presidente Bap lidera a busca por um substituto no mercado para a próxima temporada.",
+      "busca": "Luiz Eduardo Baptista",
+      "dado": null
+    }
+  ],
+  "id": "2026-12-10-flamengo-leonardo-jardim-saida-boto",
+  "link": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/10/boto-explica-saida-de-jardim-do-flamengo-manifestou-azedume-de-sentir-que-nao-era-querido.ghtml"
+}

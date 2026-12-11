@@ -1,0 +1,51 @@
+{
+  "formato": "PLANTÃO",
+  "contexto": "Copa do Brasil",
+  "time": null,
+  "gancho": "Novas regras na Copa do Brasil",
+  "titulo": "Copa do Brasil 2027: CBF anuncia sorteio eletrônico e critérios geográficos",
+  "resumo": "A CBF divulgou mudanças para a Copa do Brasil de 2027, incluindo sorteio eletrônico nesta quinta-feira e prioridade para confrontos regionais nas quatro primeiras fases.",
+  "pergunta": "",
+  "hashtags": [
+    "futebol",
+    "copadobrasil",
+    "cbf",
+    "esportes",
+    "futebolbrasileiro"
+  ],
+  "busca_principal": "Copa do Brasil",
+  "fontes": "ge",
+  "velocidade": "+14%",
+  "blocos": [
+    {
+      "fala": "A CBF anunciou mudanças importantes na Copa do Brasil de 2027. O sorteio da primeira fase acontece nesta quinta-feira, de forma eletrônica, com acompanhamento da Ernest e Young.",
+      "busca": "Copa do Brasil",
+      "dado": {
+        "tipo": "numero",
+        "valor": "40",
+        "rotulo": "clubes na primeira fase"
+      }
+    },
+    {
+      "fala": "Entre as novidades está a adoção de um critério geográfico para definir os confrontos das quatro primeiras fases. A medida busca reduzir custos com deslocamentos e otimizar a logística.",
+      "busca": "Copa do Brasil",
+      "dado": {
+        "tipo": "numero",
+        "valor": "800",
+        "rotulo": "km limite em linha reta"
+      }
+    },
+    {
+      "fala": "A entidade dará preferência a confrontos entre clubes localizados a até oitocentos quilômetros de distância. O modelo também impede partidas entre equipes do mesmo estado nesta etapa inicial.",
+      "busca": "Copa do Brasil",
+      "dado": null
+    },
+    {
+      "fala": "A primeira fase terá vinte confrontos disputados em jogo único. Os times da Série A entram apenas a partir da quinta etapa da competição, que terá nove fases eliminatórias no total.",
+      "busca": "Copa do Brasil",
+      "dado": null
+    }
+  ],
+  "id": "2026-12-10-cbf-mudancas-copa-do-brasil-2027",
+  "link": "https://ge.globo.com/pr/futebol/copa-do-brasil/noticia/2026/12/10/cbf-divulga-mudancas-na-copa-do-brasil-e-revela-sorteio-eletronico-para-primeira-fase.ghtml"
+}

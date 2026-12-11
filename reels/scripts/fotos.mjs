@@ -1,10 +1,12 @@
-// Fotos do reel automático, com três travas para nunca mostrar a pessoa errada:
+// Fotos do reel automático. Travas para nunca mostrar a pessoa (ou o clube) errado:
 //   1. identidade: cada nome do roteiro vira uma entidade do Wikidata. A IA escolhe entre os candidatos
 //      lendo a matéria ("André" do Corinthians não é o André Santos nem um pintor francês). Sem certeza, nenhuma.
-//   2. acervo: só entram fotos ligadas a ESSA entidade (imagem oficial P18, arquivos marcados como
-//      "retrata" P180 no Commons e a categoria dela), com licença livre. Nada de busca por texto solto.
-//   3. olho: o Gemini vê cada candidata e reprova mapa, documento, paisagem, foto ruim, rosto escondido.
-// Sem foto aprovada da pessoa: estádio do clube (marcado como ilustrativa) e, por último, a arte da marca.
+//   2. acervo em camadas, só com licença livre: fotos ligadas a ESSA entidade (P18, "retrata" P180, categoria),
+//      depois jogos recentes do clube da notícia, depois o estádio. Foto de clube rival cai pelos metadados.
+//   3. olho: o Gemini vê cada candidata, reprova o que não serve e dá nota de 0 a 10 para cada trecho da fala
+//      (pessoa citada, assunto e tom: nada de festa em notícia de dívida). Também marca onde está o rosto.
+//   4. distribuição: cada trecho recebe a foto que mais combina, cada foto em no máximo 2 trechos, a capa com o
+//      protagonista, e fotos usadas nos últimos dias perdem pontos. Sem nada bom: arte da marca.
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import sharp from "sharp";
@@ -34,10 +36,10 @@ let ultima = 0;
 async function wd(params) {
   const url = "https://www.wikidata.org/w/api.php?" + new URLSearchParams({ format: "json", formatversion: "2", ...params });
   for (let t = 1; ; t++) {
-    const gap = 750 - (Date.now() - ultima); // a Wikidata corta quem pede rápido demais
+    const gap = 1100 - (Date.now() - ultima); // a Wikidata corta quem pede rápido demais
     if (gap > 0) await espera(gap);
     ultima = Date.now();
-    let pausa = t * 4000;
+    let pausa = t * 5000;
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
       const txt = await r.text();
@@ -48,12 +50,14 @@ async function wd(params) {
         if (j.error.code !== "maxlag") throw new Error(`Wikidata: ${j.error.info}`);
       }
     } catch (e) {
-      if (t >= 4) throw e;
+      if (t >= 5) throw e;
     }
-    if (t >= 5) throw new Error("Wikidata sem resposta");
-    await espera(Math.min(pausa, 20000));
+    if (t >= 5) throw new Error(`Wikidata sem resposta (${params.action} ${params.srsearch ?? params.search ?? params.ids ?? ""})`);
+    await espera(Math.min(pausa, 60000)); // o Retry-After observado vai de 6 a ~50 s
   }
 }
+const log = (...a) => console.log("  [fotos]", ...a);
+const falhou = (oque) => (e) => (log(`${oque} falhou: ${e.message}`), []);
 
 const buscarIds = async (q, n = 5) => ((await wd({ action: "query", list: "search", srsearch: q, srlimit: String(n) })).query?.search ?? []).map((s) => s.title);
 
@@ -82,43 +86,95 @@ async function clubeQ(slug) {
   if (slug === "selecao") return SELECAO;
   if (!cacheClube.has(slug)) {
     const nome = CLUBES[slug]?.nome ?? slug.replace(/-/g, " ");
-    const ids = await buscarIds(`${nome} haswbstatement:P31=Q476028`, 1).catch(() => []);
+    const ids = await buscarIds(`${nome} haswbstatement:P31=Q476028`, 1).catch(falhou(`clube ${nome}`));
     cacheClube.set(slug, ids[0] ?? null);
   }
   return cacheClube.get(slug);
 }
 
-/** Candidatos para um nome: quem passou pelo clube, pessoas com esse nome e o que mais a busca trouxer (estádios) */
+/** Candidatos para um nome: quem passou pelo clube, pessoas com esse nome e o que mais a busca trouxer (estádio, competição, entidade) */
 async function candidatos(nome, clube) {
   const ids = new Set();
-  if (clube) for (const id of await buscarIds(`${nome} haswbstatement:P54=${clube}`, 6).catch(() => [])) ids.add(id);
-  for (const id of await buscarIds(`${nome} haswbstatement:P106=Q937857|P106=Q628099`, 4).catch(() => [])) ids.add(id); // jogador | técnico
-  const porNome = await wd({ action: "wbsearchentities", search: nome, language: "pt", uselang: "pt", type: "item", limit: "6" }).catch(() => ({}));
+  if (clube) for (const id of await buscarIds(`${nome} haswbstatement:P54=${clube}`, 6).catch(falhou(`busca ${nome} no clube`))) ids.add(id);
+  for (const id of await buscarIds(`${nome} haswbstatement:P106=Q937857|P106=Q628099`, 4).catch(falhou(`busca ${nome}`))) ids.add(id); // jogador | técnico
+  const porNome = await wd({ action: "wbsearchentities", search: nome, language: "pt", uselang: "pt", type: "item", limit: "6" }).catch(falhou(`nome ${nome}`));
   for (const r of porNome.search ?? []) ids.add(r.id);
   return entidades([...ids].slice(0, 14));
 }
 
+// ---------- clube da notícia: nomes para achar foto de clube rival ----------
+const NOMES_CLUBE = {
+  flamengo: "flamengo|rubro-negr", palmeiras: "palmeiras|palestra italia", corinthians: "corinthians|timao", "sao-paulo": "sao paulo f|sao paulo fc|spfc|tricolor paulista",
+  santos: "santos f|santos fc|santos futebol", vasco: "vasco", botafogo: "botafogo", fluminense: "fluminense", gremio: "gremio", internacional: "s\\.?c\\.? internacional|sport club internacional|inter de porto alegre|colorado",
+  cruzeiro: "cruzeiro", "atletico-mg": "atletico mineiro|atletico-mg|clube atletico mineiro", "athletico-pr": "athletico", bahia: "e\\.?c\\.? bahia|esporte clube bahia",
+  fortaleza: "fortaleza e\\.?c|fortaleza esporte", ceara: "ceara s", sport: "sport club do recife|sport recife", vitoria: "e\\.?c\\.? vitoria|esporte clube vitoria",
+  bragantino: "bragantino", coritiba: "coritiba", goias: "goias e", juventude: "juventude", chapecoense: "chapecoense", "america-mg": "america mineiro|america-mg",
+  mirassol: "mirassol", cuiaba: "cuiaba e", remo: "clube do remo", paysandu: "paysandu",
+  selecao: "brazil national|selecao brasileira|brazil v |brazil vs|brasil x |brasil vs|brazil national football team",
+  "real-madrid": "real madrid", barcelona: "fc barcelona|barca", psg: "paris saint|psg", bayern: "bayern", liverpool: "liverpool f", arsenal: "arsenal",
+  chelsea: "chelsea", "manchester-city": "manchester city", "manchester-united": "manchester united", juventus: "juventus", milan: "a\\.?c\\.? milan",
+  inter: "internazionale|inter milan|inter de milao", "al-hilal": "al-hilal|al hilal", "al-nassr": "al-nassr|al nassr", "inter-miami": "inter miami",
+  argentina: "argentina national|seleccion argentina", uruguai: "uruguay national|seleccion uruguaya",
+};
+const reClube = (slug) => new RegExp(`\\b(${NOMES_CLUBE[slug] ?? norm(CLUBES[slug]?.nome ?? slug)})`, "i");
+/** Clube que aparece nos metadados da foto e não é o da notícia (torcida do Botafogo em notícia do Flamengo) */
+function outroClube(f, slug) {
+  if (!slug) return null;
+  const txt = norm(`${f.titulo} ${f.descricao} ${(f.categorias ?? []).join(" ")}`);
+  if (reClube(slug).test(txt)) return null;
+  return Object.keys(NOMES_CLUBE).find((k) => k !== slug && reClube(k).test(txt)) ?? null;
+}
+
 // ---------- Commons: fotos ligadas à entidade ----------
-const IIPROP = { prop: "imageinfo", iiprop: "url|size|mime|extmetadata", iiurlwidth: "1600" };
-async function fotosDaEntidade(e, max = 4) {
-  const lotes = [];
-  if (e.p18.length) lotes.push(commons({ action: "query", titles: e.p18.slice(0, 5).map((t) => `File:${t}`).join("|"), ...IIPROP }));
-  lotes.push(commons({ action: "query", generator: "search", gsrnamespace: "6", gsrsearch: `haswbstatement:P180=${e.id} filetype:bitmap`, gsrlimit: "30", ...IIPROP }));
-  if (e.categoria) lotes.push(commons({ action: "query", generator: "categorymembers", gcmtitle: `Category:${e.categoria}`, gcmtype: "file", gcmlimit: "40", ...IIPROP }));
+const IIPROP = { prop: "imageinfo|categories", iiprop: "url|size|mime|extmetadata", iiurlwidth: "1600", clshow: "!hidden", cllimit: "max" };
+const anoAtual = new Date().getFullYear();
+const notaBase = (f) => (f.ano ? Math.max(0, 12 - (anoAtual - f.ano)) : 2) + (f.oficial ? 4 : 0) + Math.min(f.altura, 3000) / 1500;
+function juntar(lotes, extra) {
   const vistos = new Set();
   const todas = [];
-  for (const [k, r] of (await Promise.allSettled(lotes)).entries()) {
-    if (r.status !== "fulfilled") continue;
-    for (const f of paginasParaFotos(r.value)) {
+  for (const [k, j] of lotes.entries())
+    for (const f of paginasParaFotos(j)) {
       if (vistos.has(f.titulo)) continue;
       vistos.add(f.titulo);
-      todas.push({ ...f, oficial: k === 0 && e.p18.length > 0, entidade: e });
+      todas.push({ ...f, ...extra(k) });
     }
+  return todas;
+}
+async function fotosDaEntidade(e, max = 6) {
+  const lotes = [];
+  // em fila (a API do Commons dá 429 em rajada), e uma consulta que falha não apaga as outras
+  if (e.p18.length) lotes.push(await commons({ action: "query", titles: e.p18.slice(0, 5).map((t) => `File:${t}`).join("|"), ...IIPROP }).catch(falhou(`P18 de ${e.nome}`)));
+  else lotes.push({});
+  lotes.push(await commons({ action: "query", generator: "search", gsrnamespace: "6", gsrsearch: `haswbstatement:P180=${e.id} filetype:bitmap`, gsrlimit: "30", ...IIPROP }).catch(falhou(`"retrata" ${e.nome}`)));
+  if (e.categoria) lotes.push(await commons({ action: "query", generator: "categorymembers", gcmtitle: `Category:${e.categoria}`, gcmtype: "file", gcmlimit: "40", gcmsort: "timestamp", gcmdir: "desc", ...IIPROP }).catch(falhou(`categoria ${e.categoria}`)));
+  const todas = juntar(lotes, (k) => ({ oficial: k === 0 && e.p18.length > 0, entidade: e }));
+  return todas.sort((a, b) => notaBase(b) - notaBase(a)).slice(0, max);
+}
+
+/** Fotos recentes do CLUBE da notícia: jogos dos últimos anos (categorias "Matches of …") e arquivos marcados "retrata" o clube */
+const FORA = /women|feminin|femenin|\bsub-?\d|\bu-?\d{2}\b|under-\d|youth|junior|futsal|beach|e-?sports|basquete|basketball|volei|volleyball|rowing/i;
+async function subcats(t) {
+  const j = await commons({ action: "query", list: "categorymembers", cmtitle: t, cmtype: "subcat", cmlimit: "50", cmsort: "timestamp", cmdir: "desc" }).catch(falhou(`subcategorias de ${t}`));
+  return (j.query?.categorymembers ?? []).map((c) => c.title).filter((x) => !FORA.test(x));
+}
+const anoTitulo = (t) => Number(String(t).match(/\b(19|20)\d{2}\b/)?.[0] ?? 0);
+async function fotosDoClube(ent, max = 8) {
+  const lotes = [];
+  lotes.push(await commons({ action: "query", generator: "search", gsrnamespace: "6", gsrsearch: `haswbstatement:P180=${ent.id} filetype:bitmap`, gsrsort: "create_timestamp_desc", gsrlimit: "40", ...IIPROP }).catch(falhou(`"retrata" ${ent.nome}`)));
+  if (ent.categoria) {
+    const recente = (t) => anoTitulo(t) >= anoAtual - 2;
+    const n1 = await subcats(`Category:Matches of ${ent.categoria}`);
+    const jogos = n1.filter((t) => recente(t) && !/ by /.test(t));
+    const porAno = n1.find((t) => / by year/i.test(t));
+    if (jogos.length < 3 && porAno) {
+      const anos = (await subcats(porAno)).filter(recente).sort((a, b) => anoTitulo(b) - anoTitulo(a)).slice(0, 2);
+      for (const a of anos) jogos.push(a, ...(await subcats(a)).slice(0, 4));
+    }
+    for (const c of [...new Set(jogos)].slice(0, 5))
+      lotes.push(await commons({ action: "query", generator: "categorymembers", gcmtitle: c, gcmtype: "file", gcmlimit: "15", ...IIPROP }).catch(falhou(c)));
   }
-  // recente primeiro (jogador com o clube de agora); a imagem oficial ganha um empurrão; resolução desempata
-  const anoAtual = new Date().getFullYear();
-  const nota = (f) => (f.ano ? Math.max(0, 12 - (anoAtual - f.ano)) : 3) + (f.oficial ? 4 : 0) + Math.min(f.altura, 3000) / 1500;
-  return todas.sort((a, b) => nota(b) - nota(a)).slice(0, max);
+  const todas = juntar(lotes, () => ({ entidade: ent })).filter((f) => !FORA.test(`${f.titulo} ${f.categorias.join(" ")}`));
+  return todas.sort((a, b) => notaBase(b) - notaBase(a)).slice(0, max);
 }
 
 // ---------- IA: quem é quem, e o que a foto mostra ----------
@@ -128,7 +184,7 @@ async function identificar(pauta, contexto, mapa) {
     .join("\n");
   const r = await gerarJSON({
     sistema:
-      "Você confere identidades para um perfil de notícias de futebol. Para cada NOME citado no roteiro, escolha o item do Wikidata que é EXATAMENTE a pessoa ou o lugar da notícia. " +
+      "Você confere identidades para um perfil de notícias de futebol. Para cada NOME citado no roteiro, escolha o item do Wikidata que é EXATAMENTE a pessoa, o estádio, a competição ou a entidade (CBF, Fifa) da notícia. " +
       "Use a matéria: clube, função (jogador, técnico, dirigente, árbitro, juiz), posição, idade, nacionalidade. Homônimo é erro grave: na dúvida, null. " +
       'Responda JSON: {"escolhas": {"<NOME>": "<Qid ou null>"}}',
     pedido: `NOTÍCIA: ${pauta.titulo}\nCLUBE CENTRAL: ${pauta.contexto ?? pauta.time ?? "-"}\n\nTRECHOS:\n${contexto}\n\nCANDIDATOS:\n${lista}`,
@@ -139,45 +195,55 @@ async function identificar(pauta, contexto, mapa) {
 
 const miniatura = async (f) => {
   const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.titulo)}?width=512`;
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`miniatura ${r.status}`);
-  return (await sharp(Buffer.from(await r.arrayBuffer())).resize(512, 512, { fit: "inside" }).jpeg({ quality: 80 }).toBuffer()).toString("base64");
+  for (let t = 1; ; t++) {
+    const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) });
+    if (r.status === 429 && t < 3) {
+      await espera(Math.min(30000, Number(r.headers.get("retry-after") || 5) * 1000));
+      continue;
+    }
+    if (!r.ok) throw new Error(`miniatura ${r.status}`);
+    return (await sharp(Buffer.from(await r.arrayBuffer())).resize(512, 512, { fit: "inside" }).jpeg({ quality: 80 }).toBuffer()).toString("base64");
+  }
 };
 
-/** O Gemini olha as candidatas; devolve só as aprovadas, com nota de 0 a 10 */
-async function olhar(cands) {
-  if (!cands.length) return [];
-  const partes = [];
-  const ok = [];
-  for (const f of cands) {
-    try {
-      const tipo = f.entidade.humano ? "PESSOA" : "LUGAR";
-      partes.push({ text: `IMAGEM ${ok.length} [alvo ${tipo}]: deveria mostrar ${f.entidade.nome} (${f.entidade.desc || "-"}). Arquivo: ${f.titulo}` });
-      partes.push({ inlineData: { mimeType: "image/jpeg", data: await miniatura(f) } });
-      ok.push(f);
-    } catch {
-      partes.pop();
+const ALVO = { pessoa: "PESSOA", clube: "CLUBE", lugar: "LUGAR", outro: "TEMA" };
+const OLHO = [
+  "Você é editor de fotografia de um perfil sério de notícias de futebol no Instagram (vídeo vertical, a foto ocupa a tela toda, um título cobre o terço de cima).",
+  "Para cada IMAGEM, diga se serve e para quais trechos do roteiro ela combina.",
+  "Reprove sempre: mapa, gráfico, documento, captura de tela, desenho, logotipo, camisa/objeto de museu, foto tremida/escura/minúscula, marca d'água, imagem que não combine com o alvo.",
+  "Alvo PESSOA: reprove grupo em que ninguém se destaca e pessoa de costas ou com o rosto escondido. Pessoa com camisa de outro clube ou da seleção pode ser aprovada como arquivo, mas com nota no máximo 6.",
+  "Alvo CLUBE: aprove jogo, elenco, comemoração ou torcida DO CLUBE DA NOTÍCIA (cores dele). Reprove se o destaque é outro clube, torcida ou bandeira de outro clube, ou foto antiga em preto e branco.",
+  "Alvo LUGAR (estádio): aprove vista do estádio por fora ou por dentro, jogo, arquibancada; reprove se o estádio não aparece, e reprove bandeiras/torcida de outro clube que não o da notícia.",
+  "Alvo TEMA (competição, troféu, entidade): aprove troféu, jogo da competição, sede; reprove o resto.",
+  "Não tente reconhecer rostos pelo nome: julgue se a imagem é compatível com o alvo e boa para o vídeo.",
+  'Campo "blocos": para cada trecho do roteiro, 0 a 10 de quanto a imagem combina com o que é dito ali. A pessoa citada no trecho vale muito. Tom importa: festa, taça, confete ou sorriso em trecho de dívida, punição, salário atrasado, demissão ou crise vale no máximo 3.',
+  'Campo "rosto" (só alvo PESSOA aprovado): centro do rosto principal (x, y de 0 a 1 a partir do canto de cima à esquerda) e altura do rosto (h, 0 a 1). Senão null.',
+  'Responda JSON: {"avaliacoes": [{"i": 0, "aprovada": true, "nota": 0-10, "epoca": "atual|historica", "clube_visivel": "nome ou null", "rosto": {"x":0.5,"y":0.3,"h":0.2} ou null, "blocos": [0-10, ...], "motivo": "curto"}]}',
+].join(" ");
+
+/** O Gemini olha as candidatas (em lotes): devolve só as aprovadas, com nota geral e nota por trecho */
+async function olhar(cands, { pauta, clubeNome }) {
+  const falas = pauta.blocos.map((b, i) => `TRECHO ${i + 1}: ${b.fala}`).join("\n");
+  const saida = [];
+  for (let k = 0; k < cands.length; k += 12) {
+    const partes = [{ text: `NOTÍCIA: ${pauta.titulo ?? pauta.gancho}\nCLUBE DA NOTÍCIA: ${clubeNome ?? "nenhum em especial"}\n${falas}\n` }];
+    const ok = [];
+    for (const f of cands.slice(k, k + 12)) {
+      try {
+        const img = await miniatura(f);
+        partes.push({ text: `IMAGEM ${ok.length} [alvo ${ALVO[f.camada]}]: deveria mostrar ${f.entidade.nome} (${f.entidade.desc || "-"}). Arquivo: ${f.titulo}. Ano: ${f.ano || "?"}` });
+        partes.push({ inlineData: { mimeType: "image/jpeg", data: img } });
+        ok.push(f);
+      } catch (e) {
+        log(`miniatura falhou: ${f.titulo.slice(0, 50)} (${e.message})`);
+      }
     }
+    if (!ok.length) continue;
+    const r = await gerarJSON({ sistema: OLHO, pedido: [{ role: "user", parts: partes }], temperatura: 0.1 }).catch((e) => (log("checagem visual falhou:", e.message), null));
+    const av = new Map((r?.avaliacoes ?? []).map((a) => [Number(a.i), a]));
+    ok.forEach((f, i) => saida.push({ ...f, olho: av.get(i) }));
   }
-  if (!ok.length) return [];
-  const r = await gerarJSON({
-    sistema:
-      "Você é editor de fotografia de um perfil de notícias de futebol no Instagram (vídeo vertical, a foto ocupa a tela toda). " +
-      "Avalie cada IMAGEM. Reprove sempre: mapa, gráfico, documento, captura de tela, desenho, logotipo, camisa/objeto de museu, foto tremida/escura/minúscula, marca d'água, " +
-      "e imagem que claramente não combine com o alvo (ex.: alvo é jogador adulto e a foto mostra criança; alvo é estádio e a foto mostra uma igreja). " +
-      "Alvo PESSOA: reprove também grupo em que ninguém se destaca e pessoa de costas ou com o rosto escondido. " +
-      "Alvo LUGAR (estádio): APROVE vista do estádio por fora ou por dentro, jogo acontecendo, arquibancada cheia ou torcida, mesmo com cabeças de torcedores em primeiro plano; " +
-      "reprove só se o estádio não aparecer. " +
-      "Não tente reconhecer rostos: julgue só se a imagem é compatível com o alvo e boa para o vídeo. " +
-      'Responda JSON: {"avaliacoes": [{"i": 0, "aprovada": true, "nota": 0-10, "motivo": "curto"}]}',
-    pedido: [{ role: "user", parts: partes }],
-    temperatura: 0.1,
-  });
-  const av = new Map((r?.avaliacoes ?? []).map((a) => [Number(a.i), a]));
-  return ok
-    .map((f, i) => ({ ...f, olho: av.get(i) }))
-    .filter((f) => f.olho?.aprovada && Number(f.olho.nota) >= 6)
-    .sort((a, b) => b.olho.nota - a.olho.nota);
+  return saida;
 }
 
 // ---------- arte da marca: último recurso, melhor que foto errada ----------
@@ -205,16 +271,16 @@ async function arteDaMarca(pauta, arquivo) {
 /**
  * Uma imagem para cada bloco do roteiro. Preenche b.imagem e devolve a lista para o narradoToque.
  * contexto: trechos da matéria (título, linha fina, começo do texto) para a IA desfazer homônimos.
+ * recentes: páginas do Commons usadas nos últimos dias (a mesma foto não volta em reel atrás de reel).
  */
-export async function fotosDaPauta(pauta, dir, { contexto = "" } = {}) {
+export async function fotosDaPauta(pauta, dir, { contexto = "", recentes = new Set() } = {}) {
   await mkdir(dir, { recursive: true });
-  const log = (...a) => console.log("  [fotos]", ...a);
   const clube = await clubeQ(pauta.time).catch(() => null);
 
   // 1. identidade
   const nomes = [...new Set([pauta.busca_principal, ...pauta.blocos.map((b) => b.busca)].map((n) => String(n ?? "").trim()).filter(Boolean))];
   const mapa = new Map();
-  for (const n of nomes) mapa.set(n, await candidatos(n, clube).catch(() => []));
+  for (const n of nomes) mapa.set(n, await candidatos(n, clube).catch(falhou(`candidatos de ${n}`)));
   const falas = pauta.blocos.map((b, i) => `${i + 1}. ${b.fala}`).join("\n");
   const escolhas = await identificar(pauta, `${contexto}\n${falas}`.slice(0, 4000), mapa).catch((e) => (log("identificação falhou:", e.message), {}));
   const entDe = new Map();
@@ -225,63 +291,108 @@ export async function fotosDaPauta(pauta, dir, { contexto = "" } = {}) {
     log(`${n} (${cs.length} candidatos) → ${e ? `${e.id} ${e.nome} (${e.desc})` : "ninguém com certeza"}`);
   }
 
-  // 2. acervo: pessoas/lugares confirmados + estádio do clube (ilustrativa)
-  const porEnt = new Map();
-  for (const e of new Set([...entDe.values()].filter(Boolean))) porEnt.set(e.id, await fotosDaEntidade(e).catch(() => []));
+  // 2. acervo em camadas: pessoas/temas confirmados → clube da notícia (jogos recentes) → estádio
+  const ehEstadio = (e) => /est[áa]dio|stadium|arena|campo de futebol/i.test(e.desc);
+  const camadaDe = (e) => (e.humano ? "pessoa" : e.id === clube ? "clube" : ehEstadio(e) ? "lugar" : "outro");
+  const pool = [];
+  for (const e of new Set([...entDe.values()].filter(Boolean))) {
+    const fs = await fotosDaEntidade(e, e.humano ? 6 : 4);
+    log(`${e.nome}: ${fs.length} fotos livres`);
+    pool.push(...fs.map((f) => ({ ...f, camada: camadaDe(e) })));
+  }
+  const entClube = clube && clube !== SELECAO ? (await entidades([clube]).catch(falhou("clube")))[0] : null;
+  if (entClube) {
+    const fs = await fotosDoClube(entClube);
+    log(`${entClube.nome} (clube): ${fs.length} fotos livres recentes`);
+    pool.push(...fs.map((f) => ({ ...f, camada: "clube" })));
+  }
   // estádio: a lista curada vem antes do Wikidata (lá o Galo ainda aparece no Mineirão, e não na Arena MRV)
   let estadio = null;
   if (ESTADIOS[pauta.time]) {
-    const ids = await buscarIds(ESTADIOS[pauta.time], 4).catch(() => []);
-    estadio = (await entidades(ids).catch(() => [])).find((e) => /est[áa]dio|stadium|arena|campo de futebol/i.test(e.desc)) ?? null;
+    const ids = await buscarIds(ESTADIOS[pauta.time], 4).catch(falhou("estádio"));
+    estadio = (await entidades(ids).catch(falhou("estádio"))).find(ehEstadio) ?? null;
   }
-  if (!estadio && clube) {
-    const mandoId = (await entidades([clube]).catch(() => []))[0]?.mando?.[0];
-    if (mandoId) estadio = (await entidades([mandoId]).catch(() => []))[0] ?? null;
+  if (!estadio && entClube?.mando?.[0]) estadio = (await entidades([entClube.mando[0]]).catch(falhou("mando")))[0] ?? null;
+  if (estadio && !pool.some((f) => f.entidade.id === estadio.id)) pool.push(...(await fotosDaEntidade(estadio, 4)).map((f) => ({ ...f, camada: "lugar" })));
+
+  // trava do clube rival pelos metadados (título, descrição, categorias)
+  const candidatas = [];
+  const vistos = new Set();
+  for (const f of pool) {
+    if (vistos.has(f.titulo)) continue;
+    vistos.add(f.titulo);
+    const rival = outroClube(f, pauta.time);
+    if (rival && f.camada !== "pessoa") {
+      log(`✖ ${f.titulo.slice(0, 60)} (é do ${CLUBES[rival]?.nome ?? rival})`);
+      continue;
+    }
+    candidatas.push({ ...f, rival });
   }
-  const fotosEstadio = estadio ? await fotosDaEntidade(estadio, 6).catch(() => []) : [];
 
   // 3. olho
-  const todas = [...[...porEnt.values()].flat(), ...fotosEstadio];
-  const aprovadas = await olhar(todas).catch((e) => (log("checagem visual falhou:", e.message), []));
-  for (const f of todas) {
-    const a = aprovadas.find((x) => x.titulo === f.titulo);
-    log(`${a ? "✔" : "✖"} ${f.entidade.nome}: ${f.titulo.slice(0, 70)}${a ? ` (nota ${a.olho.nota})` : ""}`);
-  }
-  const boas = (id) => aprovadas.filter((f) => f.entidade.id === id);
+  const vistas = await olhar(candidatas, { pauta, clubeNome: CLUBES[pauta.time]?.nome });
+  const n = pauta.blocos.length;
+  const aprovadas = vistas.filter((f) => {
+    const o = f.olho;
+    const ok = o?.aprovada && Number(o.nota) >= 6 && !(f.camada !== "pessoa" && o.epoca === "historica");
+    log(`${ok ? "✔" : "✖"} [${f.camada}] ${f.entidade.nome}: ${f.titulo.slice(0, 60)} · nota ${o?.nota ?? "-"} · trechos ${JSON.stringify(o?.blocos ?? [])}${ok ? "" : ` · ${o?.motivo ?? "sem avaliação"}`}`);
+    return ok;
+  });
 
-  // 4. uma imagem por bloco: pessoa do bloco → pessoa central → estádio (ilustrativa) → arte da marca
-  const extra = [];
-  const usadas = new Map();
-  const pegar = async (lista, ilustrativa) => {
-    if (!lista.length) return null;
-    const f = lista.find((x) => !usadas.has(x.titulo)) ?? lista[0];
-    if (usadas.has(f.titulo)) return usadas.get(f.titulo);
-    const id = `auto-${extra.length}`;
-    const arquivo = path.join(dir, `${id}.jpg`);
-    await baixarFoto(f, arquivo);
-    extra.push({ id, arquivo, autor: f.autor, licenca: f.licenca, ilustrativa, origem: f.pagina });
-    usadas.set(f.titulo, id);
-    return id;
-  };
-  let arte = null;
+  // 4. distribuição: cada trecho recebe a foto que mais combina com a fala, sem repetir enquanto houver opção
   const principal = entDe.get(String(pauta.busca_principal ?? "").trim());
-  for (const b of pauta.blocos) {
-    const e = entDe.get(String(b.busca ?? "").trim());
-    b.imagem =
-      (e && (await pegar(boas(e.id), false))) ??
-      (principal && (await pegar(boas(principal.id), false))) ??
-      (estadio && (await pegar(boas(estadio.id), true)));
-    if (!b.imagem) {
-      if (!arte) {
-        arte = "auto-arte";
-        const arquivo = path.join(dir, `${arte}.jpg`);
-        await arteDaMarca(pauta, arquivo);
-        extra.push({ id: arte, arquivo, credito: "Arte: Toque de Primeira" });
-      }
-      b.imagem = arte;
+  const usos = new Map();
+  const pontos = (f, i) => {
+    const eb = entDe.get(String(pauta.blocos[i].busca ?? "").trim());
+    let p = Number(f.olho.blocos?.[i] ?? 0);
+    if (eb && f.entidade.id === eb.id) p += 3;
+    if (principal && f.entidade.id === principal.id) p += i === 0 ? 4 : 1; // capa: o protagonista
+    if (f.camada === "clube") p += 1;
+    if (f.rival) p -= 2; // pessoa com camisa de outro clube/seleção: arquivo
+    if (f.olho.epoca === "historica") p -= 2;
+    if (recentes.has(f.pagina)) p -= 4;
+    p += (Number(f.olho.nota) - 7) * 0.3;
+    return p - 6 * (usos.get(f.titulo) ?? 0);
+  };
+  const ordem = [0, ...[...Array(n).keys()].slice(1).sort((a, b) => aprovadas.filter((f) => (f.olho.blocos?.[a] ?? 0) >= 5).length - aprovadas.filter((f) => (f.olho.blocos?.[b] ?? 0) >= 5).length)];
+  const escolhida = new Array(n).fill(null);
+  for (const i of ordem) {
+    const melhor = aprovadas
+      .filter((f) => (usos.get(f.titulo) ?? 0) < 2 && Number(f.olho.blocos?.[i] ?? 0) >= 4)
+      .map((f) => [pontos(f, i), f])
+      .sort((a, b) => b[0] - a[0])[0];
+    if (melhor && melhor[0] >= 3) {
+      escolhida[i] = melhor[1];
+      usos.set(melhor[1].titulo, (usos.get(melhor[1].titulo) ?? 0) + 1);
     }
   }
-  log(`imagens: ${pauta.blocos.map((b) => b.imagem).join(", ")}`);
+
+  const extra = [];
+  const ids = new Map();
+  let arte = null;
+  for (const [i, b] of pauta.blocos.entries()) {
+    const f = escolhida[i];
+    if (f) {
+      if (!ids.has(f.titulo)) {
+        const id = `auto-${extra.length}`;
+        const arquivo = path.join(dir, `${id}.jpg`);
+        await baixarFoto(f, arquivo);
+        const rosto = f.camada === "pessoa" && f.olho.rosto && Number(f.olho.rosto.h) > 0 ? f.olho.rosto : null;
+        extra.push({ id, arquivo, autor: f.autor, licenca: f.licenca, ilustrativa: f.camada !== "pessoa" && f.camada !== "outro", origem: f.pagina, ...(rosto && { foco: rosto }) });
+        ids.set(f.titulo, id);
+      }
+      b.imagem = ids.get(f.titulo);
+      continue;
+    }
+    if (!arte) {
+      arte = "auto-arte";
+      const arquivo = path.join(dir, `${arte}.jpg`);
+      await arteDaMarca(pauta, arquivo);
+      extra.push({ id: arte, arquivo, credito: "Arte: Toque de Primeira" });
+    }
+    b.imagem = arte;
+  }
+  log(`imagens: ${pauta.blocos.map((b, i) => `${b.imagem}${escolhida[i] ? ` (${escolhida[i].camada})` : ""}`).join(", ")}`);
   return extra;
 }
 
@@ -292,5 +403,17 @@ if (process.argv[1]?.endsWith("fotos.mjs")) {
   const out = path.resolve(process.argv[3] ?? "build/teste-fotos");
   const fotos = await fotosDaPauta(p, out, { contexto: p.titulo });
   await writeFile(path.join(out, "fotos.json"), JSON.stringify({ blocos: p.blocos.map((b) => [b.busca, b.imagem]), fotos }, null, 2));
+  // prova visual: o primeiro recorte de cada trecho, lado a lado (como vai aparecer no vídeo)
+  const { recortes } = await import("./narrado-toque.mjs");
+  const telas = [];
+  for (const [i, b] of p.blocos.entries()) {
+    const f = fotos.find((x) => x.id === b.imagem);
+    const [a] = await recortes(f.arquivo, path.join(out, `prova-${i}`), f.foco);
+    telas.push(await sharp(a).resize(360, 640).toBuffer());
+  }
+  await sharp({ create: { width: 360 * telas.length, height: 640, channels: 3, background: "#000" } })
+    .composite(telas.map((input, i) => ({ input, left: 360 * i, top: 0 })))
+    .jpeg({ quality: 82 })
+    .toFile(path.join(out, "prova.jpg"));
   console.log(out);
 }

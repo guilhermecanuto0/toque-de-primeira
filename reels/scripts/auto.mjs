@@ -110,8 +110,12 @@ async function gerarEPublicar(pauta, escolha, estado) {
   if (SEM_VIDEO) return;
 
   // 4. fotos, reel, compressão
+  // fotos dos reels dos últimos 3 dias: a mesma imagem não volta logo (perfil com 12 reels por dia)
+  const anteriores = existsSync(ESTADO) ? JSON.parse(await readFile(ESTADO, "utf8")) : [];
+  const recentes = new Set(anteriores.filter((p) => Date.now() - new Date(p.quando).getTime() < 3 * 86400e3).flatMap((p) => p.fotos ?? []));
   const fotosExtra = await fotosDaPauta(pauta, path.join(REELS, "build", "fotos-auto", pauta.id), {
     contexto: escolha.contexto ?? [pauta.titulo, pauta.resumo].filter(Boolean).join("\n"),
+    recentes,
   });
   const saida = path.join(REELS, "out", "auto", `${pauta.id}.mp4`);
   await mkdir(path.dirname(saida), { recursive: true });
@@ -137,6 +141,7 @@ async function gerarEPublicar(pauta, escolha, estado) {
     clubes: escolha.clubes,
     formato: pauta.formato,
     gancho: pauta.gancho,
+    fotos: fotosExtra.map((f) => f.origem).filter(Boolean),
     post,
   });
   await mkdir(path.dirname(ESTADO), { recursive: true });

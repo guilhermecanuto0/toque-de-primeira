@@ -1,0 +1,48 @@
+{
+  "formato": "PLANTÃO",
+  "contexto": "Santos",
+  "time": "santos",
+  "gancho": "Promessa de R$ 300 mi no Santos",
+  "titulo": "Ivan Luduvice promete R$ 300 milhões, SAF e jogos no Pacaembu se eleito no Santos",
+  "resumo": "Em entrevista à Gazeta Esportiva, o candidato à presidência do Santos detalhou planos financeiros e de gestão.",
+  "pergunta": "O Santos deve virar SAF?",
+  "hashtags": [
+    "futebol",
+    "santos",
+    "neymar",
+    "pacaembu",
+    "saf",
+    "brasileirao"
+  ],
+  "busca_principal": "Ivan Luduvice",
+  "fontes": "Gazeta Esportiva",
+  "velocidade": "+14%",
+  "blocos": [
+    {
+      "fala": "Candidato à presidência do Santos, Ivan Luduvice prometeu um aporte de 300 milhões de reais para o clube, segundo a Gazeta Esportiva.",
+      "busca": "Ivan Luduvice",
+      "dado": {
+        "tipo": "numero",
+        "valor": "R$ 300 mi",
+        "rotulo": "de aporte prometido"
+      }
+    },
+    {
+      "fala": "O advogado defende transformar o Peixe em SAF para garantir gestão profissional e quitar obrigações imediatas, incluindo cinco transfer bans.",
+      "busca": "Ivan Luduvice",
+      "dado": null
+    },
+    {
+      "fala": "Além disso, Luduvice garantiu que quer manter Neymar no elenco e planeja transformar o Pacaembu na casa prioritária do Santos em São Paulo.",
+      "busca": "Neymar",
+      "dado": null
+    },
+    {
+      "fala": "O candidato disputa a eleição do clube neste sábado contra Marcelo Teixeira e Maurício Maruca.",
+      "busca": "Ivan Luduvice",
+      "dado": null
+    }
+  ],
+  "id": "2026-12-10-santos-saf-aporte-300-milhoes",
+  "link": "https://www.gazetaesportiva.com/times/santos/ivan-luduvice-santos-aporte-300-milhoes-saf-pacaembu/"
+}

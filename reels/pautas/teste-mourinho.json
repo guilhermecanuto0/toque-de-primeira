@@ -1,0 +1,56 @@
+{
+  "formato": "PLANTÃO",
+  "contexto": "Champions League",
+  "time": "real-madrid",
+  "gancho": "Mourinho barrou Vini Jr",
+  "titulo": "Mourinho explica motivo para Vini Jr ficar no banco na Champions League",
+  "resumo": "Técnico do Real Madrid preferiu manter Yan Diomandé na vitória por 4 a 2 contra o Arsenal.",
+  "pergunta": "Vini Jr merece ser titular no Real?",
+  "hashtags": [
+    "futebol",
+    "realmadrid",
+    "vinijr",
+    "championsleague",
+    "mourinho"
+  ],
+  "busca_principal": "Vinícius Júnior",
+  "fontes": "Trivela",
+  "velocidade": "+14%",
+  "blocos": [
+    {
+      "fala": "José Mourinho deixou Vinícius Júnior no banco em toda a vitória do Real Madrid por 4 a 2 sobre o Arsenal, pela Champions League.",
+      "busca": "José Mourinho",
+      "dado": {
+        "tipo": "placar",
+        "casa": "REAL MADRID",
+        "fora": "ARSENAL",
+        "golsCasa": "4",
+        "golsFora": "2",
+        "casaId": "real-madrid",
+        "foraId": "arsenal",
+        "rotulo": "Champions League"
+      }
+    },
+    {
+      "fala": "O técnico explicou que preferiu manter Yan Diomandé pela força defensiva. O marfinense marcou um gol e deu uma assistência na partida.",
+      "busca": "Yan Diomandé",
+      "dado": null
+    },
+    {
+      "fala": "Vini Jr soma três gols e três assistências em 17 jogos na temporada. O Real Madrid venceu todas as sete partidas em que ele começou no banco.",
+      "busca": "Vinícius Júnior",
+      "dado": {
+        "tipo": "numero",
+        "valor": "3",
+        "rotulo": "gols na temporada"
+      }
+    },
+    {
+      "fala": "Segundo a rádio COPE, Florentino Pérez aceita vender o atacante em janeiro se chegar uma proposta de 130 milhões de euros.",
+      "busca": "Florentino Pérez",
+      "dado": null
+    }
+  ],
+  "id": "2026-12-10-real-madrid-vini-jr-banco-reserva",
+  "link": "https://trivela.com.br/europa/champions-league/mourinho-vini-jr-banco-arsenal-x-real-madrid/"
+}

@@ -1,0 +1,52 @@
+{
+  "formato": "PLANTÃO",
+  "contexto": "Corinthians",
+  "time": "corinthians",
+  "gancho": "Corinthians obtém R$ 65 mi",
+  "titulo": "Corinthians acerta antecipação de R$ 65 mi para quitar transfer bans e salários",
+  "resumo": "O presidente eleito Sergio Janikian fechou acordo com a XP para antecipar receitas da FFU, quitar dívidas na Fifa e regularizar salários no clube.",
+  "pergunta": "O Corinthians acerta ao antecipar verbas?",
+  "hashtags": [
+    "futebol",
+    "corinthians",
+    "timao",
+    "brasileirao",
+    "fifa",
+    "ge"
+  ],
+  "busca_principal": "Sergio Janikian",
+  "fontes": "ge",
+  "velocidade": "+14%",
+  "blocos": [
+    {
+      "fala": "O presidente eleito do Corinthians, Sergio Janikian, fechou acordo com a XP para antecipar 65 milhões de reais em receitas da Futebol Forte União.",
+      "busca": "Sergio Janikian",
+      "dado": {
+        "tipo": "numero",
+        "valor": "R$ 65 mi",
+        "rotulo": "antecipados com a XP"
+      }
+    },
+    {
+      "fala": "Segundo o ge, a XP fica com 35 milhões da operação referente aos direitos de transmissão de 2027 e libera a verba nesta semana.",
+      "busca": "Guilherme Benchimol",
+      "dado": null
+    },
+    {
+      "fala": "O dinheiro vai quitar oito transfer bans cobrados e colocar em dia os salários atrasados do futebol masculino, feminino e dos funcionários do clube.",
+      "busca": "Yuri Alberto",
+      "dado": {
+        "tipo": "numero",
+        "valor": "8",
+        "rotulo": "transfer bans a quitar"
+      }
+    },
+    {
+      "fala": "A prioridade é pagar 1,1 milhão de dólares até 31 de dezembro para evitar uma punição da Fifa de perda de seis pontos no Brasileirão.",
+      "busca": "Sergio Janikian",
+      "dado": null
+    }
+  ],
+  "id": "2026-12-10-corinthians-aporte-65m-transfer-ban",
+  "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/10/corinthians-obtem-r-65-milhoes-para-derrubar-transfer-bans-e-pagar-salarios.ghtml"
+}
