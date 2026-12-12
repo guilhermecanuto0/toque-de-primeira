@@ -474,5 +474,25 @@
       "https://commons.wikimedia.org/wiki/File%3ANeymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
     ],
     "post": "205424613126045696"
+  },
+  {
+    "quando": "2026-12-12T21:26:06.786Z",
+    "chave": "palmeiras-eliminado-mamelodi-intercontinental",
+    "titulo": "Mamelodi Sundowns vence nos pênaltis e elimina o Palmeiras da Copa Intercontinental",
+    "link": "https://ge.globo.com/futebol/futebol-internacional/copa-intercontinental/jogo/12-12-2026/palmeiras-sundowns.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "palmeiras",
+      "mamelodi-sundowns"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "Palmeiras eliminado pelo Mamelodi",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AFelipe-anderson-palmeiras-internacional-sep2025-4.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AAbel-Ferreira-Palmeiras-Liverpool-abr24.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AFelipe-Anderson-Palmeiras-Jacuipense-abr26-2.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AArthur-Palmeiras-Jacuipense-abr26.jpg"
+    ],
+    "post": "205435192431607808"
   }
 ]
