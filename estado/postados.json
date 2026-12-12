@@ -435,5 +435,25 @@
       "https://commons.wikimedia.org/wiki/File%3ABotafogo-SP_1x4_Corinthians_-_14-02-2024.jpg"
     ],
     "post": "205379821339934720"
+  },
+  {
+    "quando": "2026-12-12T19:14:45.816Z",
+    "chave": "thiago-silva-homenagem-psg",
+    "titulo": "Thiago Silva, do Fluminense, recebe homenagem do Paris Saint-Germain",
+    "link": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/12/thiago-silva-do-fluminense-recebe-homenagem-do-paris-saint-germain.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "fluminense",
+      "psg"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "Thiago Silva homenageado no PSG",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3A20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Thiago_Silva_850_1582.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AFFCxALILiberta2024.jpg",
+      "https://commons.wikimedia.org/wiki/File%3ANasser_Al_Khela%C3%AFfi.jpg",
+      "https://commons.wikimedia.org/wiki/File%3A2021_FIFA_Club_World_Cup_Final_-_14.jpg"
+    ],
+    "post": "205402137243418624"
   }
 ]
