@@ -24,9 +24,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github
+          sparse-checkout: |
+            .github
+            reels/scripts
+            estado
       - name: É hora de reel?
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: node .github/relogio.mjs
+
+      - name: Algum fato urgente agora? (plantão)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PLANTAO_MAX_DIA: ${{ vars.PLANTAO_MAX_DIA || '4' }}
+        run: node reels/scripts/plantao.mjs

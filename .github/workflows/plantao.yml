@@ -1,0 +1,39 @@
+name: Plantão (notícia urgente fora da grade)
+
+# Vigia de notícia urgente: lê os portais a cada ~10 min (reels/scripts/plantao.mjs). Se um fato grande acabou de
+# estourar (vários portais ao mesmo tempo: eliminação, título, demissão, contratação...) e ainda não foi ao ar,
+# dispara o reel.yml com urgente=<título>. Até 4 plantões por dia (PLANTAO_MAX_DIA).
+# O Relógio (chamado pelo cron-job.org a cada 30 min) também roda este vigia; o schedule abaixo cobre os minutos
+# entre um toque e outro (o agendador do GitHub pode atrasar alguns minutos).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: plantao
+  cancel-in-progress: false
+
+jobs:
+  plantao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reels/scripts
+            estado
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Algum fato urgente agora?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PLANTAO_MAX_DIA: ${{ vars.PLANTAO_MAX_DIA || '4' }}
+        run: node reels/scripts/plantao.mjs
