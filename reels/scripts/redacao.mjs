@@ -164,7 +164,7 @@ export function validar(p, fonteTexto, item) {
 
 const SISTEMA_REVISAO = `Você é o checador de fatos do @toquedeprimeira. Recebe o texto de uma matéria e o roteiro de um reel feito a partir dela.
 Marque como problema qualquer afirmação do roteiro (falas, gancho, dados) que NÃO esteja no texto: nome, número, data, placar,
-clube, competição, citação ou rumor apresentado como fato. Paráfrase fiel não é problema.
+clube, competição, citação ou rumor apresentado como fato. Também é problema erro de digitação ou palavra deformada que o narrador vai ler em voz alta (ex.: "sul-africanana"). Paráfrase fiel não é problema.
 Responda só JSON: {"ok": true|false, "problemas": ["<trecho do roteiro> — <por quê>"]}`;
 
 /** Checagem final: cada afirmação do roteiro precisa estar na matéria. Lança erro se reprovar. */
