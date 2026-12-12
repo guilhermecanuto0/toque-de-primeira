@@ -494,5 +494,25 @@
       "https://commons.wikimedia.org/wiki/File%3AArthur-Palmeiras-Jacuipense-abr26.jpg"
     ],
     "post": "205435192431607808"
+  },
+  {
+    "quando": "2026-12-12T22:16:05.157Z",
+    "chave": "manchester-city-empates-chelsea-premier-league",
+    "titulo": "Em jogaço de seis gols e duas viradas, City e Chelsea empatam na Premier League",
+    "link": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/12-12-2026/Manchestercity-Chelsea.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "manchester-city",
+      "chelsea"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "City e Chelsea empatam em jogaço",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3ACity_of_Manchester_Stadium_2023_cropped.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AErling_Haaland_France_v_Norway_26_June_26-008.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AEstevao-Palmeiras-Liverpool-abr24_(cropped).jpg",
+      "https://commons.wikimedia.org/wiki/File%3AJosko_Gvardiol_Croatia_v_Portugal_2_July_2026-262.jpg"
+    ],
+    "post": "205447768594972672"
   }
 ]
