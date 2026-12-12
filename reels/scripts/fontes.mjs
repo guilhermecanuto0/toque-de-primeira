@@ -126,6 +126,15 @@ export async function lerMateria(link) {
   };
 }
 
+// palavras que identificam um fato (clube, adversário, verbo do fato), sem as de ligação
+const VAZIAS = new Set("para pelo pela pelos pelas com sem apos sobre contra entre como mais menos muito ainda depois antes desde quando onde porque diz dizem afirma revela veja confira jogo time clube partida hoje ontem amanha noite tarde vira esta sera foram tem seus suas dele dela isso essa esse este esta".split(" "));
+export const termos = (s) => [...new Set(String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !VAZIAS.has(w)))];
+/** Quantas palavras de fato dois títulos dividem ("elimina", "palmeiras", "mamelodi") */
+export const mesmoFato = (a, b) => {
+  const B = new Set(termos(b));
+  return termos(a).filter((w) => B.has(w)).length;
+};
+
 if (process.argv[1]?.endsWith("fontes.mjs")) {
   const horas = Number(process.argv[2] ?? 4);
   const lista = await ultimas({ horas });

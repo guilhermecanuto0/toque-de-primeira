@@ -89,7 +89,7 @@ Se a matéria não tiver fato suficiente para um reel honesto, responda {"recusa
 Responda só JSON.`;
 
 /** Escreve o roteiro (pauta) a partir da matéria lida */
-export async function escrever(item, materia) {
+export async function escrever(item, materia, aviso = "") {
   const pedido = [
     `Veículo: ${item.veiculo}`,
     `Publicada: ${item.quando.toISOString()}`,
@@ -97,7 +97,8 @@ export async function escrever(item, materia) {
     `Linha fina: ${materia.linhaFina || item.resumo}`,
     "",
     "Texto:",
-    (materia.texto || item.resumo).slice(0, 6000),
+    (materia.texto || item.resumo).slice(0, 9000),
+    ...(aviso ? ["", `ATENÇÃO: uma versão anterior deste roteiro foi reprovada pelo checador de fatos: ${aviso}. Tire ou corrija essas afirmações; escreva só o que está no texto acima.`] : []),
   ].join("\n");
   const p = await gerarJSON({ sistema: SISTEMA_ROTEIRO, pedido, temperatura: 0.5 });
   if (p.recusar) throw new Error(`roteiro recusado: ${p.recusar}`);
@@ -174,7 +175,7 @@ export async function revisar(pauta, materia) {
   ].join("\n");
   const r = await gerarJSON({
     sistema: SISTEMA_REVISAO,
-    pedido: `MATÉRIA:\n${materia.titulo}\n${materia.linhaFina}\n${materia.texto.slice(0, 6000)}\n\nROTEIRO:\n${roteiro}`,
+    pedido: `MATÉRIA:\n${materia.titulo}\n${materia.linhaFina}\n${materia.texto.slice(0, 9000)}\n\nROTEIRO:\n${roteiro}`,
     temperatura: 0,
   });
   if (r.ok === false || r.problemas?.length) throw new Error(`checagem reprovou: ${(r.problemas ?? []).join("; ").slice(0, 300)}`);

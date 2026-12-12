@@ -4,11 +4,12 @@ name: Reel automático (@toquedeprimeira)
 # e o Google Notícias como sinal de assunto quente). Cada execução: escolhe a notícia mais forte das últimas 3 h,
 # escreve o roteiro só com fatos da matéria, checa o roteiro, pega fotos livres no Wikimedia Commons, narra,
 # renderiza e publica na hora pelo WoopSocial. O histórico fica em estado/postados.json (commit automático).
-# Roda em macOS: os reels usam a Futura Condensed ExtraBold do próprio sistema. Repositório público = minutos grátis.
+# Roda em Linux desde 12/12/2026 (as máquinas Mac Intel do GitHub vinham sem FFmpeg ou nem chegavam); o título usa a
+# Roboto Condensed. Para voltar ao Mac com a Futura: variável TOQUE_RUNNER=macos-15-intel. Repositório público = minutos grátis.
 # Quem dispara é o Relógio (relogio.yml), na hora exata da grade em .github/relogio.mjs. Se a fila de Mac do GitHub
 # não andar (já aconteceu de a máquina nunca chegar), o Relógio tenta de novo na reserva Linux (maquina=ubuntu-latest),
 # com uma fonte condensada livre no lugar da Futura.
-run-name: ${{ inputs.teste && 'Teste' || 'Reel' }}${{ inputs.roteiro && format(' · {0}', inputs.roteiro) || '' }}
+run-name: ${{ inputs.teste && 'Teste' || (inputs.urgente && 'Urgente' || 'Reel') }}${{ inputs.urgente && format(' · {0}', inputs.urgente) || '' }}${{ inputs.roteiro && format(' · {0}', inputs.roteiro) || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -20,8 +21,12 @@ on:
         description: "Roteiro pronto em reels/pautas (ex.: teste-mbappe.json): pula a coleta e a IA"
         required: false
         default: ""
+      urgente:
+        description: "Plantão fora da grade: título do fato urgente (o vigia preenche)"
+        required: false
+        default: ""
       maquina:
-        description: "Máquina (vazio = Mac padrão; ubuntu-latest = reserva)"
+        description: "Máquina (vazio = padrão Linux; macos-15-intel = Mac com a Futura)"
         required: false
         default: ""
 
@@ -36,7 +41,7 @@ concurrency:
 jobs:
   reel:
     # máquina Mac (Futura do sistema); trocar sem commit: variável TOQUE_RUNNER
-    runs-on: ${{ inputs.maquina || vars.TOQUE_RUNNER || 'macos-15-intel' }}
+    runs-on: ${{ inputs.maquina || vars.TOQUE_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 45
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -91,7 +96,9 @@ jobs:
       - name: Gerar e publicar o reel
         id: gerar
         working-directory: reels
-        run: node scripts/auto.mjs ${{ inputs.teste && '--dry' || '' }} ${{ inputs.roteiro && format('--roteiro pautas/{0}', inputs.roteiro) || '' }}
+        env:
+          URGENTE: ${{ inputs.urgente }}
+        run: node scripts/auto.mjs ${{ inputs.teste && '--dry' || '' }} ${{ inputs.roteiro && format('--roteiro pautas/{0}', inputs.roteiro) || '' }} ${{ inputs.urgente && '--urgente "$URGENTE"' || '' }}
 
       - name: Guardar o histórico
         if: success() && !inputs.teste

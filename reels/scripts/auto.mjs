@@ -11,7 +11,7 @@ import { existsSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
-import { ultimas, lerMateria, parecidos } from "./fontes.mjs";
+import { ultimas, lerMateria, parecidos, mesmoFato } from "./fontes.mjs";
 import { escolher, escrever, revisar } from "./redacao.mjs";
 import { fotosDaPauta } from "./fotos.mjs";
 import { narradoToque, legenda } from "./narrado-toque.mjs";
@@ -23,6 +23,8 @@ const args = process.argv.slice(2);
 const DRY = args.includes("--dry");
 const SEM_VIDEO = args.includes("--sem-video");
 const NOTA_MINIMA = Number(process.env.TOQUE_NOTA_MINIMA ?? 5);
+// --urgente "<título>": plantão fora da grade, disparado pelo vigia (plantao.mjs) para um fato que vários portais dão ao mesmo tempo
+const URGENTE = args.includes("--urgente") ? String(args[args.indexOf("--urgente") + 1] ?? "").trim() : "";
 const MAX_POR_CLUBE = Number(process.env.TOQUE_MAX_POR_CLUBE ?? 2);
 
 const NAO_MATERIA = /melhores momentos|veja (as )?fotos|assista|ao vivo|onde assistir|escala[çc][ãa]o prov[áa]vel|palpite|; v[íi]deo$|v[íi]deo:|gols? de .* x .*:/i;
@@ -65,9 +67,10 @@ async function main() {
   if (lista.length < 12) lista = await ultimas({ horas: 6 });
   const candidatas = lista
     .filter((x) => !NAO_MATERIA.test(x.titulo))
+    .filter((x) => !URGENTE || mesmoFato(x.titulo, URGENTE) >= 2)
     .filter((x) => !estado.some((p) => p.link === x.link || parecidos(p.titulo, x.titulo) >= 0.75))
     .slice(0, 45);
-  console.log(`▶ ${candidatas.length} notícias candidatas (${lista.length} nas últimas horas)`);
+  console.log(`▶ ${URGENTE ? `PLANTÃO URGENTE (${URGENTE}): ` : ""}${candidatas.length} notícias candidatas (${lista.length} nas últimas horas)`);
   if (!candidatas.length) return console.log("Nada novo nos portais agora: sem reel nesta vaga.");
 
   // 2. escolha do editor (IA)
@@ -80,17 +83,24 @@ async function main() {
   // 3. roteiro da primeira escolha que passa (nota, limite por clube, matéria legível, fatos suficientes)
   let pauta, escolha;
   for (const e of escolhas) {
-    if (e.nota < NOTA_MINIMA) break;
+    if (e.nota < NOTA_MINIMA && !URGENTE) break;
     if (recentes.some((p) => p.chave === e.chave)) continue;
-    if (e.clubes.length && e.clubes.every((c) => (noDia[c] ?? 0) >= MAX_POR_CLUBE)) {
+    if (!URGENTE && e.clubes.length && e.clubes.every((c) => (noDia[c] ?? 0) >= MAX_POR_CLUBE)) {
       console.log(`  (pulada: ${e.clubes.join(", ")} já tem ${MAX_POR_CLUBE} posts hoje)`);
       continue;
     }
     try {
-      const materia = await lerMateria(e.item.link);
+      const materia = await dossie(e.item, lista);
       if ((materia.texto?.length ?? 0) < 300 && (materia.linhaFina?.length ?? 0) < 120) throw new Error("matéria sem texto legível");
-      const p = await escrever(e.item, materia);
-      await revisar(p, materia);
+      let p = await escrever(e.item, materia);
+      try {
+        await revisar(p, materia);
+      } catch (err) {
+        // segunda chance: reescreve sem o que o checador apontou (a melhor notícia não cai por um detalhe)
+        console.log(`  (checagem reprovou a 1ª versão, reescrevendo: ${String(err.message).slice(0, 140)})`);
+        p = await escrever(e.item, materia, String(err.message).replace(/^checagem reprovou: /, ""));
+        await revisar(p, materia);
+      }
       pauta = p;
       escolha = { ...e, contexto: [materia.titulo, materia.linhaFina, materia.texto?.slice(0, 1500)].filter(Boolean).join("\n") };
       break;
@@ -100,6 +110,25 @@ async function main() {
   }
   if (!pauta) return console.log("Nenhuma notícia forte o bastante agora: sem reel nesta vaga.");
   return gerarEPublicar(pauta, escolha, estado);
+}
+
+/**
+ * Dossiê do fato: a matéria escolhida + até 2 matérias de outros portais sobre o mesmo fato. Logo depois do jogo a
+ * primeira matéria costuma estar curta (o checador recusou "pênaltis" com o título dizendo "vence nos pênaltis").
+ */
+async function dossie(item, lista) {
+  const principal = await lerMateria(item.link);
+  const outras = lista
+    .filter((x) => x.link !== item.link && x.veiculo !== item.veiculo && !x.sinal && mesmoFato(x.titulo, item.titulo) >= 2)
+    .sort((a, b) => mesmoFato(b.titulo, item.titulo) - mesmoFato(a.titulo, item.titulo))
+    .slice(0, 2);
+  const textos = [];
+  for (const x of outras) {
+    const m = await lerMateria(x.link).catch(() => null);
+    if (m?.texto?.length > 300) textos.push(`\n\n--- Mesmo fato, por ${x.veiculo}: ${m.titulo}\n${m.linhaFina ?? ""}\n${m.texto.slice(0, 2500)}`);
+  }
+  if (textos.length) console.log(`  dossiê: ${item.veiculo} + ${textos.length} outro(s) portal(is)`);
+  return { ...principal, texto: `${principal.texto ?? ""}${textos.join("")}` };
 }
 
 async function gerarEPublicar(pauta, escolha, estado) {
