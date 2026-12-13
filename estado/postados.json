@@ -715,5 +715,25 @@
       "https://commons.wikimedia.org/wiki/File%3AParkplatz_Allianz_Arena_Nordseite_(M%C3%BCnchen).jpg"
     ],
     "post": "205764409522388992"
+  },
+  {
+    "quando": "2026-12-13T20:45:50.558Z",
+    "chave": "psg-catar-final-mundial",
+    "titulo": "PSG embarca ao Catar para enfrentar algoz do Palmeiras na final do Mundial",
+    "link": "https://www.gazetaesportiva.com/times/paris-saint-germain/psg-embarca-ao-catar-para-enfrentar-algoz-do-palmeiras-na-final-do-mundial/",
+    "veiculo": "Gazeta Esportiva",
+    "clubes": [
+      "psg",
+      "palmeiras"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "PSG viaja para a final",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AParc_des_Princes_depuis_le_parcage_visiteurs_25.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AParc_des_Princes_depuis_le_parcage_visiteurs_01.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AParc_des_Princes_depuis_le_parcage_visiteurs_11.jpg",
+      "https://commons.wikimedia.org/wiki/File%3APSG_Barca_Parc_des_princes_06.jpg"
+    ],
+    "post": "205787445931802624"
   }
 ]
