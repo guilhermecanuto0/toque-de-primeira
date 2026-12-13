@@ -735,5 +735,24 @@
       "https://commons.wikimedia.org/wiki/File%3APSG_Barca_Parc_des_princes_06.jpg"
     ],
     "post": "205787445931802624"
+  },
+  {
+    "quando": "2026-12-13T22:15:29.948Z",
+    "chave": "manchester-united-derrota-lanterna-z3",
+    "titulo": "Manchester United perde para lanterna do Inglês e permanece na zona de rebaixamento",
+    "link": "https://www.gazetaesportiva.com/times/manchester-united/manchester-united-perde-lanterna-zona-rebaixamento-ingles/",
+    "veiculo": "Gazeta Esportiva",
+    "clubes": [
+      "manchester-united"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "United perde e segue no Z4",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AMauricio_Pochettino_USMNT_v_Belgium_Mar_28_2026-2.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AJean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_(cropped).jpg",
+      "https://commons.wikimedia.org/wiki/File%3AManchester_United_Old_Trafford.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AManchester_United_v_Tottenham_Hotspur%2C_12_March_2022_(05).jpg"
+    ],
+    "post": "205810008699437056"
   }
 ]
