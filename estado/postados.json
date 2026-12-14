@@ -953,5 +953,26 @@
       "https://commons.wikimedia.org/wiki/File%3ARaphinha_Brazil_V_Morocco_13_June_2026-151.jpg"
     ],
     "post": "206127663625011200"
+  },
+  {
+    "quando": "2026-12-14T20:47:18.947Z",
+    "chave": "conmebol-ranking-palmeiras-lider-libertadores",
+    "titulo": "Conmebol atualiza ranking e indica cabeças de chave da Libertadores e da Sul-Americana",
+    "link": "https://ge.globo.com/mg/futebol/noticia/2026/12/14/conmebol-atualiza-ranking-de-clubes-e-indica-cabecas-de-chave-da-libertadores.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "palmeiras",
+      "flamengo",
+      "corinthians"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "Palmeiras lidera ranking da Conmebol",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AGustavo-Gomez-Palmeiras-Santos-mai26-4.jpg",
+      "https://commons.wikimedia.org/wiki/File%3APaulinho-Palmeiras-Santos-mai26.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AJOGADORES_PALMEIRAS_LIBERTADORES_2026.jpg",
+      "https://commons.wikimedia.org/wiki/File%3APalmeiras_4x1_Corinthians_(90092).jpg"
+    ],
+    "post": "206150204414492672"
   }
 ]
