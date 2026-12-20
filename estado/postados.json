@@ -2283,5 +2283,24 @@
     "gancho": "Arthur Sales passa por cirurgia",
     "fotos": [],
     "post": "208254966601613312"
+  },
+  {
+    "quando": "2026-12-20T17:47:12.861Z",
+    "chave": "milan-insiste-endrick-real-madrid",
+    "titulo": "Milan segue interessado em Endrick, mas evita nova proposta por respeito ao Real Madrid",
+    "link": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/20/milan-segue-interessado-em-endrick-mas-evita-nova-proposta-por-respeito-ao-real-madrid.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "real-madrid"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Milan de olho em Endrick",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3A2025_04_26_Final_de_la_Copa_del_Rey_-_54482387776.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AEstadio_Santiago_Bernab%C3%A9u_Madrid.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AKylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
+      "https://commons.wikimedia.org/wiki/File%3AGon%C3%A7alo_Ramos_USMNT_v_Portugal_Mar_31_2026-32_(cropped).jpg"
+    ],
+    "post": "208279207845822464"
   }
 ]
