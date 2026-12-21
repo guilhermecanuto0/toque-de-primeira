@@ -2487,5 +2487,25 @@
     "gancho": "Tiago Nunes assume o Tigres",
     "fotos": [],
     "post": "208594802738987008"
+  },
+  {
+    "quando": "2026-12-21T16:46:01.321Z",
+    "chave": "gremio-flamengo-negociacao-luiz-araujo",
+    "titulo": "Grêmio inclui jovem lateral em negociação com o Flamengo por Luiz Araújo",
+    "link": "https://www.gazetaesportiva.com/times/gremio/gremio-inclui-jovem-lateral-em-negociacao-com-o-flamengo-por-luiz-araujo/",
+    "veiculo": "Gazeta Esportiva",
+    "clubes": [
+      "gremio",
+      "flamengo"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Grêmio negocia troca com Flamengo",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3ALuiz_Ara%C3%BAjo_(LOSC)_(cropped).jpg",
+      "https://commons.wikimedia.org/wiki/File%3AGr%C3%AAmio_x_The_Strongest_no_Couto_Pereira_05.jpg",
+      "https://commons.wikimedia.org/wiki/File%3ALuiz_Ara%C3%BAjo_(LOSC).jpg",
+      "https://commons.wikimedia.org/wiki/File%3A26_mar%C3%A7o_2014_treino_nas_Laranjeiras.jpg"
+    ],
+    "post": "208626195846135808"
   }
 ]
