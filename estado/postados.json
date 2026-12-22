@@ -2752,5 +2752,26 @@
       "https://commons.wikimedia.org/wiki/File%3AChelsea_FC_vs_Paris_Saint-Germain%2C_9_March_2016_(25041216893).jpg"
     ],
     "post": "209004045954711552"
+  },
+  {
+    "quando": "2026-12-22T19:16:21.743Z",
+    "chave": "manchester-united-consulta-militao-real-madrid",
+    "titulo": "Manchester United faz consulta por Éder Militão, mas Real Madrid descarta saída",
+    "link": "https://ge.globo.com/futebol/futebol-internacional/noticia/2026/12/22/manchester-united-faz-consulta-por-militao-mas-real-madrid-descarta-saida.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "manchester-united",
+      "real-madrid",
+      "selecao"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Real recusa investida do United",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3A2023_05_06_Final_de_la_Copa_del_Rey_-_52879244560.jpg",
+      "https://commons.wikimedia.org/wiki/File%3A2025_04_26_Final_de_la_Copa_del_Rey_-_54482387776_(Elenco_do_Real_Madrid).jpg",
+      "https://commons.wikimedia.org/wiki/File%3A2023_05_06_Final_de_la_Copa_del_Rey_-_52878867076.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AOfrenda_de_la_Liga_y_la_Champions-20-L.Mill%C3%A1n_(52109280046).jpg"
+    ],
+    "post": "209026418082840576"
   }
 ]
