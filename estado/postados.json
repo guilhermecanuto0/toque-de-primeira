@@ -2794,5 +2794,25 @@
       "https://commons.wikimedia.org/wiki/File%3AEmelec-Flamengo_-_Ren%C3%AA_dando_um_carrinho.jpg"
     ],
     "post": "209048552356184064"
+  },
+  {
+    "quando": "2026-12-22T22:13:37.611Z",
+    "chave": "flamengo-sonda-yuri-alberto",
+    "titulo": "Flamengo sonda Yuri Alberto, que prioriza propostas do futebol europeu",
+    "link": "https://www.gazetaesportiva.com/times/corinthians/flamengo-sondagem-yuri-alberto-corinthians/",
+    "veiculo": "Gazeta Esportiva",
+    "clubes": [
+      "flamengo",
+      "corinthians"
+    ],
+    "formato": "MERCADO",
+    "gancho": "Flamengo sonda Yuri Alberto",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AYuri_Alberto_2022.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AMaracan%C3%A3_Stadium_(June_2022).jpg",
+      "https://commons.wikimedia.org/wiki/File%3ABotafogo-SP-x-Corinthians-2024.jpg",
+      "https://commons.wikimedia.org/wiki/File%3AMaracana_2022.jpg"
+    ],
+    "post": "209071028276559872"
   }
 ]
