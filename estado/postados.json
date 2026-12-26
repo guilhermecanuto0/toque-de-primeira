@@ -3688,5 +3688,24 @@
       "https://commons.wikimedia.org/wiki/File%3AVistaSociaisSaoJanuario.jpg"
     ],
     "post": "210520743023214592"
+  },
+  {
+    "quando": "2026-12-26T23:45:25.770Z",
+    "chave": "manchester-city-vence-newcastle-haaland",
+    "titulo": "Manchester City supera falha de Donnarumma e vence Newcastle fora de casa",
+    "link": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/26-12-2026/Newcastle-Manchestercity.ghtml",
+    "veiculo": "ge",
+    "clubes": [
+      "manchester-city"
+    ],
+    "formato": "PLANTÃO",
+    "gancho": "City supera falha de Donnarumma",
+    "fotos": [
+      "https://commons.wikimedia.org/wiki/File%3AErling_Haaland_France_v_Norway_26_June_26-008.jpg",
+      "https://commons.wikimedia.org/wiki/File%3ANorway_Italy_-_June_2025_B_33_-_Gianluigi_Donnarumma_(close-up).jpg",
+      "https://commons.wikimedia.org/wiki/File%3AJ%C3%A9r%C3%A9my_Doku_USMNT_v_Belgium_Mar_28_2026-27_(cropped).jpg",
+      "https://commons.wikimedia.org/wiki/File%3ACity_of_Manchester_Stadium_2023_cropped.jpg"
+    ],
+    "post": "210543682842001408"
   }
 ]
